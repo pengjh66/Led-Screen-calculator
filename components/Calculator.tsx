@@ -12,6 +12,7 @@ const Calculator: React.FC = () => {
     orientation: 'landscape',
   });
 
+  const [screenLabel, setScreenLabel] = useState<string>('Main Video Wall');
   const [result, setResult] = useState<CalculationResult | null>(null);
   const [unit, setUnit] = useState<DimensionUnit>('mm');
   
@@ -142,6 +143,24 @@ const Calculator: React.FC = () => {
             <p className="text-slate-500 text-base">
               Customize dimensions and resolution.
             </p>
+          </div>
+
+          {/* Section 0: Project Details (Label) */}
+          <div className="bg-white shadow-sm rounded-2xl p-6 border border-gray-200">
+             <h2 className="text-slate-900 font-semibold text-lg mb-4 flex items-center gap-2">
+                <span className="w-1 h-5 bg-slate-800 rounded-full"></span>
+                Project Details
+             </h2>
+             <div>
+                <label className="block text-sm font-medium text-slate-500 mb-2">Screen Label / Reference</label>
+                <input 
+                    type="text" 
+                    value={screenLabel}
+                    onChange={(e) => setScreenLabel(e.target.value)}
+                    className="w-full bg-gray-50 border border-gray-200 text-slate-900 px-4 py-3 rounded-xl outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-200 transition-all font-medium"
+                    placeholder="e.g. Lobby Main Wall"
+                />
+             </div>
           </div>
 
           {/* Section 1: Dimensions */}
@@ -390,6 +409,12 @@ const Calculator: React.FC = () => {
                     </svg>
                     Print Result
                   </button>
+               </div>
+
+               {/* Screen Label - Visible on Print and Screen */}
+               <div>
+                 <h2 className="text-3xl font-bold text-slate-900 print:text-2xl">{screenLabel}</h2>
+                 <div className="h-1 w-20 bg-orange-500 rounded-full mt-2"></div>
                </div>
 
                {/* Visualizer Section */}
