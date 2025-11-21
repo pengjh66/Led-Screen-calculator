@@ -13,6 +13,9 @@ const Calculator: React.FC = () => {
 
   const [result, setResult] = useState<CalculationResult | null>(null);
   
+  // Locking State: 'w' means Width is fixed, 'h' means Height is fixed
+  const [lockedAxis, setLockedAxis] = useState<'w' | 'h'>('w');
+
   // Custom Aspect Ratio State
   const [customRatioW, setCustomRatioW] = useState<string>('');
   const [customRatioH, setCustomRatioH] = useState<string>('');
@@ -59,12 +62,20 @@ const Calculator: React.FC = () => {
       ...prev,
       [dim === 'w' ? 'targetWidth' : 'targetHeight']: val
     }));
+    // If user manually types in a box, automatically lock that box
+    setLockedAxis(dim);
   };
 
   const handleAspectRatio = (ratio: number) => {
-    // Keep width, adjust height to match ratio (snapped to nearest module)
-    const newHeight = config.targetWidth / ratio;
-    setConfig(prev => ({ ...prev, targetHeight: newHeight }));
+    if (lockedAxis === 'w') {
+        // Keep width, adjust height
+        const newHeight = config.targetWidth / ratio;
+        setConfig(prev => ({ ...prev, targetHeight: newHeight }));
+    } else {
+        // Keep height, adjust width
+        const newWidth = config.targetHeight * ratio;
+        setConfig(prev => ({ ...prev, targetWidth: newWidth }));
+    }
   };
 
   const handleCustomRatioApply = () => {
@@ -107,28 +118,66 @@ const Calculator: React.FC = () => {
             </h2>
             
             <div className="grid grid-cols-2 gap-4 mb-6">
+                {/* Width Input */}
                 <div className="group">
-                    <label className="block text-zinc-400 text-sm font-medium mb-2">Total Width</label>
+                    <div className="flex justify-between mb-2">
+                        <label className={`text-sm font-medium transition-colors ${lockedAxis === 'w' ? 'text-blue-400' : 'text-zinc-400'}`}>
+                            Width {lockedAxis === 'w' && '(Locked)'}
+                        </label>
+                        <button 
+                            onClick={() => setLockedAxis('w')}
+                            className="text-zinc-500 hover:text-blue-400 transition-colors"
+                            title="Lock Width"
+                        >
+                            {lockedAxis === 'w' ? (
+                                <svg className="w-4 h-4 text-blue-500" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" /></svg>
+                            ) : (
+                                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a5 5 0 00-5 5v2a2 2 0 00-2 2v5a2 2 0 002 2h10a2 2 0 002-2v-5a2 2 0 00-2-2H7V7a3 3 0 016 0 1 1 0 002 0V7a5 5 0 00-5-5z" /></svg>
+                            )}
+                        </button>
+                    </div>
                     <input
                         type="number"
                         value={config.targetWidth}
                         onChange={(e) => handleDimensionChange(e, 'w')}
-                        className="w-full bg-black/40 border border-zinc-700 focus:border-blue-500 text-white px-4 py-3 rounded-xl text-xl font-mono outline-none transition-all group-hover:bg-black/60"
+                        className={`w-full bg-black/40 border text-white px-4 py-3 rounded-xl text-xl font-mono outline-none transition-all group-hover:bg-black/60 ${lockedAxis === 'w' ? 'border-blue-500/50 ring-1 ring-blue-500/20' : 'border-zinc-700 focus:border-blue-500'}`}
                     />
                 </div>
+
+                {/* Height Input */}
                 <div className="group">
-                    <label className="block text-zinc-400 text-sm font-medium mb-2">Total Height</label>
+                    <div className="flex justify-between mb-2">
+                        <label className={`text-sm font-medium transition-colors ${lockedAxis === 'h' ? 'text-blue-400' : 'text-zinc-400'}`}>
+                            Height {lockedAxis === 'h' && '(Locked)'}
+                        </label>
+                        <button 
+                            onClick={() => setLockedAxis('h')}
+                            className="text-zinc-500 hover:text-blue-400 transition-colors"
+                            title="Lock Height"
+                        >
+                            {lockedAxis === 'h' ? (
+                                <svg className="w-4 h-4 text-blue-500" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" /></svg>
+                            ) : (
+                                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a5 5 0 00-5 5v2a2 2 0 00-2 2v5a2 2 0 002 2h10a2 2 0 002-2v-5a2 2 0 00-2-2H7V7a3 3 0 016 0 1 1 0 002 0V7a5 5 0 00-5-5z" /></svg>
+                            )}
+                        </button>
+                    </div>
                     <input
                         type="number"
                         value={config.targetHeight}
                         onChange={(e) => handleDimensionChange(e, 'h')}
-                        className="w-full bg-black/40 border border-zinc-700 focus:border-blue-500 text-white px-4 py-3 rounded-xl text-xl font-mono outline-none transition-all group-hover:bg-black/60"
+                        className={`w-full bg-black/40 border text-white px-4 py-3 rounded-xl text-xl font-mono outline-none transition-all group-hover:bg-black/60 ${lockedAxis === 'h' ? 'border-blue-500/50 ring-1 ring-blue-500/20' : 'border-zinc-700 focus:border-blue-500'}`}
                     />
                 </div>
             </div>
 
             <div className="space-y-3">
-                <label className="block text-zinc-400 text-sm font-medium">Force Aspect Ratio</label>
+                <div className="flex items-center justify-between">
+                    <label className="block text-zinc-400 text-sm font-medium">Force Aspect Ratio</label>
+                    <span className="text-xs text-blue-400/80 font-mono">
+                        LOCKED: {lockedAxis === 'w' ? 'WIDTH' : 'HEIGHT'}
+                    </span>
+                </div>
                 <div className="grid grid-cols-3 gap-3">
                     {ASPECT_RATIOS.map((ratio) => (
                     <button
