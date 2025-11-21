@@ -9,10 +9,13 @@ export enum PixelPitch {
 
 export type DimensionUnit = 'mm' | 'cm' | 'm';
 
+export type ModuleOrientation = 'landscape' | 'portrait';
+
 export interface ScreenConfig {
   targetWidth: number; // always stored in mm
   targetHeight: number; // always stored in mm
   pitch: PixelPitch;
+  orientation: ModuleOrientation;
 }
 
 export interface CalculationResult {

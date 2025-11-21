@@ -9,6 +9,7 @@ const Calculator: React.FC = () => {
     targetWidth: 4800,
     targetHeight: 2700,
     pitch: PixelPitch.P1_86,
+    orientation: 'landscape',
   });
 
   const [result, setResult] = useState<CalculationResult | null>(null);
@@ -32,8 +33,9 @@ const Calculator: React.FC = () => {
 
   // Core Calculation Logic
   const calculate = useCallback(() => {
-    const modW = MODULE_WIDTH_MM;
-    const modH = MODULE_HEIGHT_MM;
+    // Determine effective module dimensions based on orientation
+    const modW = config.orientation === 'landscape' ? MODULE_WIDTH_MM : MODULE_HEIGHT_MM;
+    const modH = config.orientation === 'landscape' ? MODULE_HEIGHT_MM : MODULE_WIDTH_MM;
 
     // Calculate module count based on target dimensions (always in mm)
     const cols = Math.max(1, Math.round(config.targetWidth / modW));
@@ -166,6 +168,37 @@ const Calculator: React.FC = () => {
                         </button>
                     ))}
                 </div>
+            </div>
+
+            {/* Module Orientation Selector */}
+            <div className="mb-6 bg-gray-50 rounded-xl p-3 border border-gray-100">
+              <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
+                Module Orientation
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  onClick={() => setConfig(prev => ({ ...prev, orientation: 'landscape' }))}
+                  className={`px-3 py-2 rounded-lg text-sm font-medium transition-all flex flex-col items-center justify-center gap-1 ${
+                    config.orientation === 'landscape'
+                      ? 'bg-white text-orange-600 shadow-sm border border-orange-100'
+                      : 'text-slate-500 hover:bg-gray-100 border border-transparent'
+                  }`}
+                >
+                  <div className="w-8 h-4 border border-current rounded-sm opacity-50 mb-0.5"></div>
+                  Landscape (320×160)
+                </button>
+                <button
+                  onClick={() => setConfig(prev => ({ ...prev, orientation: 'portrait' }))}
+                  className={`px-3 py-2 rounded-lg text-sm font-medium transition-all flex flex-col items-center justify-center gap-1 ${
+                    config.orientation === 'portrait'
+                      ? 'bg-white text-orange-600 shadow-sm border border-orange-100'
+                      : 'text-slate-500 hover:bg-gray-100 border border-transparent'
+                  }`}
+                >
+                  <div className="w-4 h-8 border border-current rounded-sm opacity-50 mb-0.5"></div>
+                  Portrait (160×320)
+                </button>
+              </div>
             </div>
             
             <div className="grid grid-cols-2 gap-4 mb-6">
