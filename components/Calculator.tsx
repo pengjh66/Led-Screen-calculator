@@ -101,19 +101,19 @@ const Calculator: React.FC = () => {
         {/* Left Column: Controls */}
         <div className="xl:col-span-4 space-y-8">
           
-          <div className="pb-2 border-b border-zinc-800">
-            <h1 className="text-3xl font-bold text-white tracking-tight mb-2">
+          <div className="pb-2 border-b border-gray-200">
+            <h1 className="text-3xl font-bold text-slate-900 tracking-tight mb-2">
               Screen Config
             </h1>
-            <p className="text-zinc-400 text-base">
+            <p className="text-slate-500 text-base">
               Customize dimensions and resolution.
             </p>
           </div>
 
           {/* Section 1: Dimensions */}
-          <div className="bg-zinc-900/30 rounded-2xl p-6 border border-zinc-800">
-            <h2 className="text-white font-semibold text-lg mb-5 flex items-center gap-2">
-                <span className="w-1 h-5 bg-blue-500 rounded-full"></span>
+          <div className="bg-white shadow-sm rounded-2xl p-6 border border-gray-200">
+            <h2 className="text-slate-900 font-semibold text-lg mb-5 flex items-center gap-2">
+                <span className="w-1 h-5 bg-orange-500 rounded-full"></span>
                 Dimensions (mm)
             </h2>
             
@@ -121,16 +121,16 @@ const Calculator: React.FC = () => {
                 {/* Width Input */}
                 <div className="group">
                     <div className="flex justify-between mb-2">
-                        <label className={`text-sm font-medium transition-colors ${lockedAxis === 'w' ? 'text-blue-400' : 'text-zinc-400'}`}>
+                        <label className={`text-sm font-medium transition-colors ${lockedAxis === 'w' ? 'text-orange-600' : 'text-slate-500'}`}>
                             Width {lockedAxis === 'w' && '(Locked)'}
                         </label>
                         <button 
                             onClick={() => setLockedAxis('w')}
-                            className="text-zinc-500 hover:text-blue-400 transition-colors"
+                            className="text-slate-400 hover:text-orange-500 transition-colors"
                             title="Lock Width"
                         >
                             {lockedAxis === 'w' ? (
-                                <svg className="w-4 h-4 text-blue-500" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" /></svg>
+                                <svg className="w-4 h-4 text-orange-500" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" /></svg>
                             ) : (
                                 <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a5 5 0 00-5 5v2a2 2 0 00-2 2v5a2 2 0 002 2h10a2 2 0 002-2v-5a2 2 0 00-2-2H7V7a3 3 0 016 0 1 1 0 002 0V7a5 5 0 00-5-5z" /></svg>
                             )}
@@ -140,23 +140,23 @@ const Calculator: React.FC = () => {
                         type="number"
                         value={config.targetWidth}
                         onChange={(e) => handleDimensionChange(e, 'w')}
-                        className={`w-full bg-black/40 border text-white px-4 py-3 rounded-xl text-xl font-mono outline-none transition-all group-hover:bg-black/60 ${lockedAxis === 'w' ? 'border-blue-500/50 ring-1 ring-blue-500/20' : 'border-zinc-700 focus:border-blue-500'}`}
+                        className={`w-full bg-gray-50 border text-slate-900 px-4 py-3 rounded-xl text-xl font-mono outline-none transition-all group-hover:bg-white ${lockedAxis === 'w' ? 'border-orange-500 ring-1 ring-orange-200' : 'border-gray-200 focus:border-orange-500'}`}
                     />
                 </div>
 
                 {/* Height Input */}
                 <div className="group">
                     <div className="flex justify-between mb-2">
-                        <label className={`text-sm font-medium transition-colors ${lockedAxis === 'h' ? 'text-blue-400' : 'text-zinc-400'}`}>
+                        <label className={`text-sm font-medium transition-colors ${lockedAxis === 'h' ? 'text-orange-600' : 'text-slate-500'}`}>
                             Height {lockedAxis === 'h' && '(Locked)'}
                         </label>
                         <button 
                             onClick={() => setLockedAxis('h')}
-                            className="text-zinc-500 hover:text-blue-400 transition-colors"
+                            className="text-slate-400 hover:text-orange-500 transition-colors"
                             title="Lock Height"
                         >
                             {lockedAxis === 'h' ? (
-                                <svg className="w-4 h-4 text-blue-500" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" /></svg>
+                                <svg className="w-4 h-4 text-orange-500" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" /></svg>
                             ) : (
                                 <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a5 5 0 00-5 5v2a2 2 0 00-2 2v5a2 2 0 002 2h10a2 2 0 002-2v-5a2 2 0 00-2-2H7V7a3 3 0 016 0 1 1 0 002 0V7a5 5 0 00-5-5z" /></svg>
                             )}
@@ -166,15 +166,15 @@ const Calculator: React.FC = () => {
                         type="number"
                         value={config.targetHeight}
                         onChange={(e) => handleDimensionChange(e, 'h')}
-                        className={`w-full bg-black/40 border text-white px-4 py-3 rounded-xl text-xl font-mono outline-none transition-all group-hover:bg-black/60 ${lockedAxis === 'h' ? 'border-blue-500/50 ring-1 ring-blue-500/20' : 'border-zinc-700 focus:border-blue-500'}`}
+                        className={`w-full bg-gray-50 border text-slate-900 px-4 py-3 rounded-xl text-xl font-mono outline-none transition-all group-hover:bg-white ${lockedAxis === 'h' ? 'border-orange-500 ring-1 ring-orange-200' : 'border-gray-200 focus:border-orange-500'}`}
                     />
                 </div>
             </div>
 
             <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                    <label className="block text-zinc-400 text-sm font-medium">Force Aspect Ratio</label>
-                    <span className="text-xs text-blue-400/80 font-mono">
+                    <label className="block text-slate-500 text-sm font-medium">Force Aspect Ratio</label>
+                    <span className="text-xs text-orange-600 font-mono bg-orange-50 px-2 py-0.5 rounded">
                         LOCKED: {lockedAxis === 'w' ? 'WIDTH' : 'HEIGHT'}
                     </span>
                 </div>
@@ -183,35 +183,35 @@ const Calculator: React.FC = () => {
                     <button
                         key={ratio.label}
                         onClick={() => handleAspectRatio(ratio.value)}
-                        className="bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 hover:border-zinc-500 text-zinc-200 rounded-lg py-2 flex flex-col items-center justify-center transition-all"
+                        className="bg-white hover:bg-orange-50 border border-gray-200 hover:border-orange-300 text-slate-700 rounded-lg py-2 flex flex-col items-center justify-center transition-all shadow-sm hover:shadow-md"
                     >
                         <span className="font-bold text-sm">{ratio.label}</span>
-                        <span className="text-[10px] text-zinc-500 font-mono mt-1">{ratio.desc}</span>
+                        <span className="text-[10px] text-slate-400 font-mono mt-1">{ratio.desc}</span>
                     </button>
                     ))}
                     
                     {/* Custom Ratio Inputs */}
-                    <div className="bg-zinc-900/50 border border-zinc-800 rounded-lg p-2 flex flex-col justify-center gap-2">
+                    <div className="bg-gray-50 border border-gray-200 rounded-lg p-2 flex flex-col justify-center gap-2">
                         <div className="flex items-center gap-1">
                             <input 
                                 type="number" 
                                 placeholder="W"
                                 value={customRatioW}
                                 onChange={(e) => setCustomRatioW(e.target.value)}
-                                className="w-full bg-black border border-zinc-700 text-center text-white text-xs rounded py-1 focus:border-blue-500 outline-none font-mono"
+                                className="w-full bg-white border border-gray-300 text-center text-slate-900 text-xs rounded py-1 focus:border-orange-500 outline-none font-mono"
                             />
-                            <span className="text-zinc-500 text-xs">:</span>
+                            <span className="text-slate-400 text-xs">:</span>
                             <input 
                                 type="number" 
                                 placeholder="H"
                                 value={customRatioH}
                                 onChange={(e) => setCustomRatioH(e.target.value)}
-                                className="w-full bg-black border border-zinc-700 text-center text-white text-xs rounded py-1 focus:border-blue-500 outline-none font-mono"
+                                className="w-full bg-white border border-gray-300 text-center text-slate-900 text-xs rounded py-1 focus:border-orange-500 outline-none font-mono"
                             />
                         </div>
                         <button 
                             onClick={handleCustomRatioApply}
-                            className="w-full bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-1 rounded transition-colors"
+                            className="w-full bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold py-1 rounded transition-colors"
                         >
                             Apply
                         </button>
@@ -221,9 +221,9 @@ const Calculator: React.FC = () => {
           </div>
 
           {/* Section 2: Pixel Pitch */}
-          <div className="bg-zinc-900/30 rounded-2xl p-6 border border-zinc-800">
-            <h2 className="text-white font-semibold text-lg mb-5 flex items-center gap-2">
-                <span className="w-1 h-5 bg-purple-500 rounded-full"></span>
+          <div className="bg-white shadow-sm rounded-2xl p-6 border border-gray-200">
+            <h2 className="text-slate-900 font-semibold text-lg mb-5 flex items-center gap-2">
+                <span className="w-1 h-5 bg-orange-600 rounded-full"></span>
                 Pixel Pitch
             </h2>
 
@@ -235,36 +235,36 @@ const Calculator: React.FC = () => {
                         onClick={() => setConfig(prev => ({ ...prev, pitch: opt.value }))}
                         className={`relative flex items-center justify-between p-4 rounded-xl border transition-all text-left group ${
                             config.pitch === opt.value 
-                            ? 'bg-purple-500/10 border-purple-500 shadow-lg shadow-purple-900/20' 
-                            : 'bg-black/40 border-zinc-800 hover:border-zinc-600 hover:bg-zinc-800/50'
+                            ? 'bg-orange-50 border-orange-500 shadow-md shadow-orange-100' 
+                            : 'bg-white border-gray-200 hover:border-gray-300 hover:bg-gray-50'
                         }`}
                     >
                         <div>
-                            <div className={`text-lg font-bold font-mono ${config.pitch === opt.value ? 'text-white' : 'text-zinc-300'}`}>
+                            <div className={`text-lg font-bold font-mono ${config.pitch === opt.value ? 'text-orange-700' : 'text-slate-700'}`}>
                                 P{opt.value}
                             </div>
-                            <div className="text-sm text-zinc-500 group-hover:text-zinc-400">{opt.label}</div>
+                            <div className="text-sm text-slate-500 group-hover:text-slate-600">{opt.label}</div>
                         </div>
                         {config.pitch === opt.value && (
-                            <div className="w-4 h-4 rounded-full bg-purple-500 shadow-[0_0_10px_rgba(168,85,247,0.5)]"></div>
+                            <div className="w-4 h-4 rounded-full bg-orange-500 shadow-[0_0_10px_rgba(249,115,22,0.5)]"></div>
                         )}
                     </button>
                 ))}
             </div>
 
-            <div className="pt-4 border-t border-zinc-800/50">
-                <label className="block text-zinc-400 text-sm font-medium mb-3">
+            <div className="pt-4 border-t border-gray-100">
+                <label className="block text-slate-500 text-sm font-medium mb-3">
                     Auto-select Pitch for Resolution
                 </label>
-                <div className="grid grid-cols-4 gap-2">
+                <div className="grid grid-cols-3 gap-2">
                     {RESOLUTION_TARGETS.map((res) => (
                     <button
                         key={res.label}
                         onClick={() => handleResolutionTarget(res.width)}
-                        className="bg-zinc-800 hover:bg-purple-600/20 border border-zinc-700 hover:border-purple-500 text-zinc-300 hover:text-white rounded-lg py-2.5 px-1 transition-all"
+                        className="bg-white hover:bg-orange-50 border border-gray-200 hover:border-orange-400 text-slate-600 hover:text-orange-700 rounded-lg py-2.5 px-1 transition-all shadow-sm"
                     >
                         <div className="font-bold text-sm">{res.label}</div>
-                        <div className="text-[10px] opacity-60 font-mono mt-0.5">≥{res.width}</div>
+                        <div className="text-[10px] opacity-60 font-mono mt-0.5">{res.desc}</div>
                     </button>
                     ))}
                 </div>
@@ -272,17 +272,17 @@ const Calculator: React.FC = () => {
           </div>
 
           {/* Section 3: Quick Presets */}
-          <div className="bg-zinc-900/30 rounded-2xl p-6 border border-zinc-800">
-             <h2 className="text-white font-semibold text-lg mb-4">Common Sizes</h2>
+          <div className="bg-white shadow-sm rounded-2xl p-6 border border-gray-200">
+             <h2 className="text-slate-900 font-semibold text-lg mb-4">Common Sizes</h2>
              <div className="grid grid-cols-1 gap-2">
                 {PRESET_SIZES.map((preset, idx) => (
                     <button
                     key={idx}
                     onClick={() => setConfig(prev => ({ ...prev, targetWidth: preset.width, targetHeight: preset.height }))}
-                    className="w-full text-sm bg-zinc-800/50 hover:bg-zinc-800 text-zinc-300 hover:text-white px-4 py-3 rounded-lg border border-transparent hover:border-zinc-600 transition-all text-left flex items-center justify-between"
+                    className="w-full text-sm bg-gray-50 hover:bg-gray-100 text-slate-700 hover:text-slate-900 px-4 py-3 rounded-lg border border-transparent hover:border-gray-300 transition-all text-left flex items-center justify-between"
                     >
                     <span className="font-medium">{preset.label}</span>
-                    <span className="text-zinc-500 font-mono text-xs">{preset.width}×{preset.height}</span>
+                    <span className="text-slate-400 font-mono text-xs">{preset.width}×{preset.height}</span>
                     </button>
                 ))}
              </div>
@@ -294,7 +294,7 @@ const Calculator: React.FC = () => {
           {result && (
             <div className="animate-fade-in space-y-8 sticky top-24">
                {/* Visualizer Section */}
-               <div className="bg-zinc-900/20 rounded-3xl border border-zinc-800 overflow-hidden">
+               <div className="bg-gray-100 rounded-3xl border border-gray-200 overflow-hidden shadow-inner">
                   <Visualizer result={result} />
                </div>
 

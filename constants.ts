@@ -19,10 +19,9 @@ export const ASPECT_RATIOS = [
 ];
 
 export const RESOLUTION_TARGETS = [
-  { label: 'HD', width: 1280, desc: '720p' },
-  { label: 'FHD', width: 1920, desc: '1080p' },
-  { label: '4K', width: 3840, desc: 'UHD' },
-  { label: '8K', width: 7680, desc: 'Ultra' },
+  { label: 'HD', width: 1280, desc: '1280 x 720' },
+  { label: '2K', width: 1920, desc: '1920 x 1080' },
+  { label: '4K', width: 3840, desc: '3840 x 2160' },
 ];
 
 export const PRESET_SIZES = [
