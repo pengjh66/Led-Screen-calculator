@@ -18,6 +18,11 @@ const Visualizer: React.FC<VisualizerProps> = ({ result }) => {
 
   const showGrid = result.totalModules < 1200;
 
+  // Heuristic to decide fit strategy
+  // Container is approx 2:1 (Max Width ~900px / Height 420px)
+  // If screen is wider than 2:1, fit to Width. Otherwise fit to Height.
+  const isUltrawide = result.aspectRatio > 2.0;
+
   return (
     <div className="w-full flex flex-col">
       {/* Header Bar */}
@@ -32,7 +37,7 @@ const Visualizer: React.FC<VisualizerProps> = ({ result }) => {
       </div>
 
       {/* Visualization Area */}
-      <div className="w-full min-h-[500px] flex flex-col items-center justify-center p-16 bg-[#050505] relative overflow-hidden group">
+      <div className="w-full min-h-[500px] flex flex-col items-center justify-center p-8 bg-[#050505] relative overflow-hidden group">
         
         {/* Background Pattern */}
         <div className="absolute inset-0 opacity-[0.07]" 
@@ -42,45 +47,50 @@ const Visualizer: React.FC<VisualizerProps> = ({ result }) => {
              }}>
         </div>
 
-        <div className="relative w-full max-w-4xl flex items-center justify-center z-10">
+        {/* Constraint Container: Fixed height, max width */}
+        <div className="relative z-10 w-full max-w-5xl h-[420px] flex items-center justify-center">
           
-          {/* Top Dimension Line */}
-          <div className="absolute -top-10 w-full flex flex-col items-center">
-            <div className="flex items-center gap-2 w-full">
-               <div className="h-3 w-px bg-zinc-600"></div>
-               <div className="h-px w-full bg-zinc-700 flex items-center justify-center">
-                  <span className="bg-[#050505] px-3 text-sm font-bold font-mono text-zinc-200">
-                    {result.actualWidth} mm
-                  </span>
-               </div>
-               <div className="h-3 w-px bg-zinc-600"></div>
-            </div>
-          </div>
-
-          {/* Left Dimension Line */}
-          <div className="absolute -left-12 h-full flex flex-col justify-center">
-            <div className="h-full flex flex-col items-center justify-between py-0">
-               <div className="w-3 h-px bg-zinc-600"></div>
-               <div className="w-px h-full bg-zinc-700 flex items-center justify-center relative">
-                  <span className="absolute -rotate-90 bg-[#050505] px-3 text-sm font-bold font-mono text-zinc-200 whitespace-nowrap">
-                    {result.actualHeight} mm
-                  </span>
-               </div>
-               <div className="w-3 h-px bg-zinc-600"></div>
-            </div>
-          </div>
-
-          {/* The Screen Schematic */}
+          {/* The Screen Schematic Box */}
           <div 
-            className="relative transition-all duration-500 ease-out shadow-2xl shadow-black"
+            className="relative shadow-2xl shadow-black transition-all duration-500 ease-out"
             style={{ 
               aspectRatio: `${result.actualWidth} / ${result.actualHeight}`,
-              width: '100%',
-              maxHeight: '420px',
+              // Dynamic constraints to ensure perfect aspect ratio fit
+              height: isUltrawide ? 'auto' : '100%',
+              width: isUltrawide ? '100%' : 'auto',
+              maxHeight: '100%',
+              maxWidth: '100%'
             }}
           >
+            
+            {/* Top Dimension Line (Positioned relative to the screen box) */}
+            <div className="absolute -top-10 w-full flex flex-col items-center whitespace-nowrap">
+               <div className="flex items-center gap-2 w-full">
+                  <div className="h-3 w-px bg-zinc-600"></div>
+                  <div className="h-px w-full bg-zinc-700 flex items-center justify-center">
+                     <span className="bg-[#050505] px-2 py-0.5 text-sm font-bold font-mono text-zinc-200 border border-zinc-800 rounded">
+                       {result.actualWidth} mm
+                     </span>
+                  </div>
+                  <div className="h-3 w-px bg-zinc-600"></div>
+               </div>
+            </div>
+
+            {/* Left Dimension Line (Positioned relative to the screen box) */}
+            <div className="absolute -left-12 h-full flex flex-col justify-center whitespace-nowrap">
+               <div className="h-full flex flex-col items-center justify-between py-0">
+                  <div className="w-3 h-px bg-zinc-600"></div>
+                  <div className="w-px h-full bg-zinc-700 flex items-center justify-center relative">
+                     <span className="absolute -rotate-90 bg-[#050505] px-2 py-0.5 text-sm font-bold font-mono text-zinc-200 border border-zinc-800 rounded">
+                       {result.actualHeight} mm
+                     </span>
+                  </div>
+                  <div className="w-3 h-px bg-zinc-600"></div>
+               </div>
+            </div>
+
             {/* Screen Frame */}
-            <div className="absolute -inset-[2px] bg-zinc-800"></div>
+            <div className="absolute -inset-[2px] bg-zinc-800 ring-1 ring-black/50"></div>
             
             {/* Screen Content Area */}
             <div className="relative w-full h-full bg-[#080808] overflow-hidden">

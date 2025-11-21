@@ -11,13 +11,15 @@ export const PIXEL_PITCH_OPTIONS = [
 ];
 
 export const ASPECT_RATIOS = [
-  { label: '16:9', value: 16 / 9, desc: 'Standard Video' },
+  { label: '16:9', value: 16 / 9, desc: 'Standard' },
+  { label: '9:16', value: 9 / 16, desc: 'Portrait' },
   { label: '21:9', value: 21 / 9, desc: 'Ultrawide' },
   { label: '4:3', value: 4 / 3, desc: 'Presentation' },
   { label: '1:1', value: 1, desc: 'Square' },
 ];
 
 export const RESOLUTION_TARGETS = [
+  { label: 'HD', width: 1280, desc: '720p' },
   { label: 'FHD', width: 1920, desc: '1080p' },
   { label: '4K', width: 3840, desc: 'UHD' },
   { label: '8K', width: 7680, desc: 'Ultra' },

@@ -12,6 +12,10 @@ const Calculator: React.FC = () => {
   });
 
   const [result, setResult] = useState<CalculationResult | null>(null);
+  
+  // Custom Aspect Ratio State
+  const [customRatioW, setCustomRatioW] = useState<string>('');
+  const [customRatioH, setCustomRatioH] = useState<string>('');
 
   // Core Calculation Logic
   const calculate = useCallback(() => {
@@ -61,6 +65,14 @@ const Calculator: React.FC = () => {
     // Keep width, adjust height to match ratio (snapped to nearest module)
     const newHeight = config.targetWidth / ratio;
     setConfig(prev => ({ ...prev, targetHeight: newHeight }));
+  };
+
+  const handleCustomRatioApply = () => {
+    const w = parseFloat(customRatioW);
+    const h = parseFloat(customRatioH);
+    if (w > 0 && h > 0) {
+      handleAspectRatio(w / h);
+    }
   };
 
   const handleResolutionTarget = (targetWidthPx: number) => {
@@ -117,16 +129,44 @@ const Calculator: React.FC = () => {
 
             <div className="space-y-3">
                 <label className="block text-zinc-400 text-sm font-medium">Force Aspect Ratio</label>
-                <div className="grid grid-cols-4 gap-3">
+                <div className="grid grid-cols-3 gap-3">
                     {ASPECT_RATIOS.map((ratio) => (
                     <button
                         key={ratio.label}
                         onClick={() => handleAspectRatio(ratio.value)}
-                        className="bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 hover:border-zinc-500 text-zinc-200 rounded-lg py-3 flex flex-col items-center justify-center transition-all"
+                        className="bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 hover:border-zinc-500 text-zinc-200 rounded-lg py-2 flex flex-col items-center justify-center transition-all"
                     >
                         <span className="font-bold text-sm">{ratio.label}</span>
+                        <span className="text-[10px] text-zinc-500 font-mono mt-1">{ratio.desc}</span>
                     </button>
                     ))}
+                    
+                    {/* Custom Ratio Inputs */}
+                    <div className="bg-zinc-900/50 border border-zinc-800 rounded-lg p-2 flex flex-col justify-center gap-2">
+                        <div className="flex items-center gap-1">
+                            <input 
+                                type="number" 
+                                placeholder="W"
+                                value={customRatioW}
+                                onChange={(e) => setCustomRatioW(e.target.value)}
+                                className="w-full bg-black border border-zinc-700 text-center text-white text-xs rounded py-1 focus:border-blue-500 outline-none font-mono"
+                            />
+                            <span className="text-zinc-500 text-xs">:</span>
+                            <input 
+                                type="number" 
+                                placeholder="H"
+                                value={customRatioH}
+                                onChange={(e) => setCustomRatioH(e.target.value)}
+                                className="w-full bg-black border border-zinc-700 text-center text-white text-xs rounded py-1 focus:border-blue-500 outline-none font-mono"
+                            />
+                        </div>
+                        <button 
+                            onClick={handleCustomRatioApply}
+                            className="w-full bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-1 rounded transition-colors"
+                        >
+                            Apply
+                        </button>
+                    </div>
                 </div>
             </div>
           </div>
@@ -167,15 +207,15 @@ const Calculator: React.FC = () => {
                 <label className="block text-zinc-400 text-sm font-medium mb-3">
                     Auto-select Pitch for Resolution
                 </label>
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-4 gap-2">
                     {RESOLUTION_TARGETS.map((res) => (
                     <button
                         key={res.label}
                         onClick={() => handleResolutionTarget(res.width)}
-                        className="bg-zinc-800 hover:bg-purple-600/20 border border-zinc-700 hover:border-purple-500 text-zinc-300 hover:text-white rounded-lg py-2.5 px-2 transition-all"
+                        className="bg-zinc-800 hover:bg-purple-600/20 border border-zinc-700 hover:border-purple-500 text-zinc-300 hover:text-white rounded-lg py-2.5 px-1 transition-all"
                     >
                         <div className="font-bold text-sm">{res.label}</div>
-                        <div className="text-[10px] opacity-60 font-mono mt-0.5">≥{res.width}px</div>
+                        <div className="text-[10px] opacity-60 font-mono mt-0.5">≥{res.width}</div>
                     </button>
                     ))}
                 </div>
