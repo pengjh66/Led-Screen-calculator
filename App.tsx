@@ -3,29 +3,34 @@ import Calculator from './components/Calculator';
 
 const App: React.FC = () => {
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-200 selection:bg-blue-500/30">
-      <nav className="border-b border-slate-800 bg-slate-950/50 backdrop-blur sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+    <div className="min-h-screen bg-[#050505] text-zinc-100 font-sans selection:bg-blue-500/30">
+      {/* Minimalist Navbar */}
+      <nav className="border-b border-zinc-900 bg-[#050505]/80 backdrop-blur-md sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-gradient-to-tr from-blue-600 to-purple-600 rounded flex items-center justify-center shadow-lg shadow-blue-500/20">
-              <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center shadow-lg shadow-white/10">
+              <svg className="w-5 h-5 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
               </svg>
             </div>
-            <span className="font-bold text-lg tracking-tight text-white">LumiCalc</span>
+            <span className="font-bold text-lg tracking-tight">LumiCalc <span className="font-normal text-zinc-500">Pro</span></span>
           </div>
-          <div className="text-xs text-slate-500">
-            v1.0.0 • LED Module Calculator
+          <div className="hidden md:flex items-center gap-4 text-xs font-medium text-zinc-500">
+            <span>LED CONFIGURATOR</span>
+            <span className="w-1 h-1 bg-zinc-800 rounded-full"></span>
+            <span>V1.0</span>
           </div>
         </div>
       </nav>
       
-      <main>
+      <main className="pt-8 pb-20">
         <Calculator />
       </main>
 
-      <footer className="border-t border-slate-800 mt-12 py-8 text-center text-slate-500 text-sm">
-        <p>&copy; {new Date().getFullYear()} LumiCalc. Built for LED Professionals.</p>
+      <footer className="border-t border-zinc-900 py-12">
+        <div className="max-w-7xl mx-auto px-6 text-center">
+          <p className="text-zinc-600 text-sm">&copy; {new Date().getFullYear()} LumiCalc Pro. Designed for AV Professionals.</p>
+        </div>
       </footer>
     </div>
   );
