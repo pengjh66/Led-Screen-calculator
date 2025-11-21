@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { ScreenConfig, PixelPitch, CalculationResult } from '../types';
+import { ScreenConfig, PixelPitch, CalculationResult, DimensionUnit } from '../types';
 import { MODULE_WIDTH_MM, MODULE_HEIGHT_MM, PIXEL_PITCH_OPTIONS, PRESET_SIZES, ASPECT_RATIOS, RESOLUTION_TARGETS } from '../constants';
 import Visualizer from './Visualizer';
 import StatsPanel from './StatsPanel';
@@ -12,6 +12,7 @@ const Calculator: React.FC = () => {
   });
 
   const [result, setResult] = useState<CalculationResult | null>(null);
+  const [unit, setUnit] = useState<DimensionUnit>('mm');
   
   // Locking State: 'w' means Width is fixed, 'h' means Height is fixed
   const [lockedAxis, setLockedAxis] = useState<'w' | 'h'>('w');
@@ -20,12 +21,21 @@ const Calculator: React.FC = () => {
   const [customRatioW, setCustomRatioW] = useState<string>('');
   const [customRatioH, setCustomRatioH] = useState<string>('');
 
+  // Helper to get multiplier based on unit
+  const getUnitFactor = useCallback(() => {
+    switch (unit) {
+      case 'm': return 1000;
+      case 'cm': return 10;
+      default: return 1;
+    }
+  }, [unit]);
+
   // Core Calculation Logic
   const calculate = useCallback(() => {
     const modW = MODULE_WIDTH_MM;
     const modH = MODULE_HEIGHT_MM;
 
-    // Calculate module count based on target dimensions
+    // Calculate module count based on target dimensions (always in mm)
     const cols = Math.max(1, Math.round(config.targetWidth / modW));
     const rows = Math.max(1, Math.round(config.targetHeight / modH));
 
@@ -57,13 +67,24 @@ const Calculator: React.FC = () => {
 
   // Handlers
   const handleDimensionChange = (e: React.ChangeEvent<HTMLInputElement>, dim: 'w' | 'h') => {
-    const val = parseInt(e.target.value) || 0;
+    const value = parseFloat(e.target.value);
+    if (isNaN(value)) return;
+
+    const factor = getUnitFactor();
+    const mmValue = value * factor;
+
     setConfig(prev => ({
       ...prev,
-      [dim === 'w' ? 'targetWidth' : 'targetHeight']: val
+      [dim === 'w' ? 'targetWidth' : 'targetHeight']: mmValue
     }));
     // If user manually types in a box, automatically lock that box
     setLockedAxis(dim);
+  };
+
+  const getDisplayValue = (mmValue: number) => {
+    const val = mmValue / getUnitFactor();
+    // If it's an integer, return as is. If decimal, limit precision to avoid long floating points
+    return parseFloat(val.toFixed(3));
   };
 
   const handleAspectRatio = (ratio: number) => {
@@ -123,17 +144,36 @@ const Calculator: React.FC = () => {
 
           {/* Section 1: Dimensions */}
           <div className="bg-white shadow-sm rounded-2xl p-6 border border-gray-200">
-            <h2 className="text-slate-900 font-semibold text-lg mb-5 flex items-center gap-2">
-                <span className="w-1 h-5 bg-orange-500 rounded-full"></span>
-                Dimensions (mm)
-            </h2>
+            <div className="flex items-center justify-between mb-5">
+                <h2 className="text-slate-900 font-semibold text-lg flex items-center gap-2">
+                    <span className="w-1 h-5 bg-orange-500 rounded-full"></span>
+                    Dimensions
+                </h2>
+                
+                {/* Unit Selector */}
+                <div className="flex bg-gray-100 p-1 rounded-lg">
+                    {(['mm', 'cm', 'm'] as DimensionUnit[]).map((u) => (
+                        <button
+                            key={u}
+                            onClick={() => setUnit(u)}
+                            className={`px-3 py-1 text-xs font-bold rounded-md transition-all ${
+                                unit === u 
+                                ? 'bg-white text-orange-600 shadow-sm ring-1 ring-black/5' 
+                                : 'text-slate-500 hover:text-slate-700'
+                            }`}
+                        >
+                            {u.toUpperCase()}
+                        </button>
+                    ))}
+                </div>
+            </div>
             
             <div className="grid grid-cols-2 gap-4 mb-6">
                 {/* Width Input */}
                 <div className="group">
                     <div className="flex justify-between mb-2">
                         <label className={`text-sm font-medium transition-colors ${lockedAxis === 'w' ? 'text-orange-600' : 'text-slate-500'}`}>
-                            Width {lockedAxis === 'w' && '(Locked)'}
+                            Width ({unit})
                         </label>
                         <button 
                             onClick={() => setLockedAxis('w')}
@@ -149,7 +189,8 @@ const Calculator: React.FC = () => {
                     </div>
                     <input
                         type="number"
-                        value={config.targetWidth}
+                        step="any"
+                        value={getDisplayValue(config.targetWidth)}
                         onChange={(e) => handleDimensionChange(e, 'w')}
                         className={`w-full bg-gray-50 border text-slate-900 px-4 py-3 rounded-xl text-xl font-mono outline-none transition-all group-hover:bg-white ${lockedAxis === 'w' ? 'border-orange-500 ring-1 ring-orange-200' : 'border-gray-200 focus:border-orange-500'}`}
                     />
@@ -159,7 +200,7 @@ const Calculator: React.FC = () => {
                 <div className="group">
                     <div className="flex justify-between mb-2">
                         <label className={`text-sm font-medium transition-colors ${lockedAxis === 'h' ? 'text-orange-600' : 'text-slate-500'}`}>
-                            Height {lockedAxis === 'h' && '(Locked)'}
+                            Height ({unit})
                         </label>
                         <button 
                             onClick={() => setLockedAxis('h')}
@@ -175,7 +216,8 @@ const Calculator: React.FC = () => {
                     </div>
                     <input
                         type="number"
-                        value={config.targetHeight}
+                        step="any"
+                        value={getDisplayValue(config.targetHeight)}
                         onChange={(e) => handleDimensionChange(e, 'h')}
                         className={`w-full bg-gray-50 border text-slate-900 px-4 py-3 rounded-xl text-xl font-mono outline-none transition-all group-hover:bg-white ${lockedAxis === 'h' ? 'border-orange-500 ring-1 ring-orange-200' : 'border-gray-200 focus:border-orange-500'}`}
                     />
@@ -319,12 +361,12 @@ const Calculator: React.FC = () => {
 
                {/* Visualizer Section */}
                <div className="bg-gray-100 rounded-3xl border border-gray-200 overflow-hidden shadow-inner break-inside-avoid">
-                  <Visualizer result={result} />
+                  <Visualizer result={result} unit={unit} />
                </div>
 
                {/* Stats Grid */}
                <div className="break-inside-avoid">
-                 <StatsPanel result={result} pitch={config.pitch} />
+                 <StatsPanel result={result} pitch={config.pitch} unit={unit} />
                </div>
                
                {/* Print Footer */}

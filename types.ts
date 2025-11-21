@@ -7,9 +7,11 @@ export enum PixelPitch {
   P5 = 5,
 }
 
+export type DimensionUnit = 'mm' | 'cm' | 'm';
+
 export interface ScreenConfig {
-  targetWidth: number; // in mm
-  targetHeight: number; // in mm
+  targetWidth: number; // always stored in mm
+  targetHeight: number; // always stored in mm
   pitch: PixelPitch;
 }
 

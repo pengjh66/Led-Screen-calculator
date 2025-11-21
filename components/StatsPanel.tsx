@@ -1,13 +1,27 @@
 import React from 'react';
-import { CalculationResult, PixelPitch } from '../types';
+import { CalculationResult, PixelPitch, DimensionUnit } from '../types';
 
 interface StatsPanelProps {
   result: CalculationResult;
   pitch: PixelPitch;
+  unit: DimensionUnit;
 }
 
-const StatsPanel: React.FC<StatsPanelProps> = ({ result, pitch }) => {
+const StatsPanel: React.FC<StatsPanelProps> = ({ result, pitch, unit }) => {
   
+  const getFactor = () => {
+    switch(unit) {
+      case 'm': return 1000;
+      case 'cm': return 10;
+      default: return 1;
+    }
+  };
+
+  const formatDim = (mm: number) => {
+    const val = mm / getFactor();
+    return parseFloat(val.toFixed(3));
+  };
+
   const StatCard = ({ label, value, subtext, icon }: { label: string, value: React.ReactNode, subtext?: string, icon: React.ReactNode }) => (
     <div className="bg-white border border-gray-200 p-6 print:p-4 rounded-2xl flex flex-col justify-between hover:border-orange-300 hover:shadow-lg hover:shadow-orange-500/5 transition-all duration-300 group h-full shadow-sm">
       <div className="flex justify-between items-start mb-6 print:mb-2">
@@ -57,8 +71,8 @@ const StatsPanel: React.FC<StatsPanelProps> = ({ result, pitch }) => {
         label="Dimensions" 
         value={
             <div className="flex flex-col leading-none gap-1">
-                <span>{result.actualWidth}<span className="text-lg text-slate-400 ml-1 font-sans font-normal">mm</span></span>
-                <span className="text-slate-500 text-2xl">× {result.actualHeight}<span className="text-sm ml-1 font-sans font-normal">mm</span></span>
+                <span>{formatDim(result.actualWidth)}<span className="text-lg text-slate-400 ml-1 font-sans font-normal">{unit}</span></span>
+                <span className="text-slate-500 text-2xl">× {formatDim(result.actualHeight)}<span className="text-sm ml-1 font-sans font-normal">{unit}</span></span>
             </div>
         }
         icon={

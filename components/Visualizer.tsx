@@ -1,11 +1,12 @@
 import React, { useMemo, useState } from 'react';
-import { CalculationResult } from '../types';
+import { CalculationResult, DimensionUnit } from '../types';
 
 interface VisualizerProps {
   result: CalculationResult;
+  unit: DimensionUnit;
 }
 
-const Visualizer: React.FC<VisualizerProps> = ({ result }) => {
+const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
   const [scale, setScale] = useState(1);
 
   const gridStyle = useMemo(() => {
@@ -28,6 +29,13 @@ const Visualizer: React.FC<VisualizerProps> = ({ result }) => {
   const handleZoomIn = () => setScale(prev => Math.min(3, prev + 0.1));
   const handleZoomOut = () => setScale(prev => Math.max(0.2, prev - 0.1));
   const handleFit = () => setScale(1);
+
+  const formatDim = (mm: number) => {
+    let val = mm;
+    if (unit === 'cm') val = mm / 10;
+    if (unit === 'm') val = mm / 1000;
+    return parseFloat(val.toFixed(3));
+  };
 
   return (
     <div className="w-full flex flex-col">
@@ -111,7 +119,7 @@ const Visualizer: React.FC<VisualizerProps> = ({ result }) => {
                   <div className="h-3 w-px bg-slate-400"></div>
                   <div className="h-px w-full bg-slate-300 flex items-center justify-center">
                      <span className="bg-white px-2 py-0.5 text-sm font-bold font-mono text-slate-800 border border-gray-200 rounded shadow-sm">
-                       {result.actualWidth} mm
+                       {formatDim(result.actualWidth)} {unit}
                      </span>
                   </div>
                   <div className="h-3 w-px bg-slate-400"></div>
@@ -124,7 +132,7 @@ const Visualizer: React.FC<VisualizerProps> = ({ result }) => {
                   <div className="w-3 h-px bg-slate-400"></div>
                   <div className="w-px h-full bg-slate-300 flex items-center justify-center relative">
                      <span className="absolute -rotate-90 bg-white px-2 py-0.5 text-sm font-bold font-mono text-slate-800 border border-gray-200 rounded shadow-sm">
-                       {result.actualHeight} mm
+                       {formatDim(result.actualHeight)} {unit}
                      </span>
                   </div>
                   <div className="w-3 h-px bg-slate-400"></div>
