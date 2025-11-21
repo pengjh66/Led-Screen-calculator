@@ -32,14 +32,14 @@ const Visualizer: React.FC<VisualizerProps> = ({ result }) => {
   return (
     <div className="w-full flex flex-col">
       {/* Header Bar */}
-      <div className="flex items-center justify-between bg-white px-4 md:px-8 py-4 border-b border-gray-200 flex-wrap gap-4">
+      <div className="flex items-center justify-between bg-white px-4 md:px-8 py-4 print:py-2 print:px-4 border-b border-gray-200 flex-wrap gap-4">
         <div className="text-sm uppercase font-bold tracking-wider text-slate-500 flex items-center gap-3">
-          <span className="w-2.5 h-2.5 bg-orange-500 rounded-full animate-pulse"></span>
+          <span className="w-2.5 h-2.5 bg-orange-500 rounded-full animate-pulse print:hidden"></span>
           Schematic View
         </div>
 
-        {/* Zoom Controls */}
-        <div className="flex items-center bg-gray-100 rounded-lg p-1 gap-1 order-3 md:order-2">
+        {/* Zoom Controls - Hidden on Print */}
+        <div className="flex items-center bg-gray-100 rounded-lg p-1 gap-1 order-3 md:order-2 no-print">
             <button 
                 onClick={handleZoomOut} 
                 className="p-1.5 hover:bg-white rounded-md text-slate-600 transition-colors focus:outline-none focus:ring-2 focus:ring-orange-200" 
@@ -75,7 +75,8 @@ const Visualizer: React.FC<VisualizerProps> = ({ result }) => {
       </div>
 
       {/* Visualization Area */}
-      <div className="w-full min-h-[500px] flex flex-col items-center justify-center p-8 bg-gray-50 relative overflow-hidden group">
+      {/* Reduced min-height and padding for print to save vertical space */}
+      <div className="w-full min-h-[500px] print:min-h-[350px] print:h-[350px] flex flex-col items-center justify-center p-8 print:p-2 bg-gray-50 relative overflow-hidden group">
         
         {/* Background Pattern */}
         <div className="absolute inset-0 opacity-[0.03]" 
@@ -87,7 +88,7 @@ const Visualizer: React.FC<VisualizerProps> = ({ result }) => {
 
         {/* Constraint Container: Fixed height, max width */}
         <div 
-            className="relative z-10 w-full max-w-5xl h-[420px] flex items-center justify-center transition-transform duration-200 ease-out"
+            className="relative z-10 w-full max-w-5xl h-[420px] print:h-[300px] flex items-center justify-center transition-transform duration-200 ease-out"
             style={{ transform: `scale(${scale})` }}
         >
           

@@ -14,12 +14,22 @@
       @media print {
         @page {
           size: A4 portrait;
-          margin: 10mm;
+          margin: 5mm; /* Tight margins to maximize space */
         }
         body {
           background-color: white !important;
           color: black !important;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
         }
+        
+        /* Scaling container to ensure fit */
+        #lumicalc-widget {
+          transform: scale(0.9); /* Slight scale down to ensure fit */
+          transform-origin: top center;
+          width: 100%;
+        }
+
         /* Utilities to hide UI elements during export */
         .no-print {
           display: none !important;
@@ -31,27 +41,29 @@
           grid-column: span 12 !important;
           display: block !important;
         }
-        /* Force background graphics (colors, gradients) to print */
-        * {
-          -webkit-print-color-adjust: exact !important;
-          print-color-adjust: exact !important;
-        }
+        
         /* Remove shadows for cleaner print */
-        .shadow-xl, .shadow-lg, .shadow-md, .shadow-sm {
+        .shadow-xl, .shadow-lg, .shadow-md, .shadow-sm, .shadow-inner {
           box-shadow: none !important;
-          border: 1px solid #e5e7eb !important; /* Add borders where shadows were */
+          border: 1px solid #e5e7eb !important;
         }
+        
         /* Ensure text contrasts are high */
         .text-slate-400 {
           color: #64748b !important;
         }
         /* Fix Visualizer background */
-        .bg-gray-100 {
-          background-color: #f3f4f6 !important;
+        .bg-gray-100, .bg-gray-50 {
+          background-color: #f9fafb !important;
+        }
+
+        /* Prevent page breaks inside key elements */
+        .break-inside-avoid {
+          break-inside: avoid;
         }
       }
     </style>
-<script type="importmap">
+  <script type="importmap">
 {
   "imports": {
     "react": "https://aistudiocdn.com/react@^19.2.0",
