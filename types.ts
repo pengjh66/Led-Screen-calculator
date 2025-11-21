@@ -1,0 +1,30 @@
+export enum PixelPitch {
+  P1_25 = 1.25,
+  P1_53 = 1.53,
+  P1_86 = 1.86,
+  P2_5 = 2.5,
+}
+
+export interface ScreenConfig {
+  targetWidth: number; // in mm
+  targetHeight: number; // in mm
+  pitch: PixelPitch;
+}
+
+export interface CalculationResult {
+  cols: number;
+  rows: number;
+  totalModules: number;
+  actualWidth: number; // mm
+  actualHeight: number; // mm
+  resolutionX: number;
+  resolutionY: number;
+  totalPixels: number;
+  aspectRatio: number;
+}
+
+export interface AIAnalysisState {
+  loading: boolean;
+  response: string | null;
+  error: string | null;
+}

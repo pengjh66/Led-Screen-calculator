@@ -1,0 +1,5 @@
+{
+  "name": "LumiCalc LED Configurator",
+  "description": "A professional LED display screen calculator and visualizer. Configure module layouts, calculate resolution based on pixel pitch, and get AI-powered installation advice.",
+  "requestFramePermissions": []
+}
