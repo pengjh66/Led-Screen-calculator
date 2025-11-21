@@ -1,30 +1,33 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { ScreenConfig, PixelPitch, CalculationResult } from '../types';
-import { MODULE_WIDTH_MM, MODULE_HEIGHT_MM, PIXEL_PITCH_OPTIONS, PRESET_SIZES } from '../constants';
+import { MODULE_WIDTH_MM, MODULE_HEIGHT_MM, PIXEL_PITCH_OPTIONS, PRESET_SIZES, ASPECT_RATIOS, RESOLUTION_TARGETS } from '../constants';
 import Visualizer from './Visualizer';
 import StatsPanel from './StatsPanel';
-import AIAdvisor from './AIAdvisor';
 
 const Calculator: React.FC = () => {
   const [config, setConfig] = useState<ScreenConfig>({
-    targetWidth: 3000,
-    targetHeight: 2000,
+    targetWidth: 4800,
+    targetHeight: 2700,
     pitch: PixelPitch.P1_86,
   });
 
   const [result, setResult] = useState<CalculationResult | null>(null);
 
+  // Core Calculation Logic
   const calculate = useCallback(() => {
     const modW = MODULE_WIDTH_MM;
     const modH = MODULE_HEIGHT_MM;
 
+    // Calculate module count based on target dimensions
     const cols = Math.max(1, Math.round(config.targetWidth / modW));
     const rows = Math.max(1, Math.round(config.targetHeight / modH));
 
+    // Calculate actual physical dimensions
     const actualWidth = cols * modW;
     const actualHeight = rows * modH;
     const totalModules = cols * rows;
 
+    // Calculate resolution based on pitch
     const resolutionX = Math.round(actualWidth / config.pitch);
     const resolutionY = Math.round(actualHeight / config.pitch);
 
@@ -45,6 +48,7 @@ const Calculator: React.FC = () => {
     calculate();
   }, [calculate]);
 
+  // Handlers
   const handleDimensionChange = (e: React.ChangeEvent<HTMLInputElement>, dim: 'w' | 'h') => {
     const val = parseInt(e.target.value) || 0;
     setConfig(prev => ({
@@ -53,132 +57,161 @@ const Calculator: React.FC = () => {
     }));
   };
 
+  const handleAspectRatio = (ratio: number) => {
+    // Keep width, adjust height to match ratio (snapped to nearest module)
+    const newHeight = config.targetWidth / ratio;
+    setConfig(prev => ({ ...prev, targetHeight: newHeight }));
+  };
+
+  const handleResolutionTarget = (targetWidthPx: number) => {
+    const idealPitch = config.targetWidth / targetWidthPx;
+    const closestOption = PIXEL_PITCH_OPTIONS.reduce((prev, curr) => {
+      return (Math.abs(curr.value - idealPitch) < Math.abs(prev.value - idealPitch) ? curr : prev);
+    });
+    setConfig(prev => ({ ...prev, pitch: closestOption.value }));
+  };
+
   return (
-    <div className="max-w-7xl mx-auto px-4 md:px-6">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+    <div className="max-w-[1600px] mx-auto px-4 md:px-8">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-12">
         
         {/* Left Column: Controls */}
-        <div className="lg:col-span-4 space-y-8">
+        <div className="xl:col-span-4 space-y-8">
           
-          {/* Introduction */}
-          <div>
+          <div className="pb-2 border-b border-zinc-800">
             <h1 className="text-3xl font-bold text-white tracking-tight mb-2">
-              Configure Your Wall
+              Screen Config
             </h1>
-            <p className="text-zinc-400 text-sm leading-relaxed">
-              Enter your target dimensions. The system will automatically calculate the nearest module configuration.
+            <p className="text-zinc-400 text-base">
+              Customize dimensions and resolution.
             </p>
           </div>
 
-          {/* Configuration Panel */}
-          <div className="space-y-8">
+          {/* Section 1: Dimensions */}
+          <div className="bg-zinc-900/30 rounded-2xl p-6 border border-zinc-800">
+            <h2 className="text-white font-semibold text-lg mb-5 flex items-center gap-2">
+                <span className="w-1 h-5 bg-blue-500 rounded-full"></span>
+                Dimensions (mm)
+            </h2>
             
-            {/* Dimensions Input Group */}
-            <div className="bg-[#0A0A0A] rounded-2xl p-6 border border-zinc-800 shadow-2xl shadow-black/50">
-              <div className="flex items-center justify-between mb-6">
-                 <h2 className="text-zinc-100 font-semibold flex items-center gap-2">
-                  <svg className="w-5 h-5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 4l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
-                  </svg>
-                  Target Dimensions
-                 </h2>
-                 <span className="text-[10px] font-mono text-zinc-600 bg-zinc-900 px-2 py-1 rounded border border-zinc-800">MM</span>
-              </div>
-              
-              <div className="space-y-5">
-                <div className="relative group">
-                  <label className="block text-zinc-500 text-[11px] uppercase font-bold tracking-wider mb-2 ml-1 group-focus-within:text-blue-500 transition-colors">Width</label>
-                  <div className="relative">
+            <div className="grid grid-cols-2 gap-4 mb-6">
+                <div className="group">
+                    <label className="block text-zinc-400 text-sm font-medium mb-2">Total Width</label>
                     <input
-                      type="number"
-                      value={config.targetWidth}
-                      onChange={(e) => handleDimensionChange(e, 'w')}
-                      className="w-full bg-zinc-900/50 border border-zinc-800 text-zinc-100 px-4 py-3 rounded-xl text-lg font-mono focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 outline-none transition-all pl-12"
+                        type="number"
+                        value={config.targetWidth}
+                        onChange={(e) => handleDimensionChange(e, 'w')}
+                        className="w-full bg-black/40 border border-zinc-700 focus:border-blue-500 text-white px-4 py-3 rounded-xl text-xl font-mono outline-none transition-all group-hover:bg-black/60"
                     />
-                    <div className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-600 font-mono text-sm">W:</div>
-                  </div>
                 </div>
-
-                <div className="relative group">
-                  <label className="block text-zinc-500 text-[11px] uppercase font-bold tracking-wider mb-2 ml-1 group-focus-within:text-blue-500 transition-colors">Height</label>
-                  <div className="relative">
+                <div className="group">
+                    <label className="block text-zinc-400 text-sm font-medium mb-2">Total Height</label>
                     <input
-                      type="number"
-                      value={config.targetHeight}
-                      onChange={(e) => handleDimensionChange(e, 'h')}
-                      className="w-full bg-zinc-900/50 border border-zinc-800 text-zinc-100 px-4 py-3 rounded-xl text-lg font-mono focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 outline-none transition-all pl-12"
+                        type="number"
+                        value={config.targetHeight}
+                        onChange={(e) => handleDimensionChange(e, 'h')}
+                        className="w-full bg-black/40 border border-zinc-700 focus:border-blue-500 text-white px-4 py-3 rounded-xl text-xl font-mono outline-none transition-all group-hover:bg-black/60"
                     />
-                    <div className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-600 font-mono text-sm">H:</div>
-                  </div>
                 </div>
-              </div>
-
-              <div className="mt-8">
-                 <label className="block text-zinc-600 text-[10px] uppercase font-bold tracking-wider mb-3">Quick Presets</label>
-                 <div className="grid grid-cols-2 gap-2">
-                   {PRESET_SIZES.map((preset, idx) => (
-                     <button
-                      key={idx}
-                      onClick={() => setConfig(prev => ({ ...prev, targetWidth: preset.width, targetHeight: preset.height }))}
-                      className="text-xs bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-zinc-200 px-3 py-2.5 rounded-lg border border-zinc-800 transition-all text-left flex items-center justify-between group"
-                     >
-                       <span>{preset.label}</span>
-                       <span className="opacity-0 group-hover:opacity-100 transition-opacity text-blue-500">→</span>
-                     </button>
-                   ))}
-                 </div>
-              </div>
             </div>
 
-            {/* Pitch Selection */}
-            <div className="bg-[#0A0A0A] rounded-2xl p-6 border border-zinc-800 shadow-2xl shadow-black/50">
-              <h2 className="text-zinc-100 font-semibold mb-4 flex items-center gap-2">
-                <svg className="w-5 h-5 text-purple-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
-                </svg>
+            <div className="space-y-3">
+                <label className="block text-zinc-400 text-sm font-medium">Force Aspect Ratio</label>
+                <div className="grid grid-cols-4 gap-3">
+                    {ASPECT_RATIOS.map((ratio) => (
+                    <button
+                        key={ratio.label}
+                        onClick={() => handleAspectRatio(ratio.value)}
+                        className="bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 hover:border-zinc-500 text-zinc-200 rounded-lg py-3 flex flex-col items-center justify-center transition-all"
+                    >
+                        <span className="font-bold text-sm">{ratio.label}</span>
+                    </button>
+                    ))}
+                </div>
+            </div>
+          </div>
+
+          {/* Section 2: Pixel Pitch */}
+          <div className="bg-zinc-900/30 rounded-2xl p-6 border border-zinc-800">
+            <h2 className="text-white font-semibold text-lg mb-5 flex items-center gap-2">
+                <span className="w-1 h-5 bg-purple-500 rounded-full"></span>
                 Pixel Pitch
-              </h2>
-              <div className="relative">
-                <select
-                  value={config.pitch}
-                  onChange={(e) => setConfig(prev => ({ ...prev, pitch: parseFloat(e.target.value) }))}
-                  className="w-full bg-zinc-900/50 border border-zinc-800 text-zinc-200 px-4 py-3 rounded-xl text-sm focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 outline-none appearance-none cursor-pointer transition-all"
-                >
-                  {PIXEL_PITCH_OPTIONS.map(opt => (
-                    <option key={opt.value} value={opt.value}>{opt.label}</option>
-                  ))}
-                </select>
-                <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-zinc-500">
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                  </svg>
-                </div>
-              </div>
-              <p className="text-xs text-zinc-500 mt-3 leading-relaxed">
-                Smaller pitch values (e.g., P1.25) offer higher resolution and closer viewing distances but are higher cost.
-              </p>
+            </h2>
+
+            {/* Pitch Selection Cards */}
+            <div className="grid grid-cols-1 gap-3 mb-6">
+                {PIXEL_PITCH_OPTIONS.map(opt => (
+                    <button
+                        key={opt.value}
+                        onClick={() => setConfig(prev => ({ ...prev, pitch: opt.value }))}
+                        className={`relative flex items-center justify-between p-4 rounded-xl border transition-all text-left group ${
+                            config.pitch === opt.value 
+                            ? 'bg-purple-500/10 border-purple-500 shadow-lg shadow-purple-900/20' 
+                            : 'bg-black/40 border-zinc-800 hover:border-zinc-600 hover:bg-zinc-800/50'
+                        }`}
+                    >
+                        <div>
+                            <div className={`text-lg font-bold font-mono ${config.pitch === opt.value ? 'text-white' : 'text-zinc-300'}`}>
+                                P{opt.value}
+                            </div>
+                            <div className="text-sm text-zinc-500 group-hover:text-zinc-400">{opt.label}</div>
+                        </div>
+                        {config.pitch === opt.value && (
+                            <div className="w-4 h-4 rounded-full bg-purple-500 shadow-[0_0_10px_rgba(168,85,247,0.5)]"></div>
+                        )}
+                    </button>
+                ))}
             </div>
 
+            <div className="pt-4 border-t border-zinc-800/50">
+                <label className="block text-zinc-400 text-sm font-medium mb-3">
+                    Auto-select Pitch for Resolution
+                </label>
+                <div className="grid grid-cols-3 gap-3">
+                    {RESOLUTION_TARGETS.map((res) => (
+                    <button
+                        key={res.label}
+                        onClick={() => handleResolutionTarget(res.width)}
+                        className="bg-zinc-800 hover:bg-purple-600/20 border border-zinc-700 hover:border-purple-500 text-zinc-300 hover:text-white rounded-lg py-2.5 px-2 transition-all"
+                    >
+                        <div className="font-bold text-sm">{res.label}</div>
+                        <div className="text-[10px] opacity-60 font-mono mt-0.5">≥{res.width}px</div>
+                    </button>
+                    ))}
+                </div>
+            </div>
+          </div>
+
+          {/* Section 3: Quick Presets */}
+          <div className="bg-zinc-900/30 rounded-2xl p-6 border border-zinc-800">
+             <h2 className="text-white font-semibold text-lg mb-4">Common Sizes</h2>
+             <div className="grid grid-cols-1 gap-2">
+                {PRESET_SIZES.map((preset, idx) => (
+                    <button
+                    key={idx}
+                    onClick={() => setConfig(prev => ({ ...prev, targetWidth: preset.width, targetHeight: preset.height }))}
+                    className="w-full text-sm bg-zinc-800/50 hover:bg-zinc-800 text-zinc-300 hover:text-white px-4 py-3 rounded-lg border border-transparent hover:border-zinc-600 transition-all text-left flex items-center justify-between"
+                    >
+                    <span className="font-medium">{preset.label}</span>
+                    <span className="text-zinc-500 font-mono text-xs">{preset.width}×{preset.height}</span>
+                    </button>
+                ))}
+             </div>
           </div>
         </div>
 
         {/* Right Column: Visualization & Stats */}
-        <div className="lg:col-span-8 space-y-6">
+        <div className="xl:col-span-8 space-y-8">
           {result && (
-            <div className="animate-fade-in">
+            <div className="animate-fade-in space-y-8 sticky top-24">
                {/* Visualizer Section */}
-               <div className="bg-[#0A0A0A] rounded-3xl border border-zinc-800 overflow-hidden shadow-2xl shadow-black/50">
+               <div className="bg-zinc-900/20 rounded-3xl border border-zinc-800 overflow-hidden">
                   <Visualizer result={result} />
                </div>
 
                {/* Stats Grid */}
-               <div className="mt-6">
+               <div>
                  <StatsPanel result={result} pitch={config.pitch} />
-               </div>
-
-               {/* AI Section */}
-               <div className="mt-6">
-                 <AIAdvisor result={result} pitch={config.pitch} />
                </div>
             </div>
           )}
