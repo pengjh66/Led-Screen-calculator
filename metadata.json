@@ -1,5 +1,5 @@
 {
-  "name": "Wefone Calculator",
-  "description": "Professional LED display screen calculator and visualizer by Wefone. Configure module layouts, calculate resolution based on pixel pitch, and get installation advice.",
+  "name": "LED Video Wall Calculator",
+  "description": "Professional LED display screen calculator. Configure module layouts, calculate resolution based on pixel pitch, and visualize screen dimensions.",
   "requestFramePermissions": []
 }
