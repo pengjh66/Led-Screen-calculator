@@ -8,6 +8,8 @@ export const PIXEL_PITCH_OPTIONS = [
   { value: PixelPitch.P1_53, label: 'P1.53 (High Def)' },
   { value: PixelPitch.P1_86, label: 'P1.86 (Standard)' },
   { value: PixelPitch.P2_5, label: 'P2.5 (Entry Level)' },
+  { value: PixelPitch.P4, label: 'P4 (Outdoor)' },
+  { value: PixelPitch.P5, label: 'P5 (Outdoor)' },
 ];
 
 export const ASPECT_RATIOS = [

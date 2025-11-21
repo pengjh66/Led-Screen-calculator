@@ -3,6 +3,8 @@ export enum PixelPitch {
   P1_53 = 1.53,
   P1_86 = 1.86,
   P2_5 = 2.5,
+  P4 = 4,
+  P5 = 5,
 }
 
 export interface ScreenConfig {
