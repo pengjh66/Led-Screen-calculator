@@ -94,12 +94,23 @@ const Calculator: React.FC = () => {
     setConfig(prev => ({ ...prev, pitch: closestOption.value }));
   };
 
+  const handleExport = () => {
+    window.print();
+  };
+
   return (
     <div className="max-w-[1600px] mx-auto px-4 md:px-8">
+      
+      {/* Print Header (Only Visible on Print) */}
+      <div className="hidden print:flex flex-col items-center justify-center mb-10 border-b-2 border-orange-500 pb-6">
+         <h1 className="text-3xl font-bold text-slate-900">Wefone LED Calculator Report</h1>
+         <p className="text-slate-500 text-sm mt-2">Generated Configuration Specification</p>
+      </div>
+
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-12">
         
-        {/* Left Column: Controls */}
-        <div className="xl:col-span-4 space-y-8">
+        {/* Left Column: Controls (Hidden on Print) */}
+        <div className="xl:col-span-4 space-y-8 no-print">
           
           <div className="pb-2 border-b border-gray-200">
             <h1 className="text-3xl font-bold text-slate-900 tracking-tight mb-2">
@@ -290,9 +301,22 @@ const Calculator: React.FC = () => {
         </div>
 
         {/* Right Column: Visualization & Stats */}
-        <div className="xl:col-span-8 space-y-8">
+        <div className="xl:col-span-8 space-y-8 print-full-width">
           {result && (
             <div className="animate-fade-in space-y-8 sticky top-24">
+               {/* Action Bar for Print (Hidden when printing) */}
+               <div className="flex justify-end no-print">
+                  <button 
+                    onClick={handleExport}
+                    className="flex items-center gap-2 bg-slate-900 hover:bg-orange-600 text-white px-6 py-3 rounded-xl font-bold transition-all shadow-lg hover:shadow-orange-500/30"
+                  >
+                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                    </svg>
+                    Export PDF / Print Report
+                  </button>
+               </div>
+
                {/* Visualizer Section */}
                <div className="bg-gray-100 rounded-3xl border border-gray-200 overflow-hidden shadow-inner">
                   <Visualizer result={result} />
@@ -301,6 +325,11 @@ const Calculator: React.FC = () => {
                {/* Stats Grid */}
                <div>
                  <StatsPanel result={result} pitch={config.pitch} />
+               </div>
+               
+               {/* Print Footer */}
+               <div className="hidden print:block text-center text-slate-400 text-xs mt-10 pt-10 border-t border-gray-200">
+                  Wefone LED Calculator - www.wefoneled.com
                </div>
             </div>
           )}

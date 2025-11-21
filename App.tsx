@@ -4,8 +4,8 @@ import Calculator from './components/Calculator';
 const App: React.FC = () => {
   return (
     <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-orange-500/30">
-      {/* Minimalist Navbar */}
-      <nav className="border-b border-gray-200 bg-white/95 backdrop-blur-md sticky top-0 z-50">
+      {/* Minimalist Navbar - Hidden on Print */}
+      <nav className="border-b border-gray-200 bg-white/95 backdrop-blur-md sticky top-0 z-50 no-print">
         <div className="max-w-[1600px] mx-auto px-8 h-20 flex items-center justify-between">
           <div className="flex items-center gap-3">
             {/* Icon */}
@@ -17,10 +17,10 @@ const App: React.FC = () => {
             {/* Text Logo */}
             <div className="flex flex-col leading-tight">
               <span className="text-xl font-extrabold text-slate-900 tracking-tight">
-                LED Video Wall <span className="text-orange-600">Calculator</span>
+                Wefone <span className="text-orange-600">LED Calculator</span>
               </span>
               <span className="text-[10px] font-semibold text-slate-400 tracking-widest uppercase">
-                Configuration Tool
+                Professional Configuration Tool
               </span>
             </div>
           </div>
