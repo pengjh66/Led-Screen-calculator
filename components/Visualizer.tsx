@@ -109,8 +109,9 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
               aspectRatio: `${result.actualWidth} / ${result.actualHeight}`,
               width: 'auto',
               height: 'auto',
-              // Strict reservation of space for dimension labels so they aren't cut off
-              maxWidth: 'calc(100% - 120px)', 
+              // Maximized screen fit: Allow it to take up as much space as possible
+              // while leaving just enough margin (50px sides, 40px top/bottom) for dimension labels
+              maxWidth: 'calc(100% - 100px)', 
               maxHeight: 'calc(100% - 80px)', 
               minWidth: '0',
               minHeight: '0',
