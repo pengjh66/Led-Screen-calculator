@@ -95,15 +95,19 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
         >
           
           {/* The Screen Schematic Box */}
-          {/* We use max-width/height 85% to leave 15% padding for the dimension lines so they aren't cut off */}
+          {/* 
+              We use calc(100% - X px) to strictly reserve space for dimension markers.
+              Top marker needs ~40px. Left marker needs ~60px.
+              This ensures "FIT" always shows all content without clipping.
+          */}
           <div 
             className="relative shadow-2xl shadow-slate-400/20 transition-all duration-500 ease-out bg-slate-800 ring-1 ring-black/10"
             style={{ 
               aspectRatio: `${result.actualWidth} / ${result.actualHeight}`,
               width: 'auto',
               height: 'auto',
-              maxWidth: '85%',
-              maxHeight: '85%',
+              maxWidth: 'calc(100% - 120px)', // Reserve 60px each side (enough for left marker)
+              maxHeight: 'calc(100% - 80px)', // Reserve 40px top/bottom (enough for top marker)
               minWidth: '0',
               minHeight: '0',
             }}
