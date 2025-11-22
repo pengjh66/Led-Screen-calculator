@@ -48,8 +48,8 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
     <div className="w-full flex flex-col">
       {/* Header Bar */}
       <div className="flex items-center justify-between bg-white px-4 md:px-8 py-4 print:py-2 print:px-4 border-b border-gray-200 flex-wrap gap-4">
-        <div className="text-sm uppercase font-bold tracking-wider text-slate-500 flex items-center gap-3">
-          <span className="w-2.5 h-2.5 bg-orange-500 rounded-full animate-pulse print:hidden"></span>
+        <div className="text-sm uppercase font-extrabold tracking-wider text-amber-600 flex items-center gap-3">
+          <span className="w-3 h-3 bg-amber-500 rounded-full animate-pulse print:hidden shadow shadow-amber-500/50"></span>
           Schematic View
         </div>
 
@@ -57,35 +57,35 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
         <div className="flex items-center bg-gray-100 rounded-lg p-1 gap-1 order-3 md:order-2 no-print">
             <button 
                 onClick={handleZoomOut} 
-                className="p-1.5 hover:bg-white rounded-md text-slate-600 transition-colors focus:outline-none focus:ring-2 focus:ring-orange-200" 
+                className="p-1.5 hover:bg-white rounded-md text-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-amber-200" 
                 title="Zoom Out"
             >
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 12H4" />
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M20 12H4" />
                 </svg>
             </button>
-            <span className="text-xs font-mono text-slate-500 w-10 text-center select-none">{Math.round(scale * 100)}%</span>
+            <span className="text-xs font-black text-black w-10 text-center select-none">{Math.round(scale * 100)}%</span>
             <button 
                 onClick={handleZoomIn} 
-                className="p-1.5 hover:bg-white rounded-md text-slate-600 transition-colors focus:outline-none focus:ring-2 focus:ring-orange-200" 
+                className="p-1.5 hover:bg-white rounded-md text-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-amber-200" 
                 title="Zoom In"
             >
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M12 4v16m8-8H4" />
                 </svg>
             </button>
             <div className="w-px h-4 bg-gray-300 mx-1"></div>
             <button 
                 onClick={handleFit} 
-                className="px-2 py-1 text-xs font-bold text-slate-600 hover:bg-white rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-orange-200"
+                className="px-2 py-1 text-xs font-black text-slate-800 hover:bg-white rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-amber-200"
                 title="Reset to Fit"
             >
                 FIT
             </button>
         </div>
 
-        <div className="text-sm font-mono text-slate-500 order-2 md:order-3">
-          ASPECT RATIO <span className="text-slate-800 font-bold ml-2 text-base">{result.aspectRatio.toFixed(2)}:1</span>
+        <div className="text-sm font-bold text-amber-600 order-2 md:order-3 flex items-baseline gap-2">
+          ASPECT RATIO <span className="text-black font-black text-xl">{result.aspectRatio.toFixed(2)}:1</span>
         </div>
       </div>
 
@@ -134,7 +134,7 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
                <div className="flex items-center gap-2 w-full">
                   <div className="h-2 w-px bg-slate-400"></div>
                   <div className="h-px w-full bg-slate-300 flex items-center justify-center">
-                     <span className="bg-white px-1.5 py-0.5 text-xs font-bold font-mono text-slate-800 border border-gray-200 rounded shadow-sm">
+                     <span className="bg-white px-2 py-0.5 text-xs font-black font-mono text-black border border-gray-200 rounded shadow-sm">
                        {formatDim(result.actualWidth)} {unit}
                      </span>
                   </div>
@@ -147,7 +147,7 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
                <div className="h-full flex flex-col items-center justify-between py-0">
                   <div className="w-2 h-px bg-slate-400"></div>
                   <div className="w-px h-full bg-slate-300 flex items-center justify-center relative">
-                     <span className="absolute -rotate-90 bg-white px-1.5 py-0.5 text-xs font-bold font-mono text-slate-800 border border-gray-200 rounded shadow-sm">
+                     <span className="absolute -rotate-90 bg-white px-2 py-0.5 text-xs font-black font-mono text-black border border-gray-200 rounded shadow-sm">
                        {formatDim(result.actualHeight)} {unit}
                      </span>
                   </div>
@@ -167,7 +167,7 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
                       style={ledPatternStyle}
                     >
                         {/* Hover effect highlight */}
-                        <div className="absolute inset-0 bg-orange-500/0 hover:bg-orange-500/30 transition-colors"></div>
+                        <div className="absolute inset-0 bg-amber-500/0 hover:bg-amber-500/30 transition-colors"></div>
                     </div>
                   ))}
                 </div>
@@ -177,7 +177,7 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
                     className="w-full h-full flex items-center justify-center border border-white/10"
                     style={ledPatternStyle}
                 >
-                   <span className="text-white/50 text-sm font-mono bg-black/50 px-3 py-1 rounded backdrop-blur-sm border border-white/10">
+                   <span className="text-white/70 text-sm font-bold bg-black/60 px-3 py-1 rounded backdrop-blur-sm border border-white/10">
                        Dense Module Grid ({result.totalModules})
                    </span>
                 </div>
