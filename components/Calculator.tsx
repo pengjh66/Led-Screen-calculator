@@ -13,7 +13,8 @@ const Calculator: React.FC = () => {
     orientation: 'landscape',
   });
 
-  const [screenLabel, setScreenLabel] = useState<string>('Main Video Wall');
+  // Set default value to "Sample Screen"
+  const [screenLabel, setScreenLabel] = useState<string>('Sample Screen');
   const [result, setResult] = useState<CalculationResult | null>(null);
   const [unit, setUnit] = useState<DimensionUnit>('mm');
   

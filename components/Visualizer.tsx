@@ -39,6 +39,11 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
     backgroundSize: '6px 6px', // Creates the dot matrix look
   };
 
+  // Logic to determine sizing strategy
+  // If screen is very wide (> 2:1), we constrain by Width.
+  // Otherwise (Standard 16:9, 4:3, or Portrait), we constrain by Height.
+  const isUltrawide = result.aspectRatio > 2.2;
+
   return (
     <div className="w-full flex flex-col">
       {/* Header Bar */}
@@ -107,12 +112,18 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
             className="relative shadow-2xl shadow-slate-400/20 transition-all duration-500 ease-out ring-1 ring-black/10"
             style={{ 
               aspectRatio: `${result.actualWidth} / ${result.actualHeight}`,
-              width: 'auto',
-              height: 'auto',
-              // Maximized screen fit: Allow it to take up as much space as possible
-              // while leaving just enough margin (50px sides, 40px top/bottom) for dimension labels
-              maxWidth: 'calc(100% - 100px)', 
+              
+              // Sizing Logic:
+              // If Ultrawide: Fill Width, Height Auto
+              // If Standard/Tall: Fill Height, Width Auto
+              // We use calc() to reserve exactly 120px horizontal and 80px vertical for dimension labels
+              width: isUltrawide ? 'calc(100% - 120px)' : 'auto',
+              height: isUltrawide ? 'auto' : 'calc(100% - 80px)',
+              
+              // Safety caps to ensure it never exceeds the container minus margins
+              maxWidth: 'calc(100% - 120px)', 
               maxHeight: 'calc(100% - 80px)', 
+              
               minWidth: '0',
               minHeight: '0',
             }}
