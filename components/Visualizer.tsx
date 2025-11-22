@@ -84,7 +84,7 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
 
       {/* Visualization Area */}
       {/* Reduced min-height and padding for print to save vertical space */}
-      <div className="w-full min-h-[500px] print:min-h-[350px] print:h-[350px] flex flex-col items-center justify-center p-8 print:p-2 bg-gray-50 relative overflow-hidden group">
+      <div className="w-full min-h-[500px] print:min-h-[260px] print:h-[260px] flex flex-col items-center justify-center p-8 print:p-4 bg-gray-50 relative overflow-hidden group">
         
         {/* Background Pattern */}
         <div className="absolute inset-0 opacity-[0.03]" 
@@ -96,7 +96,7 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
 
         {/* Constraint Container: Fixed height, max width */}
         <div 
-            className="relative z-10 w-full max-w-5xl h-[420px] print:h-[300px] flex items-center justify-center transition-transform duration-200 ease-out"
+            className="relative z-10 w-full max-w-5xl h-[420px] print:h-[240px] flex items-center justify-center transition-transform duration-200 ease-out"
             style={{ transform: `scale(${scale})` }}
         >
           

@@ -14,20 +14,25 @@
       @media print {
         @page {
           size: A4 portrait;
-          margin: 5mm; /* Tight margins to maximize space */
+          margin: 8mm; /* Moderate margins */
         }
-        body {
+        html, body {
+          height: auto;
+          margin: 0;
+          padding: 0;
           background-color: white !important;
           color: black !important;
           -webkit-print-color-adjust: exact !important;
           print-color-adjust: exact !important;
+          overflow: visible !important;
         }
         
-        /* Scaling container to ensure fit */
+        /* Global scaling container to ensure single page fit */
         #lumicalc-widget {
-          transform: scale(0.9); /* Slight scale down to ensure fit */
+          transform: scale(0.85); /* 85% scale to safely fit everything */
           transform-origin: top center;
-          width: 100%;
+          width: 117%; /* Compensate for scale down (100 / 0.85) */
+          margin-left: -8.5%; /* Center the scaled content */
         }
 
         /* Utilities to hide UI elements during export */
@@ -40,6 +45,8 @@
           max-width: none !important;
           grid-column: span 12 !important;
           display: block !important;
+          margin: 0 !important;
+          padding: 0 !important;
         }
         
         /* Remove shadows for cleaner print */
@@ -62,18 +69,19 @@
         /* Prevent page breaks inside key elements */
         .break-inside-avoid {
           break-inside: avoid;
+          page-break-inside: avoid;
         }
       }
     </style>
   <script type="importmap">
 {
   "imports": {
-    "react": "https://aistudiocdn.com/react@^19.2.0",
-    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
-    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "@vitejs/plugin-react": "https://aistudiocdn.com/@vitejs/plugin-react@^5.1.1",
     "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
     "vite": "https://aistudiocdn.com/vite@^7.2.4",
-    "@vitejs/plugin-react": "https://aistudiocdn.com/@vitejs/plugin-react@^5.1.1"
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0"
   }
 }
 </script>

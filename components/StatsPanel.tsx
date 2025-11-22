@@ -31,7 +31,7 @@ const StatsPanel: React.FC<StatsPanelProps> = ({ result, pitch, unit }) => {
   };
 
   const StatCard = ({ label, value, subtext, icon }: { label: string, value: React.ReactNode, subtext?: string, icon: React.ReactNode }) => (
-    <div className="bg-white border border-gray-200 p-6 print:p-4 rounded-2xl flex flex-col justify-between hover:border-orange-300 hover:shadow-lg hover:shadow-orange-500/5 transition-all duration-300 group h-full shadow-sm break-inside-avoid">
+    <div className="bg-white border border-gray-200 p-6 print:p-3 rounded-2xl flex flex-col justify-between hover:border-orange-300 hover:shadow-lg hover:shadow-orange-500/5 transition-all duration-300 group h-full shadow-sm break-inside-avoid">
       <div className="flex justify-between items-start mb-6 print:mb-2">
         <div className="text-sm font-bold text-slate-400 uppercase tracking-wide group-hover:text-slate-600 transition-colors">{label}</div>
         <div className="text-slate-400 group-hover:text-orange-500 transition-colors transform group-hover:scale-110 duration-300">
@@ -39,17 +39,17 @@ const StatsPanel: React.FC<StatsPanelProps> = ({ result, pitch, unit }) => {
         </div>
       </div>
       <div>
-        <div className="text-3xl xl:text-4xl font-bold text-slate-900 font-mono tracking-tight">{value}</div>
-        {subtext && <div className="text-sm text-slate-500 mt-2 font-medium">{subtext}</div>}
+        <div className="text-3xl xl:text-4xl print:text-2xl font-bold text-slate-900 font-mono tracking-tight">{value}</div>
+        {subtext && <div className="text-sm text-slate-500 mt-2 print:mt-1 font-medium">{subtext}</div>}
       </div>
     </div>
   );
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 print:gap-4">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 print:grid-cols-4 gap-6 print:gap-3">
       
       {/* Resolution */}
-      <div className="md:col-span-2 bg-white border border-gray-200 p-8 print:p-4 rounded-2xl flex flex-col justify-between relative overflow-hidden group shadow-sm hover:shadow-lg transition-all duration-300 hover:border-orange-300 break-inside-avoid">
+      <div className="md:col-span-2 print:col-span-2 bg-white border border-gray-200 p-8 print:p-3 rounded-2xl flex flex-col justify-between relative overflow-hidden group shadow-sm hover:shadow-lg transition-all duration-300 hover:border-orange-300 break-inside-avoid">
         {/* Gradient background subtle */}
         <div className="absolute inset-0 bg-gradient-to-br from-white via-orange-50/50 to-orange-100/20"></div>
         <div className="absolute top-0 right-0 p-40 bg-orange-500/5 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
@@ -62,11 +62,11 @@ const StatsPanel: React.FC<StatsPanelProps> = ({ result, pitch, unit }) => {
         </div>
         
         <div className="relative z-10">
-          <div className="text-4xl lg:text-6xl font-bold text-slate-900 font-mono tracking-tight flex items-baseline gap-3 mb-2">
-            {result.resolutionX} <span className="text-slate-400 text-3xl font-light">×</span> {result.resolutionY}
+          <div className="text-4xl lg:text-6xl print:text-3xl font-bold text-slate-900 font-mono tracking-tight flex items-baseline gap-3 mb-2 print:mb-1">
+            {result.resolutionX} <span className="text-slate-400 text-3xl print:text-xl font-light">×</span> {result.resolutionY}
           </div>
-          <div className="flex items-center gap-3 mt-4">
-             <span className="bg-orange-100 border border-orange-200 text-orange-700 px-3 py-1 rounded-md text-sm font-medium">
+          <div className="flex items-center gap-3 mt-4 print:mt-1">
+             <span className="bg-orange-100 border border-orange-200 text-orange-700 px-3 py-1 print:px-2 print:py-0.5 rounded-md text-sm font-medium">
                 {(result.totalPixels / 1000000).toFixed(2)} Megapixels
              </span>
              <span className="text-slate-500 text-sm">Pitch: P{pitch}</span>
@@ -79,8 +79,8 @@ const StatsPanel: React.FC<StatsPanelProps> = ({ result, pitch, unit }) => {
         label="Dimensions" 
         value={
             <div className="flex flex-col leading-none gap-1">
-                <span>{formatDim(result.actualWidth)}<span className="text-lg text-slate-400 ml-1 font-sans font-normal">{unit}</span></span>
-                <span className="text-slate-500 text-2xl">× {formatDim(result.actualHeight)}<span className="text-sm ml-1 font-sans font-normal">{unit}</span></span>
+                <span>{formatDim(result.actualWidth)}<span className="text-lg print:text-sm text-slate-400 ml-1 font-sans font-normal">{unit}</span></span>
+                <span className="text-slate-500 text-2xl print:text-lg">× {formatDim(result.actualHeight)}<span className="text-sm ml-1 font-sans font-normal">{unit}</span></span>
             </div>
         }
         icon={
@@ -107,8 +107,8 @@ const StatsPanel: React.FC<StatsPanelProps> = ({ result, pitch, unit }) => {
         label="Power Consumption" 
         value={
           <div className="flex flex-col leading-none gap-1">
-            <span className="text-2xl">{formatPower(result.avgPower)} <span className="text-sm font-sans font-normal text-slate-400">Avg</span></span>
-            <span className="text-lg text-slate-500">{formatPower(result.maxPower)} <span className="text-xs font-sans font-normal text-slate-400">Max</span></span>
+            <span className="text-2xl print:text-xl">{formatPower(result.avgPower)} <span className="text-sm font-sans font-normal text-slate-400">Avg</span></span>
+            <span className="text-lg print:text-base text-slate-500">{formatPower(result.maxPower)} <span className="text-xs font-sans font-normal text-slate-400">Max</span></span>
           </div>
         }
         subtext="Estimated Draw"
@@ -123,7 +123,7 @@ const StatsPanel: React.FC<StatsPanelProps> = ({ result, pitch, unit }) => {
       <StatCard 
         label="Controller Info" 
         value={
-          <span className="text-4xl">{result.lanPorts} <span className="text-xl text-slate-500 font-sans font-normal">Ports</span></span>
+          <span className="text-4xl print:text-2xl">{result.lanPorts} <span className="text-xl print:text-base text-slate-500 font-sans font-normal">Ports</span></span>
         }
         subtext="600k Pixels per Port"
         icon={

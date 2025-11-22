@@ -142,7 +142,7 @@ const Calculator: React.FC = () => {
     <div className="max-w-[1600px] mx-auto px-4 md:px-8">
       
       {/* Print Header (Only Visible on Print) */}
-      <div className="hidden print:flex flex-col items-center justify-center mb-4 border-b-2 border-orange-500 pb-2">
+      <div className="hidden print:flex flex-col items-center justify-center mb-2 border-b-2 border-orange-500 pb-2">
          <h1 className="text-2xl font-bold text-slate-900">Wefone LED Calculator Report</h1>
          <p className="text-slate-500 text-xs mt-1">Generated Configuration Specification</p>
       </div>
@@ -424,9 +424,9 @@ const Calculator: React.FC = () => {
         </div>
 
         {/* Right Column: Visualization & Stats */}
-        <div className="xl:col-span-8 space-y-8 print:space-y-4 print-full-width">
+        <div className="xl:col-span-8 space-y-8 print:space-y-3 print-full-width">
           {result && (
-            <div className="animate-fade-in space-y-8 print:space-y-4 sticky top-24">
+            <div className="animate-fade-in space-y-8 print:space-y-3 top-24">
                {/* Action Bar for Print (Hidden when printing) */}
                <div className="flex justify-end no-print">
                   <button 
@@ -443,7 +443,7 @@ const Calculator: React.FC = () => {
                {/* Screen Label - Visible on Print and Screen */}
                <div>
                  <h2 className="text-3xl font-bold text-slate-900 print:text-2xl">{screenLabel}</h2>
-                 <div className="h-1 w-20 bg-orange-500 rounded-full mt-2"></div>
+                 <div className="h-1 w-20 bg-orange-500 rounded-full mt-2 print:mt-1"></div>
                </div>
 
                {/* Visualizer Section */}
