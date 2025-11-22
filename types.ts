@@ -1,3 +1,4 @@
+
 export enum PixelPitch {
   P1_25 = 1.25,
   P1_53 = 1.53,
@@ -35,6 +36,8 @@ export interface CalculationResult {
   maxPower: number; // Watts
   avgPower: number; // Watts
   lanPorts: number;
+  psuCount: number;
+  psuWatts: number;
 }
 
 export interface AIAnalysisState {

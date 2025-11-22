@@ -1,6 +1,7 @@
+
 import React, { useState, useEffect, useCallback } from 'react';
 import { ScreenConfig, CalculationResult, DimensionUnit } from '../types';
-import { MODULE_WIDTH_MM, MODULE_HEIGHT_MM, PIXEL_PITCH_OPTIONS, PRESET_SIZES, ASPECT_RATIOS, RESOLUTION_TARGETS, POWER_CONSUMPTION, LAN_PORT_CAPACITY } from '../constants';
+import { MODULE_WIDTH_MM, MODULE_HEIGHT_MM, PIXEL_PITCH_OPTIONS, PRESET_SIZES, ASPECT_RATIOS, RESOLUTION_TARGETS, POWER_CONSUMPTION, LAN_PORT_CAPACITY, PSU_SPECS } from '../constants';
 import Visualizer from './Visualizer';
 import StatsPanel from './StatsPanel';
 
@@ -59,6 +60,11 @@ const Calculator: React.FC = () => {
     const maxPower = totalModules * powerRates.max;
     const avgPower = totalModules * powerRates.avg;
 
+    // Power Supply Calculation
+    const psuSpec = PSU_SPECS[config.environment];
+    const psuCount = Math.ceil(totalModules / psuSpec.modulesPerPsu);
+    const psuWatts = psuSpec.watts;
+
     // LAN Port Calculation
     // Each port supports up to 600,000 pixels. If 1.2 ports needed, round to 2.
     const lanPorts = Math.ceil(totalPixels / LAN_PORT_CAPACITY);
@@ -76,6 +82,8 @@ const Calculator: React.FC = () => {
       maxPower,
       avgPower,
       lanPorts,
+      psuCount,
+      psuWatts,
     });
   }, [config]);
 
@@ -175,7 +183,7 @@ const Calculator: React.FC = () => {
                     value={screenLabel}
                     onChange={(e) => setScreenLabel(e.target.value)}
                     className="w-full bg-gray-50 border border-gray-200 text-slate-900 px-4 py-3 rounded-xl outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-200 transition-all font-medium"
-                    placeholder="Sample Screen"
+                    placeholder="enter the project name"
                 />
              </div>
           </div>

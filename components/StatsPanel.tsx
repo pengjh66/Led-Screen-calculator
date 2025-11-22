@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { CalculationResult, DimensionUnit } from '../types';
 
@@ -115,6 +116,22 @@ const StatsPanel: React.FC<StatsPanelProps> = ({ result, pitch, unit }) => {
         icon={
             <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+        }
+      />
+
+      {/* Power Supplies (New) */}
+      <StatCard 
+        label="Power Supplies" 
+        value={
+          <div className="flex flex-col leading-none gap-1">
+            <span>{result.psuCount} <span className="text-lg print:text-xs text-slate-400 ml-1 font-sans font-normal">Units</span></span>
+          </div>
+        }
+        subtext={`${result.psuWatts}W per PSU`}
+        icon={
+            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
             </svg>
         }
       />

@@ -1,3 +1,4 @@
+
 import { PixelPitch } from './types';
 
 export const MODULE_WIDTH_MM = 320;
@@ -8,6 +9,11 @@ export const LAN_PORT_CAPACITY = 600000;
 export const POWER_CONSUMPTION = {
   indoor: { max: 30, avg: 15 }, // Watts per module
   outdoor: { max: 40, avg: 20 }, // Watts per module
+};
+
+export const PSU_SPECS = {
+  indoor: { modulesPerPsu: 6, watts: 200 },
+  outdoor: { modulesPerPsu: 6, watts: 300 },
 };
 
 export const PIXEL_PITCH_OPTIONS = [
