@@ -174,7 +174,7 @@ const Calculator: React.FC = () => {
                     value={screenLabel}
                     onChange={(e) => setScreenLabel(e.target.value)}
                     className="w-full bg-gray-50 border border-gray-200 text-slate-900 px-4 py-3 rounded-xl outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-200 transition-all font-medium"
-                    placeholder="e.g. Lobby Main Wall"
+                    placeholder="enter the project name"
                 />
              </div>
           </div>

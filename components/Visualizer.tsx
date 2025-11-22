@@ -78,7 +78,7 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
       </div>
 
       {/* Visualization Area */}
-      <div className="w-full min-h-[500px] print:min-h-[240px] print:h-[240px] flex flex-col items-center justify-center p-12 print:p-8 bg-gray-50 relative overflow-hidden group">
+      <div className="w-full min-h-[500px] print:min-h-[240px] print:h-[240px] flex flex-col items-center justify-center bg-gray-50 relative overflow-hidden group">
         
         {/* Background Pattern */}
         <div className="absolute inset-0 opacity-[0.03]" 
@@ -90,33 +90,24 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
 
         {/* Transform Container for Zoom */}
         <div 
-            className="w-full h-full flex items-center justify-center transition-transform duration-200 ease-out"
+            className="w-full h-full absolute inset-0 flex items-center justify-center transition-transform duration-200 ease-out"
             style={{ transform: `scale(${scale})` }}
         >
           
           {/* The Screen Schematic Box */}
+          {/* We use max-width/height 85% to leave 15% padding for the dimension lines so they aren't cut off */}
           <div 
             className="relative shadow-2xl shadow-slate-400/20 transition-all duration-500 ease-out bg-slate-800 ring-1 ring-black/10"
             style={{ 
               aspectRatio: `${result.actualWidth} / ${result.actualHeight}`,
-              // Robust CSS Fit Logic:
-              // These properties ensure the box expands to fit the container's Width OR Height
-              // while preserving aspect ratio, without needing JS thresholds.
-              maxWidth: '100%',
-              maxHeight: '100%',
-              width: 'auto', 
+              width: 'auto',
               height: 'auto',
-              // Fallback for auto-sizing in flex containers:
-              // We encourage it to fill space by default, constrained by max-w/h
+              maxWidth: '85%',
+              maxHeight: '85%',
               minWidth: '0',
               minHeight: '0',
-              // Simulate 'contain' behavior
-              marginLeft: 'auto',
-              marginRight: 'auto',
             }}
           >
-            {/* Force expansion to limit so automatic sizing works */}
-             <div style={{ width: '10000px', height: '10000px', maxWidth: '100%', maxHeight: '100%' }} className="absolute top-0 left-0 pointer-events-none opacity-0"></div>
             
             {/* Top Dimension Line */}
             <div className="absolute -top-8 w-full flex flex-col items-center whitespace-nowrap pointer-events-none">
