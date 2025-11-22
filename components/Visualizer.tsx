@@ -32,6 +32,13 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
     return parseFloat(val.toFixed(3));
   };
 
+  // LED Dot Pattern Style
+  const ledPatternStyle = {
+    backgroundColor: '#111',
+    backgroundImage: 'radial-gradient(circle, rgba(60, 60, 60, 0.5) 1.5px, transparent 1.5px)',
+    backgroundSize: '6px 6px', // Creates the dot matrix look
+  };
+
   return (
     <div className="w-full flex flex-col">
       {/* Header Bar */}
@@ -78,9 +85,10 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
       </div>
 
       {/* Visualization Area */}
-      <div className="w-full min-h-[500px] print:min-h-[240px] print:h-[240px] flex flex-col items-center justify-center bg-gray-50 relative overflow-hidden group">
+      {/* Increased min-height for larger default view */}
+      <div className="w-full min-h-[600px] xl:min-h-[750px] print:min-h-[240px] print:h-[240px] flex flex-col items-center justify-center bg-gray-50 relative overflow-hidden group">
         
-        {/* Background Pattern */}
+        {/* Background Pattern (Environment) */}
         <div className="absolute inset-0 opacity-[0.03]" 
              style={{ 
                backgroundImage: 'radial-gradient(#000 1px, transparent 1px)', 
@@ -95,19 +103,15 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
         >
           
           {/* The Screen Schematic Box */}
-          {/* 
-              We use calc(100% - X px) to strictly reserve space for dimension markers.
-              Top marker needs ~40px. Left marker needs ~60px.
-              This ensures "FIT" always shows all content without clipping.
-          */}
           <div 
-            className="relative shadow-2xl shadow-slate-400/20 transition-all duration-500 ease-out bg-slate-800 ring-1 ring-black/10"
+            className="relative shadow-2xl shadow-slate-400/20 transition-all duration-500 ease-out ring-1 ring-black/10"
             style={{ 
               aspectRatio: `${result.actualWidth} / ${result.actualHeight}`,
               width: 'auto',
               height: 'auto',
-              maxWidth: 'calc(100% - 120px)', // Reserve 60px each side (enough for left marker)
-              maxHeight: 'calc(100% - 80px)', // Reserve 40px top/bottom (enough for top marker)
+              // Strict reservation of space for dimension labels so they aren't cut off
+              maxWidth: 'calc(100% - 120px)', 
+              maxHeight: 'calc(100% - 80px)', 
               minWidth: '0',
               minHeight: '0',
             }}
@@ -141,19 +145,29 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
 
             
             {/* Screen Content Area */}
-            <div className="relative w-full h-full bg-[#1a1a1a] overflow-hidden">
+            <div className="relative w-full h-full bg-[#050505] overflow-hidden">
               {showGrid ? (
                 <div style={gridStyle}>
                   {Array.from({ length: result.totalModules }).map((_, i) => (
                     <div 
                       key={i} 
-                      className="border-[0.5px] border-white/10 bg-white/5 hover:bg-orange-500/20 transition-colors"
-                    />
+                      className="border-[0.5px] border-white/5 transition-colors relative"
+                      style={ledPatternStyle}
+                    >
+                        {/* Hover effect highlight */}
+                        <div className="absolute inset-0 bg-orange-500/0 hover:bg-orange-500/30 transition-colors"></div>
+                    </div>
                   ))}
                 </div>
               ) : (
-                <div className="w-full h-full flex items-center justify-center border border-white/10">
-                   <span className="text-white/30 text-sm font-mono">Dense Module Grid</span>
+                // Dense mode: Apply texture to the whole container
+                <div 
+                    className="w-full h-full flex items-center justify-center border border-white/10"
+                    style={ledPatternStyle}
+                >
+                   <span className="text-white/50 text-sm font-mono bg-black/50 px-3 py-1 rounded backdrop-blur-sm border border-white/10">
+                       Dense Module Grid ({result.totalModules})
+                   </span>
                 </div>
               )}
             </div>
