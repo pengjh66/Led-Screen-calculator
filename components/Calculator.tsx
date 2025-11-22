@@ -142,9 +142,9 @@ const Calculator: React.FC = () => {
     <div className="max-w-[1600px] mx-auto px-4 md:px-8">
       
       {/* Print Header (Only Visible on Print) */}
-      <div className="hidden print:flex flex-col items-center justify-center mb-2 border-b-2 border-orange-500 pb-2">
-         <h1 className="text-2xl font-bold text-slate-900">Wefone LED Calculator Report</h1>
-         <p className="text-slate-500 text-xs mt-1">Generated Configuration Specification</p>
+      <div className="hidden print:flex flex-col items-center justify-center mb-1 border-b-2 border-orange-500 pb-1">
+         <h1 className="text-xl font-bold text-slate-900">Wefone LED Calculator Report</h1>
+         <p className="text-slate-500 text-[10px] mt-0.5">Generated Configuration Specification</p>
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-12">
@@ -424,9 +424,9 @@ const Calculator: React.FC = () => {
         </div>
 
         {/* Right Column: Visualization & Stats */}
-        <div className="xl:col-span-8 space-y-8 print:space-y-3 print-full-width">
+        <div className="xl:col-span-8 space-y-8 print:space-y-2 print-full-width">
           {result && (
-            <div className="animate-fade-in space-y-8 print:space-y-3 top-24">
+            <div className="animate-fade-in space-y-8 print:space-y-2 top-24">
                {/* Action Bar for Print (Hidden when printing) */}
                <div className="flex justify-end no-print">
                   <button 
@@ -442,7 +442,7 @@ const Calculator: React.FC = () => {
 
                {/* Screen Label - Visible on Print and Screen */}
                <div>
-                 <h2 className="text-3xl font-bold text-slate-900 print:text-2xl">{screenLabel}</h2>
+                 <h2 className="text-3xl font-bold text-slate-900 print:text-xl">{screenLabel}</h2>
                  <div className="h-1 w-20 bg-orange-500 rounded-full mt-2 print:mt-1"></div>
                </div>
 
@@ -457,7 +457,7 @@ const Calculator: React.FC = () => {
                </div>
                
                {/* Print Footer */}
-               <div className="hidden print:block text-center text-slate-400 text-xs mt-6 pt-4 border-t border-gray-200">
+               <div className="hidden print:block text-center text-slate-400 text-[10px] mt-4 pt-2 border-t border-gray-200">
                   Wefone LED Calculator - www.wefoneled.com
                </div>
             </div>

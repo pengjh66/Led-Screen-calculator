@@ -14,10 +14,10 @@
       @media print {
         @page {
           size: A4 portrait;
-          margin: 8mm; /* Moderate margins */
+          margin: 6mm; /* Minimal margins for maximum space */
         }
         html, body {
-          height: auto;
+          height: 100%;
           margin: 0;
           padding: 0;
           background-color: white !important;
@@ -29,10 +29,10 @@
         
         /* Global scaling container to ensure single page fit */
         #lumicalc-widget {
-          transform: scale(0.85); /* 85% scale to safely fit everything */
+          transform: scale(0.75); /* Scale down to fit everything comfortably */
           transform-origin: top center;
-          width: 117%; /* Compensate for scale down (100 / 0.85) */
-          margin-left: -8.5%; /* Center the scaled content */
+          width: 133%; /* Compensate for scale (100 / 0.75) */
+          margin-left: -16.5%; /* Center the scaled content */
         }
 
         /* Utilities to hide UI elements during export */
@@ -73,15 +73,15 @@
         }
       }
     </style>
-  <script type="importmap">
+<script type="importmap">
 {
   "imports": {
-    "@vitejs/plugin-react": "https://aistudiocdn.com/@vitejs/plugin-react@^5.1.1",
-    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
     "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
-    "vite": "https://aistudiocdn.com/vite@^7.2.4",
     "react/": "https://aistudiocdn.com/react@^19.2.0/",
-    "react": "https://aistudiocdn.com/react@^19.2.0"
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "vite": "https://aistudiocdn.com/vite@^7.2.4",
+    "@vitejs/plugin-react": "https://aistudiocdn.com/@vitejs/plugin-react@^5.1.1"
   }
 }
 </script>

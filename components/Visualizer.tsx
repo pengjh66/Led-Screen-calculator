@@ -21,11 +21,6 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
 
   const showGrid = result.totalModules < 1200;
 
-  // Heuristic to decide fit strategy
-  // Container is approx 2:1 (Max Width ~900px / Height 420px)
-  // If screen is wider than 2:1, fit to Width. Otherwise fit to Height.
-  const isUltrawide = result.aspectRatio > 2.0;
-
   const handleZoomIn = () => setScale(prev => Math.min(3, prev + 0.1));
   const handleZoomOut = () => setScale(prev => Math.max(0.2, prev - 0.1));
   const handleFit = () => setScale(1);
@@ -83,8 +78,7 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
       </div>
 
       {/* Visualization Area */}
-      {/* Reduced min-height and padding for print to save vertical space */}
-      <div className="w-full min-h-[500px] print:min-h-[260px] print:h-[260px] flex flex-col items-center justify-center p-8 print:p-4 bg-gray-50 relative overflow-hidden group">
+      <div className="w-full min-h-[500px] print:min-h-[240px] print:h-[240px] flex flex-col items-center justify-center p-12 print:p-8 bg-gray-50 relative overflow-hidden group">
         
         {/* Background Pattern */}
         <div className="absolute inset-0 opacity-[0.03]" 
@@ -94,55 +88,64 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
              }}>
         </div>
 
-        {/* Constraint Container: Fixed height, max width */}
+        {/* Transform Container for Zoom */}
         <div 
-            className="relative z-10 w-full max-w-5xl h-[420px] print:h-[240px] flex items-center justify-center transition-transform duration-200 ease-out"
+            className="w-full h-full flex items-center justify-center transition-transform duration-200 ease-out"
             style={{ transform: `scale(${scale})` }}
         >
           
           {/* The Screen Schematic Box */}
           <div 
-            className="relative shadow-2xl shadow-slate-400/20 transition-all duration-500 ease-out"
+            className="relative shadow-2xl shadow-slate-400/20 transition-all duration-500 ease-out bg-slate-800 ring-1 ring-black/10"
             style={{ 
               aspectRatio: `${result.actualWidth} / ${result.actualHeight}`,
-              // Dynamic constraints to ensure perfect aspect ratio fit
-              height: isUltrawide ? 'auto' : '100%',
-              width: isUltrawide ? '100%' : 'auto',
+              // Robust CSS Fit Logic:
+              // These properties ensure the box expands to fit the container's Width OR Height
+              // while preserving aspect ratio, without needing JS thresholds.
+              maxWidth: '100%',
               maxHeight: '100%',
-              maxWidth: '100%'
+              width: 'auto', 
+              height: 'auto',
+              // Fallback for auto-sizing in flex containers:
+              // We encourage it to fill space by default, constrained by max-w/h
+              minWidth: '0',
+              minHeight: '0',
+              // Simulate 'contain' behavior
+              marginLeft: 'auto',
+              marginRight: 'auto',
             }}
           >
+            {/* Force expansion to limit so automatic sizing works */}
+             <div style={{ width: '10000px', height: '10000px', maxWidth: '100%', maxHeight: '100%' }} className="absolute top-0 left-0 pointer-events-none opacity-0"></div>
             
-            {/* Top Dimension Line (Positioned relative to the screen box) */}
-            <div className="absolute -top-10 w-full flex flex-col items-center whitespace-nowrap">
+            {/* Top Dimension Line */}
+            <div className="absolute -top-8 w-full flex flex-col items-center whitespace-nowrap pointer-events-none">
                <div className="flex items-center gap-2 w-full">
-                  <div className="h-3 w-px bg-slate-400"></div>
+                  <div className="h-2 w-px bg-slate-400"></div>
                   <div className="h-px w-full bg-slate-300 flex items-center justify-center">
-                     <span className="bg-white px-2 py-0.5 text-sm font-bold font-mono text-slate-800 border border-gray-200 rounded shadow-sm">
+                     <span className="bg-white px-1.5 py-0.5 text-xs font-bold font-mono text-slate-800 border border-gray-200 rounded shadow-sm">
                        {formatDim(result.actualWidth)} {unit}
                      </span>
                   </div>
-                  <div className="h-3 w-px bg-slate-400"></div>
+                  <div className="h-2 w-px bg-slate-400"></div>
                </div>
             </div>
 
-            {/* Left Dimension Line (Positioned relative to the screen box) */}
-            <div className="absolute -left-12 h-full flex flex-col justify-center whitespace-nowrap">
+            {/* Left Dimension Line */}
+            <div className="absolute -left-10 h-full flex flex-col justify-center whitespace-nowrap pointer-events-none">
                <div className="h-full flex flex-col items-center justify-between py-0">
-                  <div className="w-3 h-px bg-slate-400"></div>
+                  <div className="w-2 h-px bg-slate-400"></div>
                   <div className="w-px h-full bg-slate-300 flex items-center justify-center relative">
-                     <span className="absolute -rotate-90 bg-white px-2 py-0.5 text-sm font-bold font-mono text-slate-800 border border-gray-200 rounded shadow-sm">
+                     <span className="absolute -rotate-90 bg-white px-1.5 py-0.5 text-xs font-bold font-mono text-slate-800 border border-gray-200 rounded shadow-sm">
                        {formatDim(result.actualHeight)} {unit}
                      </span>
                   </div>
-                  <div className="w-3 h-px bg-slate-400"></div>
+                  <div className="w-2 h-px bg-slate-400"></div>
                </div>
             </div>
 
-            {/* Screen Frame */}
-            <div className="absolute -inset-[2px] bg-slate-800 ring-1 ring-black/10"></div>
             
-            {/* Screen Content Area - Keeping this dark to represent an LED screen */}
+            {/* Screen Content Area */}
             <div className="relative w-full h-full bg-[#1a1a1a] overflow-hidden">
               {showGrid ? (
                 <div style={gridStyle}>
