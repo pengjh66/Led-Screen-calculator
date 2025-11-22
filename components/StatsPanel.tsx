@@ -1,9 +1,9 @@
 import React from 'react';
-import { CalculationResult, PixelPitch, DimensionUnit } from '../types';
+import { CalculationResult, DimensionUnit } from '../types';
 
 interface StatsPanelProps {
   result: CalculationResult;
-  pitch: PixelPitch;
+  pitch: number;
   unit: DimensionUnit;
 }
 
@@ -22,8 +22,16 @@ const StatsPanel: React.FC<StatsPanelProps> = ({ result, pitch, unit }) => {
     return parseFloat(val.toFixed(3));
   };
 
+  // Helper to format power: if > 1000W show in kW, else W
+  const formatPower = (watts: number) => {
+    if (watts >= 1000) {
+        return (watts / 1000).toFixed(2) + ' kW';
+    }
+    return watts + ' W';
+  };
+
   const StatCard = ({ label, value, subtext, icon }: { label: string, value: React.ReactNode, subtext?: string, icon: React.ReactNode }) => (
-    <div className="bg-white border border-gray-200 p-6 print:p-4 rounded-2xl flex flex-col justify-between hover:border-orange-300 hover:shadow-lg hover:shadow-orange-500/5 transition-all duration-300 group h-full shadow-sm">
+    <div className="bg-white border border-gray-200 p-6 print:p-4 rounded-2xl flex flex-col justify-between hover:border-orange-300 hover:shadow-lg hover:shadow-orange-500/5 transition-all duration-300 group h-full shadow-sm break-inside-avoid">
       <div className="flex justify-between items-start mb-6 print:mb-2">
         <div className="text-sm font-bold text-slate-400 uppercase tracking-wide group-hover:text-slate-600 transition-colors">{label}</div>
         <div className="text-slate-400 group-hover:text-orange-500 transition-colors transform group-hover:scale-110 duration-300">
@@ -41,7 +49,7 @@ const StatsPanel: React.FC<StatsPanelProps> = ({ result, pitch, unit }) => {
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 print:gap-4">
       
       {/* Resolution */}
-      <div className="md:col-span-2 bg-white border border-gray-200 p-8 print:p-4 rounded-2xl flex flex-col justify-between relative overflow-hidden group shadow-sm hover:shadow-lg transition-all duration-300 hover:border-orange-300">
+      <div className="md:col-span-2 bg-white border border-gray-200 p-8 print:p-4 rounded-2xl flex flex-col justify-between relative overflow-hidden group shadow-sm hover:shadow-lg transition-all duration-300 hover:border-orange-300 break-inside-avoid">
         {/* Gradient background subtle */}
         <div className="absolute inset-0 bg-gradient-to-br from-white via-orange-50/50 to-orange-100/20"></div>
         <div className="absolute top-0 right-0 p-40 bg-orange-500/5 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
@@ -93,6 +101,38 @@ const StatsPanel: React.FC<StatsPanelProps> = ({ result, pitch, unit }) => {
             </svg>
         }
       />
+
+      {/* Power Consumption */}
+      <StatCard 
+        label="Power Consumption" 
+        value={
+          <div className="flex flex-col leading-none gap-1">
+            <span className="text-2xl">{formatPower(result.avgPower)} <span className="text-sm font-sans font-normal text-slate-400">Avg</span></span>
+            <span className="text-lg text-slate-500">{formatPower(result.maxPower)} <span className="text-xs font-sans font-normal text-slate-400">Max</span></span>
+          </div>
+        }
+        subtext="Estimated Draw"
+        icon={
+            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+        }
+      />
+
+      {/* Controller Info */}
+      <StatCard 
+        label="Controller Info" 
+        value={
+          <span className="text-4xl">{result.lanPorts} <span className="text-xl text-slate-500 font-sans font-normal">Ports</span></span>
+        }
+        subtext="600k Pixels per Port"
+        icon={
+            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+        }
+      />
+
     </div>
   );
 };

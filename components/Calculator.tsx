@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { ScreenConfig, PixelPitch, CalculationResult, DimensionUnit } from '../types';
-import { MODULE_WIDTH_MM, MODULE_HEIGHT_MM, PIXEL_PITCH_OPTIONS, PRESET_SIZES, ASPECT_RATIOS, RESOLUTION_TARGETS } from '../constants';
+import { ScreenConfig, CalculationResult, DimensionUnit } from '../types';
+import { MODULE_WIDTH_MM, MODULE_HEIGHT_MM, PIXEL_PITCH_OPTIONS, PRESET_SIZES, ASPECT_RATIOS, RESOLUTION_TARGETS, POWER_CONSUMPTION, LAN_PORT_CAPACITY } from '../constants';
 import Visualizer from './Visualizer';
 import StatsPanel from './StatsPanel';
 
@@ -8,7 +8,8 @@ const Calculator: React.FC = () => {
   const [config, setConfig] = useState<ScreenConfig>({
     targetWidth: 4800,
     targetHeight: 2700,
-    pitch: PixelPitch.P1_86,
+    pitch: 1.86,
+    environment: 'indoor',
     orientation: 'landscape',
   });
 
@@ -50,6 +51,16 @@ const Calculator: React.FC = () => {
     // Calculate resolution based on pitch
     const resolutionX = Math.round(actualWidth / config.pitch);
     const resolutionY = Math.round(actualHeight / config.pitch);
+    const totalPixels = resolutionX * resolutionY;
+
+    // Power Consumption Calculation
+    const powerRates = POWER_CONSUMPTION[config.environment];
+    const maxPower = totalModules * powerRates.max;
+    const avgPower = totalModules * powerRates.avg;
+
+    // LAN Port Calculation
+    // Each port supports up to 600,000 pixels. If 1.2 ports needed, round to 2.
+    const lanPorts = Math.ceil(totalPixels / LAN_PORT_CAPACITY);
 
     setResult({
       cols,
@@ -59,8 +70,11 @@ const Calculator: React.FC = () => {
       actualHeight,
       resolutionX,
       resolutionY,
-      totalPixels: resolutionX * resolutionY,
+      totalPixels,
       aspectRatio: actualWidth / actualHeight,
+      maxPower,
+      avgPower,
+      lanPorts,
     });
   }, [config]);
 
@@ -112,10 +126,12 @@ const Calculator: React.FC = () => {
 
   const handleResolutionTarget = (targetWidthPx: number) => {
     const idealPitch = config.targetWidth / targetWidthPx;
+    // Find closest match among all options (Indoor/Outdoor preference defaults to Indoor if closest?)
+    // Let's just find closest by value regardless of environment, prioritizing indoor if tie
     const closestOption = PIXEL_PITCH_OPTIONS.reduce((prev, curr) => {
       return (Math.abs(curr.value - idealPitch) < Math.abs(prev.value - idealPitch) ? curr : prev);
     });
-    setConfig(prev => ({ ...prev, pitch: closestOption.value }));
+    setConfig(prev => ({ ...prev, pitch: closestOption.value, environment: closestOption.environment }));
   };
 
   const handlePrint = () => {
@@ -325,36 +341,49 @@ const Calculator: React.FC = () => {
             </div>
           </div>
 
-          {/* Section 2: Pixel Pitch */}
+          {/* Section 2: Pixel Pitch & Environment */}
           <div className="bg-white shadow-sm rounded-2xl p-6 border border-gray-200">
             <h2 className="text-slate-900 font-semibold text-lg mb-5 flex items-center gap-2">
                 <span className="w-1 h-5 bg-orange-600 rounded-full"></span>
-                Pixel Pitch
+                Pixel Pitch & Type
             </h2>
 
             {/* Pitch Selection Cards */}
             <div className="grid grid-cols-1 gap-3 mb-6">
-                {PIXEL_PITCH_OPTIONS.map(opt => (
-                    <button
-                        key={opt.value}
-                        onClick={() => setConfig(prev => ({ ...prev, pitch: opt.value }))}
-                        className={`relative flex items-center justify-between p-4 rounded-xl border transition-all text-left group ${
-                            config.pitch === opt.value 
-                            ? 'bg-orange-50 border-orange-500 shadow-md shadow-orange-100' 
-                            : 'bg-white border-gray-200 hover:border-gray-300 hover:bg-gray-50'
-                        }`}
-                    >
-                        <div>
-                            <div className={`text-lg font-bold font-mono ${config.pitch === opt.value ? 'text-orange-700' : 'text-slate-700'}`}>
-                                P{opt.value}
+                {PIXEL_PITCH_OPTIONS.map((opt, idx) => {
+                    // Check active based on value AND environment since P2.5 exists in both
+                    const isActive = config.pitch === opt.value && config.environment === opt.environment;
+                    return (
+                        <button
+                            key={`${opt.value}-${opt.environment}-${idx}`}
+                            onClick={() => setConfig(prev => ({ ...prev, pitch: opt.value, environment: opt.environment }))}
+                            className={`relative flex items-center justify-between p-4 rounded-xl border transition-all text-left group ${
+                                isActive
+                                ? 'bg-orange-50 border-orange-500 shadow-md shadow-orange-100' 
+                                : 'bg-white border-gray-200 hover:border-gray-300 hover:bg-gray-50'
+                            }`}
+                        >
+                            <div>
+                                <div className="flex items-center gap-2">
+                                    <div className={`text-lg font-bold font-mono ${isActive ? 'text-orange-700' : 'text-slate-700'}`}>
+                                        P{opt.value}
+                                    </div>
+                                    <span className={`text-xs font-bold px-2 py-0.5 rounded-full uppercase tracking-wide ${
+                                        opt.environment === 'outdoor' 
+                                        ? (isActive ? 'bg-orange-200 text-orange-800' : 'bg-slate-200 text-slate-600')
+                                        : (isActive ? 'bg-orange-200 text-orange-800' : 'bg-blue-50 text-blue-600')
+                                    }`}>
+                                        {opt.environment}
+                                    </span>
+                                </div>
+                                <div className="text-sm text-slate-500 group-hover:text-slate-600 mt-1">{opt.label}</div>
                             </div>
-                            <div className="text-sm text-slate-500 group-hover:text-slate-600">{opt.label}</div>
-                        </div>
-                        {config.pitch === opt.value && (
-                            <div className="w-4 h-4 rounded-full bg-orange-500 shadow-[0_0_10px_rgba(249,115,22,0.5)]"></div>
-                        )}
-                    </button>
-                ))}
+                            {isActive && (
+                                <div className="w-4 h-4 rounded-full bg-orange-500 shadow-[0_0_10px_rgba(249,115,22,0.5)]"></div>
+                            )}
+                        </button>
+                    );
+                })}
             </div>
 
             <div className="pt-4 border-t border-gray-100">

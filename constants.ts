@@ -3,14 +3,22 @@ import { PixelPitch } from './types';
 export const MODULE_WIDTH_MM = 320;
 export const MODULE_HEIGHT_MM = 160;
 
+export const LAN_PORT_CAPACITY = 600000;
+
+export const POWER_CONSUMPTION = {
+  indoor: { max: 30, avg: 15 }, // Watts per module
+  outdoor: { max: 40, avg: 20 }, // Watts per module
+};
+
 export const PIXEL_PITCH_OPTIONS = [
-  { value: PixelPitch.P1_25, label: 'P1.25 (Ultra HD)' },
-  { value: PixelPitch.P1_53, label: 'P1.53 (High Def)' },
-  { value: PixelPitch.P1_86, label: 'P1.86 (Standard)' },
-  { value: PixelPitch.P2_5, label: 'P2.5 (Entry Level)' },
-  { value: PixelPitch.P4, label: 'P4 (Outdoor)' },
-  { value: PixelPitch.P5, label: 'P5 (Outdoor)' },
-];
+  { value: 1.25, label: 'P1.25 Indoor', environment: 'indoor' },
+  { value: 1.53, label: 'P1.53 Indoor', environment: 'indoor' },
+  { value: 1.86, label: 'P1.86 Indoor', environment: 'indoor' },
+  { value: 2.5, label: 'P2.5 Indoor', environment: 'indoor' },
+  { value: 2.5, label: 'P2.5 Outdoor', environment: 'outdoor' },
+  { value: 4, label: 'P4 Outdoor', environment: 'outdoor' },
+  { value: 5, label: 'P5 Outdoor', environment: 'outdoor' },
+] as const;
 
 export const ASPECT_RATIOS = [
   { label: '16:9', value: 16 / 9, desc: 'Standard' },

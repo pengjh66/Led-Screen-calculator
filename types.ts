@@ -11,10 +11,13 @@ export type DimensionUnit = 'mm' | 'cm' | 'm';
 
 export type ModuleOrientation = 'landscape' | 'portrait';
 
+export type Environment = 'indoor' | 'outdoor';
+
 export interface ScreenConfig {
   targetWidth: number; // always stored in mm
   targetHeight: number; // always stored in mm
-  pitch: PixelPitch;
+  pitch: number;
+  environment: Environment;
   orientation: ModuleOrientation;
 }
 
@@ -28,6 +31,10 @@ export interface CalculationResult {
   resolutionY: number;
   totalPixels: number;
   aspectRatio: number;
+  // New fields
+  maxPower: number; // Watts
+  avgPower: number; // Watts
+  lanPorts: number;
 }
 
 export interface AIAnalysisState {
