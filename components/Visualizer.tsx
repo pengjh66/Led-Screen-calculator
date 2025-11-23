@@ -9,6 +9,13 @@ interface VisualizerProps {
 const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
   const [scale, setScale] = useState(1);
 
+  // LED Dot Pattern Style - Moved to useMemo to be applied to container
+  const ledPatternStyle = {
+    backgroundColor: '#111',
+    backgroundImage: 'radial-gradient(circle, rgba(60, 60, 60, 0.5) 1.5px, transparent 1.5px)',
+    backgroundSize: '6px 6px', // Creates the dot matrix look
+  };
+
   const gridStyle = useMemo(() => {
     return {
       display: 'grid',
@@ -16,6 +23,7 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
       gridTemplateRows: `repeat(${result.rows}, 1fr)`,
       width: '100%',
       height: '100%',
+      ...ledPatternStyle, // Apply texture to the main container for performance
     };
   }, [result]);
 
@@ -30,13 +38,6 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
     if (unit === 'cm') val = mm / 10;
     if (unit === 'm') val = mm / 1000;
     return parseFloat(val.toFixed(3));
-  };
-
-  // LED Dot Pattern Style
-  const ledPatternStyle = {
-    backgroundColor: '#111',
-    backgroundImage: 'radial-gradient(circle, rgba(60, 60, 60, 0.5) 1.5px, transparent 1.5px)',
-    backgroundSize: '6px 6px', // Creates the dot matrix look
   };
 
   // Logic to determine sizing strategy
@@ -164,7 +165,6 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
                     <div 
                       key={i} 
                       className="border-[0.5px] border-white/5 transition-colors relative"
-                      style={ledPatternStyle}
                     >
                         {/* Hover effect highlight */}
                         <div className="absolute inset-0 bg-amber-500/0 hover:bg-amber-500/30 transition-colors"></div>
