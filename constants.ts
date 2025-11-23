@@ -17,13 +17,13 @@ export const PSU_SPECS = {
 };
 
 export const PIXEL_PITCH_OPTIONS = [
-  { value: 1.25, label: 'P1.25 Indoor', environment: 'indoor' },
-  { value: 1.53, label: 'P1.53 Indoor', environment: 'indoor' },
-  { value: 1.86, label: 'P1.86 Indoor', environment: 'indoor' },
-  { value: 2.5, label: 'P2.5 Indoor', environment: 'indoor' },
-  { value: 2.5, label: 'P2.5 Outdoor', environment: 'outdoor' },
-  { value: 4, label: 'P4 Outdoor', environment: 'outdoor' },
-  { value: 5, label: 'P5 Outdoor', environment: 'outdoor' },
+  { value: 1.25, label: 'P1.25 Indoor', environment: 'indoor', moduleRes: '256×128' },
+  { value: 1.53, label: 'P1.53 Indoor', environment: 'indoor', moduleRes: '208×104' },
+  { value: 1.86, label: 'P1.86 Indoor', environment: 'indoor', moduleRes: '172×86' },
+  { value: 2.5, label: 'P2.5 Indoor', environment: 'indoor', moduleRes: '128×64' },
+  { value: 2.5, label: 'P2.5 Outdoor', environment: 'outdoor', moduleRes: '128×64' },
+  { value: 4, label: 'P4 Outdoor', environment: 'outdoor', moduleRes: '80×40' },
+  { value: 5, label: 'P5 Outdoor', environment: 'outdoor', moduleRes: '64×32' },
 ] as const;
 
 export const ASPECT_RATIOS = [

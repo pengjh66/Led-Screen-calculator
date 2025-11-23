@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect, useCallback } from 'react';
 import { ScreenConfig, CalculationResult, DimensionUnit } from '../types';
 import { MODULE_WIDTH_MM, MODULE_HEIGHT_MM, PIXEL_PITCH_OPTIONS, PRESET_SIZES, ASPECT_RATIOS, RESOLUTION_TARGETS, POWER_CONSUMPTION, LAN_PORT_CAPACITY, PSU_SPECS } from '../constants';
@@ -356,42 +357,31 @@ const Calculator: React.FC = () => {
                 Pixel Pitch & Type
             </h2>
 
-            {/* Pitch Selection Cards */}
-            <div className="grid grid-cols-1 gap-3 mb-6">
-                {PIXEL_PITCH_OPTIONS.map((opt, idx) => {
-                    // Check active based on value AND environment since P2.5 exists in both
-                    const isActive = config.pitch === opt.value && config.environment === opt.environment;
-                    return (
-                        <button
-                            key={`${opt.value}-${opt.environment}-${idx}`}
-                            onClick={() => setConfig(prev => ({ ...prev, pitch: opt.value, environment: opt.environment }))}
-                            className={`relative flex items-center justify-between p-4 rounded-xl border transition-all text-left group ${
-                                isActive
-                                ? 'bg-amber-50 border-amber-500 shadow-md shadow-amber-100' 
-                                : 'bg-white border-gray-200 hover:border-gray-300 hover:bg-gray-50'
-                            }`}
+            {/* Pitch Selection Dropdown */}
+            <div className="mb-6 relative">
+                <div className="absolute inset-y-0 right-0 flex items-center px-4 pointer-events-none text-amber-500">
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <select
+                    value={JSON.stringify({ val: config.pitch, env: config.environment })}
+                    onChange={(e) => {
+                        const { val, env } = JSON.parse(e.target.value);
+                        setConfig(prev => ({ ...prev, pitch: val, environment: env }));
+                    }}
+                    className="w-full appearance-none bg-gray-50 border border-gray-200 hover:border-amber-400 text-black px-5 py-4 rounded-xl text-lg font-black outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-200 transition-all cursor-pointer shadow-sm"
+                >
+                    {PIXEL_PITCH_OPTIONS.map((opt, idx) => (
+                        <option 
+                            key={`${opt.value}-${opt.environment}-${idx}`} 
+                            value={JSON.stringify({ val: opt.value, env: opt.environment })}
                         >
-                            <div>
-                                <div className="flex items-center gap-2">
-                                    <div className={`text-xl font-black font-mono ${isActive ? 'text-amber-700' : 'text-black'}`}>
-                                        P{opt.value}
-                                    </div>
-                                    <span className={`text-[10px] font-black px-2 py-1 rounded uppercase tracking-wide ${
-                                        opt.environment === 'outdoor' 
-                                        ? (isActive ? 'bg-amber-200 text-amber-900' : 'bg-slate-200 text-slate-700')
-                                        : (isActive ? 'bg-amber-200 text-amber-900' : 'bg-blue-100 text-blue-800')
-                                    }`}>
-                                        {opt.environment}
-                                    </span>
-                                </div>
-                                <div className="text-sm font-bold text-slate-500 group-hover:text-black mt-1">{opt.label}</div>
-                            </div>
-                            {isActive && (
-                                <div className="w-4 h-4 rounded-full bg-amber-500 shadow-[0_0_10px_rgba(245,158,11,0.6)]"></div>
-                            )}
-                        </button>
-                    );
-                })}
+                            {opt.label} - {opt.moduleRes} pixels
+                        </option>
+                    ))}
+                </select>
+                <div className="mt-2 text-xs font-bold text-amber-700 uppercase tracking-wide px-1">
+                    Select the pixel pitch and environment type
+                </div>
             </div>
 
             <div className="pt-4 border-t border-gray-100">
