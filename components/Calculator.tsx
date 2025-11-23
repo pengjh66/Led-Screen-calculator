@@ -65,6 +65,32 @@ const Calculator: React.FC = () => {
     const psuCount = Math.ceil(totalModules / psuSpec.modulesPerPsu);
     const psuWatts = psuSpec.watts;
 
+    // Receiving Card Calculation
+    let rcModel = 'MRV412';
+    let rcCapacity = 6; // Default divisor
+
+    if (config.environment === 'indoor') {
+        if (config.pitch === 1.25) {
+            rcModel = 'MRV532';
+            rcCapacity = 6;
+        } else {
+            // P1.53, P1.86, P2.5 Indoor
+            rcModel = 'MRV412';
+            rcCapacity = 6;
+        }
+    } else {
+        // Outdoor
+        if (config.pitch === 2.5) {
+            rcModel = 'MRV412';
+            rcCapacity = 9;
+        } else {
+            // P4, P5 Outdoor
+            rcModel = 'MRV412';
+            rcCapacity = 18;
+        }
+    }
+    const receivingCardCount = Math.ceil(totalModules / rcCapacity);
+
     // LAN Port Calculation
     // Each port supports up to 600,000 pixels. If 1.2 ports needed, round to 2.
     const lanPorts = Math.ceil(totalPixels / LAN_PORT_CAPACITY);
@@ -84,6 +110,8 @@ const Calculator: React.FC = () => {
       lanPorts,
       psuCount,
       psuWatts,
+      receivingCardCount,
+      receivingCardModel: rcModel,
     });
   }, [config]);
 
@@ -183,7 +211,7 @@ const Calculator: React.FC = () => {
                     value={screenLabel}
                     onChange={(e) => setScreenLabel(e.target.value)}
                     className="w-full bg-gray-50 border border-gray-200 text-black px-4 py-3 rounded-xl outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-200 transition-all font-black text-lg placeholder:text-gray-300"
-                    placeholder="enter the project name"
+                    placeholder="Please enter your project name"
                 />
              </div>
           </div>
@@ -360,7 +388,7 @@ const Calculator: React.FC = () => {
             {/* Pitch Selection Dropdown */}
             <div className="mb-6 relative">
                 <div className="absolute inset-y-0 right-0 flex items-center px-4 pointer-events-none text-amber-500">
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M19 9l-7 7-7-7"></path></svg>
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M19 9l-7 7-7-7-7"></path></svg>
                 </div>
                 <select
                     value={JSON.stringify({ val: config.pitch, env: config.environment })}

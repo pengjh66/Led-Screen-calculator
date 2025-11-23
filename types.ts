@@ -38,6 +38,8 @@ export interface CalculationResult {
   lanPorts: number;
   psuCount: number;
   psuWatts: number;
+  receivingCardCount: number;
+  receivingCardModel: string;
 }
 
 export interface AIAnalysisState {
