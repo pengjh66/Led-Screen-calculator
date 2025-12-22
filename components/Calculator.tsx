@@ -35,6 +35,21 @@ const Calculator: React.FC = () => {
     }
   }, [unit]);
 
+  const getDisplayValue = useCallback((mmValue: number) => {
+    const val = mmValue / getUnitFactor();
+    return parseFloat(val.toFixed(3));
+  }, [getUnitFactor]);
+
+  // Local string states for inputs to allow clearing (fixing the bug)
+  const [widthInput, setWidthInput] = useState<string>(getDisplayValue(4800).toString());
+  const [heightInput, setHeightInput] = useState<string>(getDisplayValue(2700).toString());
+
+  // Sync inputs when config changes externally (presets, aspect ratios, unit changes)
+  useEffect(() => {
+    setWidthInput(getDisplayValue(config.targetWidth).toString());
+    setHeightInput(getDisplayValue(config.targetHeight).toString());
+  }, [config.targetWidth, config.targetHeight, getDisplayValue]);
+
   // Core Calculation Logic
   const calculate = useCallback(() => {
     // Determine effective module dimensions based on orientation
@@ -65,7 +80,7 @@ const Calculator: React.FC = () => {
     const psuCount = Math.ceil(totalModules / psuSpec.modulesPerPsu);
     const psuWatts = psuSpec.watts;
 
-    // Receiving Card Calculation
+    // Receiving Card Calculation (Updated Logic)
     let rcModel = 'MRV412';
     let rcCapacity = 6; // Default divisor
 
@@ -92,7 +107,6 @@ const Calculator: React.FC = () => {
     const receivingCardCount = Math.ceil(totalModules / rcCapacity);
 
     // LAN Port Calculation
-    // Each port supports up to 600,000 pixels. If 1.2 ports needed, round to 2.
     const lanPorts = Math.ceil(totalPixels / LAN_PORT_CAPACITY);
 
     setResult({
@@ -120,34 +134,35 @@ const Calculator: React.FC = () => {
   }, [calculate]);
 
   // Handlers
-  const handleDimensionChange = (e: React.ChangeEvent<HTMLInputElement>, dim: 'w' | 'h') => {
-    const value = parseFloat(e.target.value);
-    if (isNaN(value)) return;
-
-    const factor = getUnitFactor();
-    const mmValue = value * factor;
-
-    setConfig(prev => ({
-      ...prev,
-      [dim === 'w' ? 'targetWidth' : 'targetHeight']: mmValue
-    }));
-    // If user manually types in a box, automatically lock that box
-    setLockedAxis(dim);
+  const handleWidthInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const rawValue = e.target.value;
+    setWidthInput(rawValue);
+    
+    const value = parseFloat(rawValue);
+    if (!isNaN(value) && value > 0) {
+      const factor = getUnitFactor();
+      setConfig(prev => ({ ...prev, targetWidth: value * factor }));
+      setLockedAxis('w');
+    }
   };
 
-  const getDisplayValue = (mmValue: number) => {
-    const val = mmValue / getUnitFactor();
-    // If it's an integer, return as is. If decimal, limit precision to avoid long floating points
-    return parseFloat(val.toFixed(3));
+  const handleHeightInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const rawValue = e.target.value;
+    setHeightInput(rawValue);
+    
+    const value = parseFloat(rawValue);
+    if (!isNaN(value) && value > 0) {
+      const factor = getUnitFactor();
+      setConfig(prev => ({ ...prev, targetHeight: value * factor }));
+      setLockedAxis('h');
+    }
   };
 
   const handleAspectRatio = (ratio: number) => {
     if (lockedAxis === 'w') {
-        // Keep width, adjust height
         const newHeight = config.targetWidth / ratio;
         setConfig(prev => ({ ...prev, targetHeight: newHeight }));
     } else {
-        // Keep height, adjust width
         const newWidth = config.targetHeight * ratio;
         setConfig(prev => ({ ...prev, targetWidth: newWidth }));
     }
@@ -163,8 +178,6 @@ const Calculator: React.FC = () => {
 
   const handleResolutionTarget = (targetWidthPx: number) => {
     const idealPitch = config.targetWidth / targetWidthPx;
-    // Find closest match among all options (Indoor/Outdoor preference defaults to Indoor if closest?)
-    // Let's just find closest by value regardless of environment, prioritizing indoor if tie
     const closestOption = PIXEL_PITCH_OPTIONS.reduce((prev, curr) => {
       return (Math.abs(curr.value - idealPitch) < Math.abs(prev.value - idealPitch) ? curr : prev);
     });
@@ -178,7 +191,6 @@ const Calculator: React.FC = () => {
   return (
     <div className="max-w-[1600px] mx-auto px-4 md:px-8">
       
-      {/* Print Header (Only Visible on Print) */}
       <div className="hidden print:flex flex-col items-center justify-center mb-1 border-b-2 border-amber-500 pb-1">
          <h1 className="text-xl font-black uppercase text-black">Wefone LED Calculator Report</h1>
          <p className="text-black font-bold text-[10px] mt-0.5">Generated Configuration Specification</p>
@@ -186,7 +198,6 @@ const Calculator: React.FC = () => {
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-12">
         
-        {/* Left Column: Controls (Hidden on Print) */}
         <div className="xl:col-span-4 space-y-8 no-print">
           
           <div className="pb-2 border-b border-gray-200">
@@ -198,7 +209,6 @@ const Calculator: React.FC = () => {
             </p>
           </div>
 
-          {/* Section 0: Project Details (Label) */}
           <div className="bg-white shadow-sm rounded-2xl p-6 border border-gray-200 hover:border-amber-400 transition-colors">
              <h2 className="text-amber-600 font-extrabold text-lg uppercase mb-4 flex items-center gap-2">
                 <span className="w-1 h-5 bg-black rounded-full"></span>
@@ -216,7 +226,6 @@ const Calculator: React.FC = () => {
              </div>
           </div>
 
-          {/* Section 1: Dimensions */}
           <div className="bg-white shadow-sm rounded-2xl p-6 border border-gray-200 hover:border-amber-400 transition-colors">
             <div className="flex items-center justify-between mb-5">
                 <h2 className="text-amber-600 font-extrabold text-lg uppercase flex items-center gap-2">
@@ -224,7 +233,6 @@ const Calculator: React.FC = () => {
                     Dimensions
                 </h2>
                 
-                {/* Unit Selector */}
                 <div className="flex bg-gray-100 p-1 rounded-lg">
                     {(['mm', 'cm', 'm'] as DimensionUnit[]).map((u) => (
                         <button
@@ -242,7 +250,6 @@ const Calculator: React.FC = () => {
                 </div>
             </div>
 
-            {/* Module Orientation Selector */}
             <div className="mb-6 bg-gray-50 rounded-xl p-3 border border-gray-100">
               <label className="block text-xs font-bold text-amber-700 uppercase tracking-wider mb-2">
                 Module Orientation
@@ -274,7 +281,6 @@ const Calculator: React.FC = () => {
             </div>
             
             <div className="grid grid-cols-2 gap-4 mb-6">
-                {/* Width Input */}
                 <div className="group">
                     <div className="flex justify-between mb-2">
                         <label className={`text-sm font-bold uppercase transition-colors ${lockedAxis === 'w' ? 'text-amber-600' : 'text-slate-500'}`}>
@@ -295,13 +301,12 @@ const Calculator: React.FC = () => {
                     <input
                         type="number"
                         step="any"
-                        value={getDisplayValue(config.targetWidth)}
-                        onChange={(e) => handleDimensionChange(e, 'w')}
+                        value={widthInput}
+                        onChange={handleWidthInputChange}
                         className={`w-full bg-gray-50 border text-black px-4 py-3 rounded-xl text-xl font-black font-mono outline-none transition-all group-hover:bg-white ${lockedAxis === 'w' ? 'border-amber-500 ring-1 ring-amber-200' : 'border-gray-200 focus:border-amber-500'}`}
                     />
                 </div>
 
-                {/* Height Input */}
                 <div className="group">
                     <div className="flex justify-between mb-2">
                         <label className={`text-sm font-bold uppercase transition-colors ${lockedAxis === 'h' ? 'text-amber-600' : 'text-slate-500'}`}>
@@ -322,8 +327,8 @@ const Calculator: React.FC = () => {
                     <input
                         type="number"
                         step="any"
-                        value={getDisplayValue(config.targetHeight)}
-                        onChange={(e) => handleDimensionChange(e, 'h')}
+                        value={heightInput}
+                        onChange={handleHeightInputChange}
                         className={`w-full bg-gray-50 border text-black px-4 py-3 rounded-xl text-xl font-black font-mono outline-none transition-all group-hover:bg-white ${lockedAxis === 'h' ? 'border-amber-500 ring-1 ring-amber-200' : 'border-gray-200 focus:border-amber-500'}`}
                     />
                 </div>
@@ -348,7 +353,6 @@ const Calculator: React.FC = () => {
                     </button>
                     ))}
                     
-                    {/* Custom Ratio Inputs */}
                     <div className="bg-gray-50 border border-gray-200 rounded-lg p-2 flex flex-col justify-center gap-2">
                         <div className="flex items-center gap-1">
                             <input 
@@ -378,17 +382,15 @@ const Calculator: React.FC = () => {
             </div>
           </div>
 
-          {/* Section 2: Pixel Pitch & Environment */}
           <div className="bg-white shadow-sm rounded-2xl p-6 border border-gray-200 hover:border-amber-400 transition-colors">
             <h2 className="text-amber-600 font-extrabold text-lg uppercase mb-5 flex items-center gap-2">
                 <span className="w-1 h-5 bg-amber-600 rounded-full"></span>
                 Pixel Pitch & Type
             </h2>
 
-            {/* Pitch Selection Dropdown */}
             <div className="mb-6 relative">
                 <div className="absolute inset-y-0 right-0 flex items-center px-4 pointer-events-none text-amber-500">
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M19 9l-7 7-7-7-7"></path></svg>
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M19 9l-7 7-7-7"></path></svg>
                 </div>
                 <select
                     value={JSON.stringify({ val: config.pitch, env: config.environment })}
@@ -431,7 +433,6 @@ const Calculator: React.FC = () => {
             </div>
           </div>
 
-          {/* Section 3: Quick Presets */}
           <div className="bg-white shadow-sm rounded-2xl p-6 border border-gray-200 hover:border-amber-400 transition-colors">
              <h2 className="text-amber-600 font-extrabold text-lg uppercase mb-4">Common Sizes</h2>
              <div className="grid grid-cols-1 gap-2">
@@ -449,40 +450,34 @@ const Calculator: React.FC = () => {
           </div>
         </div>
 
-        {/* Right Column: Visualization & Stats */}
         <div className="xl:col-span-8 space-y-8 print:space-y-2 print-full-width">
           {result && (
             <div className="animate-fade-in space-y-8 print:space-y-2 top-24">
-               {/* Action Bar for Print (Hidden when printing) */}
                <div className="flex justify-end no-print">
                   <button 
                     onClick={handlePrint}
                     className="flex items-center gap-2 bg-black hover:bg-amber-600 text-white px-6 py-3 rounded-xl font-black uppercase tracking-wide transition-all shadow-lg hover:shadow-amber-500/30"
                   >
                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 00-2 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
                     </svg>
                     Print Result
                   </button>
                </div>
 
-               {/* Screen Label - Visible on Print and Screen */}
                <div>
                  <h2 className="text-3xl font-black text-black uppercase tracking-tight print:text-xl">{screenLabel}</h2>
                  <div className="h-1.5 w-20 bg-amber-500 mt-2 print:mt-1"></div>
                </div>
 
-               {/* Visualizer Section */}
                <div className="bg-gray-100 rounded-3xl border border-gray-200 overflow-hidden shadow-inner break-inside-avoid">
                   <Visualizer result={result} unit={unit} />
                </div>
 
-               {/* Stats Grid */}
                <div className="break-inside-avoid">
                  <StatsPanel result={result} pitch={config.pitch} unit={unit} />
                </div>
                
-               {/* Print Footer */}
                <div className="hidden print:block text-center text-black font-bold text-[10px] mt-4 pt-2 border-t border-gray-200">
                   Wefone LED Calculator - www.wefoneled.com
                </div>
