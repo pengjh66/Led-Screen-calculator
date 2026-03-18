@@ -127,6 +127,21 @@ const StatsPanel: React.FC<StatsPanelProps> = ({ result, pitch }) => {
         icon={Network}
       />
 
+      {/* Estimated Cost */}
+      {result.estimatedCost !== undefined && result.estimatedCost > 0 && (
+        <StatCard 
+          label="Estimated Cost" 
+          value={
+            <span className="text-3xl xl:text-4xl print:text-xl font-black text-emerald-600">
+              ${result.estimatedCost.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+            </span>
+          }
+          subtext="Based on m² price"
+          icon={Activity}
+          colorClass="text-emerald-600"
+        />
+      )}
+
     </div>
   );
 };

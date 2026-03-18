@@ -39,6 +39,7 @@ const Calculator: React.FC = () => {
     pitch: 1.86,
     environment: 'indoor',
     orientation: 'landscape',
+    pricePerSqm: 0,
   });
 
   const [screenLabel, setScreenLabel] = useState<string>('Main Display Wall');
@@ -117,6 +118,8 @@ const Calculator: React.FC = () => {
     const receivingCardCount = Math.ceil(totalModules / rcCapacity);
     const lanPorts = Math.ceil(totalPixels / LAN_PORT_CAPACITY);
 
+    const estimatedCost = (actualWidth / 1000) * (actualHeight / 1000) * (config.pricePerSqm || 0);
+
     setResult({
       cols,
       rows,
@@ -134,6 +137,7 @@ const Calculator: React.FC = () => {
       psuWatts,
       receivingCardCount,
       receivingCardModel: rcModel,
+      estimatedCost,
     });
   }, [config]);
 
@@ -221,50 +225,6 @@ const Calculator: React.FC = () => {
              </div>
           </div>
 
-          {/* Pixel Pitch Selector - Prominent */}
-          <div className="bg-white shadow-sm rounded-2xl p-6 border border-gray-200 ring-1 ring-amber-500/5">
-            <div className="flex items-center justify-between mb-5">
-              <div className="flex items-center gap-3">
-                <div className="p-2 bg-amber-50 rounded-lg text-amber-600">
-                  <Cpu size={20} />
-                </div>
-                <h2 className="text-lg font-bold text-slate-900 uppercase tracking-tight">Pixel Pitch</h2>
-              </div>
-              <div className={`px-2 py-1 rounded text-[10px] font-black uppercase tracking-wider ${config.environment === 'indoor' ? 'bg-blue-50 text-blue-600 border border-blue-100' : 'bg-orange-50 text-orange-600 border border-orange-100'}`}>
-                {config.environment}
-              </div>
-            </div>
-
-            <div className="relative group">
-              <select
-                  value={JSON.stringify({ val: config.pitch, env: config.environment })}
-                  onChange={(e) => {
-                      const { val, env } = JSON.parse(e.target.value);
-                      setConfig(prev => ({ ...prev, pitch: val, environment: env }));
-                  }}
-                  className="w-full appearance-none bg-gray-50 border border-gray-200 text-slate-900 px-5 py-4 rounded-xl text-lg font-black outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 shadow-sm cursor-pointer transition-all"
-              >
-                  {PIXEL_PITCH_OPTIONS.map((opt, idx) => (
-                      <option key={idx} value={JSON.stringify({ val: opt.value, env: opt.environment })}>{opt.label}</option>
-                  ))}
-              </select>
-              <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400 group-hover:text-amber-500 transition-colors">
-                <ChevronDown size={20} />
-              </div>
-            </div>
-
-            <div className="mt-4 grid grid-cols-2 gap-3">
-              <div className="bg-gray-50 rounded-xl p-3 border border-gray-100">
-                <div className="text-[10px] font-black text-slate-400 uppercase mb-1">Module Res</div>
-                <div className="text-sm font-black text-slate-900 font-mono">{selectedPitchOption.moduleRes}</div>
-              </div>
-              <div className="bg-gray-50 rounded-xl p-3 border border-gray-100">
-                <div className="text-[10px] font-black text-slate-400 uppercase mb-1">Pitch Value</div>
-                <div className="text-sm font-black text-slate-900 font-mono">P{config.pitch}</div>
-              </div>
-            </div>
-          </div>
-
           {/* Wall Dimensions */}
           <div className="bg-white shadow-sm rounded-2xl p-6 border border-gray-200">
             <div className="flex items-center justify-between mb-5">
@@ -298,6 +258,18 @@ const Calculator: React.FC = () => {
                 </div>
             </div>
 
+            {/* Price per Sqm */}
+            <div className="mb-6 space-y-2">
+                <label className="block text-[10px] font-black text-amber-600 mb-1.5 uppercase tracking-widest">Price per m² ($)</label>
+                <input 
+                    type="number" 
+                    value={config.pricePerSqm}
+                    onChange={(e) => setConfig(prev => ({ ...prev, pricePerSqm: parseFloat(e.target.value) || 0 }))}
+                    className="w-full bg-gray-50 border border-gray-200 text-slate-900 px-4 py-3 rounded-xl outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 transition-all font-bold text-base"
+                    placeholder="Enter price per square meter"
+                />
+            </div>
+
             <div className="space-y-4">
                 <div className="flex items-center gap-2">
                   <Layout size={14} className="text-slate-400" />
@@ -319,6 +291,50 @@ const Calculator: React.FC = () => {
                         <button onClick={handleCustomRatioApply} className="w-full bg-amber-500 hover:bg-amber-600 text-white text-[10px] font-black uppercase py-1 rounded-lg transition-colors">Apply</button>
                     </div>
                 </div>
+            </div>
+          </div>
+
+          {/* Pixel Size Selector - Moved under Wall Dimensions */}
+          <div className="bg-white shadow-sm rounded-2xl p-6 border border-gray-200 ring-1 ring-amber-500/5">
+            <div className="flex items-center justify-between mb-5">
+              <div className="flex items-center gap-3">
+                <div className="p-2 bg-amber-50 rounded-lg text-amber-600">
+                  <Cpu size={20} />
+                </div>
+                <h2 className="text-lg font-bold text-slate-900 uppercase tracking-tight">Pixel Size</h2>
+              </div>
+              <div className={`px-2 py-1 rounded text-[10px] font-black uppercase tracking-wider ${config.environment === 'indoor' ? 'bg-blue-50 text-blue-600 border border-blue-100' : 'bg-orange-50 text-orange-600 border border-orange-100'}`}>
+                {config.environment}
+              </div>
+            </div>
+
+            <div className="relative group">
+              <select
+                  value={JSON.stringify({ val: config.pitch, env: config.environment })}
+                  onChange={(e) => {
+                      const { val, env } = JSON.parse(e.target.value);
+                      setConfig(prev => ({ ...prev, pitch: val, environment: env }));
+                  }}
+                  className="w-full appearance-none bg-gray-50 border border-gray-200 text-slate-900 px-5 py-4 rounded-xl text-lg font-black outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 shadow-sm cursor-pointer transition-all"
+              >
+                  {PIXEL_PITCH_OPTIONS.map((opt, idx) => (
+                      <option key={idx} value={JSON.stringify({ val: opt.value, env: opt.environment })}>{opt.label}</option>
+                  ))}
+              </select>
+              <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400 group-hover:text-amber-500 transition-colors">
+                <ChevronDown size={20} />
+              </div>
+            </div>
+
+            <div className="mt-4 grid grid-cols-2 gap-3">
+              <div className="bg-gray-50 rounded-xl p-3 border border-gray-100">
+                <div className="text-[10px] font-black text-slate-400 uppercase mb-1">Module Res</div>
+                <div className="text-sm font-black text-slate-900 font-mono">{selectedPitchOption.moduleRes}</div>
+              </div>
+              <div className="bg-gray-50 rounded-xl p-3 border border-gray-100">
+                <div className="text-[10px] font-black text-slate-400 uppercase mb-1">Size Value</div>
+                <div className="text-sm font-black text-slate-900 font-mono">P{config.pitch}</div>
+              </div>
             </div>
           </div>
 

@@ -20,6 +20,7 @@ export interface ScreenConfig {
   pitch: number;
   environment: Environment;
   orientation: ModuleOrientation;
+  pricePerSqm?: number;
 }
 
 export interface CalculationResult {
@@ -40,6 +41,7 @@ export interface CalculationResult {
   psuWatts: number;
   receivingCardCount: number;
   receivingCardModel: string;
+  estimatedCost?: number;
 }
 
 export interface AIAnalysisState {
