@@ -1,4 +1,12 @@
 import React, { useMemo, useState } from 'react';
+import { 
+  ZoomIn, 
+  ZoomOut, 
+  Maximize, 
+  Monitor, 
+  Grid3X3,
+  Square
+} from 'lucide-react';
 import { CalculationResult, DimensionUnit } from '../types';
 
 interface VisualizerProps {
@@ -9,11 +17,11 @@ interface VisualizerProps {
 const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
   const [scale, setScale] = useState(1);
 
-  // LED Dot Pattern Style - Moved to useMemo to be applied to container
+  // LED Dot Pattern Style
   const ledPatternStyle = {
-    backgroundColor: '#111',
-    backgroundImage: 'radial-gradient(circle, rgba(60, 60, 60, 0.5) 1.5px, transparent 1.5px)',
-    backgroundSize: '6px 6px', // Creates the dot matrix look
+    backgroundColor: '#0a0a0a',
+    backgroundImage: 'radial-gradient(circle, rgba(255, 255, 255, 0.05) 1px, transparent 1px)',
+    backgroundSize: '4px 4px',
   };
 
   const gridStyle = useMemo(() => {
@@ -23,7 +31,7 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
       gridTemplateRows: `repeat(${result.rows}, 1fr)`,
       width: '100%',
       height: '100%',
-      ...ledPatternStyle, // Apply texture to the main container for performance
+      ...ledPatternStyle,
     };
   }, [result]);
 
@@ -40,125 +48,121 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
     return parseFloat(val.toFixed(3));
   };
 
-  // Logic to determine sizing strategy
-  // If screen is very wide (> 2:1), we constrain by Width.
-  // Otherwise (Standard 16:9, 4:3, or Portrait), we constrain by Height.
   const isUltrawide = result.aspectRatio > 2.2;
 
   return (
-    <div className="w-full flex flex-col">
+    <div className="w-full flex flex-col bg-white">
       {/* Header Bar */}
-      <div className="flex items-center justify-between bg-white px-4 md:px-8 py-4 print:py-2 print:px-4 border-b border-gray-200 flex-wrap gap-4">
-        <div className="text-sm uppercase font-extrabold tracking-wider text-amber-600 flex items-center gap-3">
-          <span className="w-3 h-3 bg-amber-500 rounded-full animate-pulse print:hidden shadow shadow-amber-500/50"></span>
-          Schematic View
+      <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 flex-wrap gap-4">
+        <div className="flex items-center gap-3">
+          <div className="p-2 bg-amber-50 rounded-lg text-amber-600">
+            <Monitor size={18} />
+          </div>
+          <div className="flex flex-col">
+            <span className="text-[10px] font-black text-amber-600 uppercase tracking-widest">Schematic View</span>
+            <span className="text-xs font-bold text-slate-400">Scale: {Math.round(scale * 100)}%</span>
+          </div>
         </div>
 
-        {/* Zoom Controls - Hidden on Print */}
-        <div className="flex items-center bg-gray-100 rounded-lg p-1 gap-1 order-3 md:order-2 no-print">
-            <button 
-                onClick={handleZoomOut} 
-                className="p-1.5 hover:bg-white rounded-md text-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-amber-200" 
-                title="Zoom Out"
-            >
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M20 12H4" />
-                </svg>
-            </button>
-            <span className="text-xs font-black text-black w-10 text-center select-none">{Math.round(scale * 100)}%</span>
-            <button 
-                onClick={handleZoomIn} 
-                className="p-1.5 hover:bg-white rounded-md text-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-amber-200" 
-                title="Zoom In"
-            >
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M12 4v16m8-8H4" />
-                </svg>
-            </button>
-            <div className="w-px h-4 bg-gray-300 mx-1"></div>
-            <button 
-                onClick={handleFit} 
-                className="px-2 py-1 text-xs font-black text-slate-800 hover:bg-white rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-amber-200"
-                title="Reset to Fit"
-            >
-                FIT
-            </button>
-        </div>
+        <div className="flex items-center gap-6">
+          <div className="hidden md:flex items-center gap-4">
+            <div className="flex flex-col items-end">
+              <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Aspect Ratio</span>
+              <span className="text-sm font-black text-slate-900">{result.aspectRatio.toFixed(2)}:1</span>
+            </div>
+            <div className="h-8 w-px bg-gray-100"></div>
+            <div className="flex flex-col items-end">
+              <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Resolution</span>
+              <span className="text-sm font-black text-slate-900">{result.resolutionX} × {result.resolutionY}</span>
+            </div>
+          </div>
 
-        <div className="text-sm font-bold text-amber-600 order-2 md:order-3 flex items-baseline gap-2">
-          ASPECT RATIO <span className="text-black font-black text-xl">{result.aspectRatio.toFixed(2)}:1</span>
+          {/* Zoom Controls */}
+          <div className="flex items-center bg-gray-50 rounded-xl p-1 gap-1 no-print border border-gray-100">
+              <button 
+                  onClick={handleZoomOut} 
+                  className="p-2 hover:bg-white hover:shadow-sm rounded-lg text-slate-400 hover:text-amber-600 transition-all" 
+                  title="Zoom Out"
+              >
+                  <ZoomOut size={16} />
+              </button>
+              <button 
+                  onClick={handleZoomIn} 
+                  className="p-2 hover:bg-white hover:shadow-sm rounded-lg text-slate-400 hover:text-amber-600 transition-all" 
+                  title="Zoom In"
+              >
+                  <ZoomIn size={16} />
+              </button>
+              <div className="w-px h-4 bg-gray-200 mx-1"></div>
+              <button 
+                  onClick={handleFit} 
+                  className="px-3 py-1.5 text-[10px] font-black text-slate-600 hover:bg-white hover:shadow-sm rounded-lg transition-all uppercase tracking-widest"
+                  title="Reset to Fit"
+              >
+                  Fit
+              </button>
+          </div>
         </div>
       </div>
 
       {/* Visualization Area */}
-      {/* Increased min-height for larger default view */}
-      <div className="w-full min-h-[600px] xl:min-h-[750px] print:min-h-[240px] print:h-[240px] flex flex-col items-center justify-center bg-gray-50 relative overflow-hidden group">
+      <div className="w-full min-h-[500px] xl:min-h-[650px] print:min-h-[300px] flex flex-col items-center justify-center bg-gray-50/50 relative overflow-hidden group">
         
-        {/* Background Pattern (Environment) */}
-        <div className="absolute inset-0 opacity-[0.03]" 
+        {/* Background Grid */}
+        <div className="absolute inset-0 opacity-[0.05]" 
              style={{ 
-               backgroundImage: 'radial-gradient(#000 1px, transparent 1px)', 
-               backgroundSize: '24px 24px' 
+               backgroundImage: 'linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px)', 
+               backgroundSize: '40px 40px' 
              }}>
         </div>
 
-        {/* Transform Container for Zoom */}
+        {/* Transform Container */}
         <div 
-            className="w-full h-full absolute inset-0 flex items-center justify-center transition-transform duration-200 ease-out"
+            className="w-full h-full absolute inset-0 flex items-center justify-center transition-transform duration-300 ease-out"
             style={{ transform: `scale(${scale})` }}
         >
           
           {/* The Screen Schematic Box */}
           <div 
-            className="relative shadow-2xl shadow-slate-400/20 transition-all duration-500 ease-out ring-1 ring-black/10"
+            className="relative transition-all duration-500 ease-out"
             style={{ 
               aspectRatio: `${result.actualWidth} / ${result.actualHeight}`,
-              
-              // Sizing Logic:
-              // If Ultrawide: Fill Width, Height Auto
-              // If Standard/Tall: Fill Height, Width Auto
-              // We use calc() to reserve exactly 120px horizontal and 80px vertical for dimension labels
-              width: isUltrawide ? 'calc(100% - 120px)' : 'auto',
-              height: isUltrawide ? 'auto' : 'calc(100% - 80px)',
-              
-              // Safety caps to ensure it never exceeds the container minus margins
-              maxWidth: 'calc(100% - 120px)', 
-              maxHeight: 'calc(100% - 80px)', 
-              
-              minWidth: '0',
-              minHeight: '0',
+              width: isUltrawide ? 'calc(100% - 160px)' : 'auto',
+              height: isUltrawide ? 'auto' : 'calc(100% - 100px)',
+              maxWidth: 'calc(100% - 160px)', 
+              maxHeight: 'calc(100% - 100px)', 
             }}
           >
             
-            {/* Top Dimension Line */}
-            <div className="absolute -top-8 w-full flex flex-col items-center whitespace-nowrap pointer-events-none">
-               <div className="flex items-center gap-2 w-full">
-                  <div className="h-2 w-px bg-slate-400"></div>
-                  <div className="h-px w-full bg-slate-300 flex items-center justify-center">
-                     <span className="bg-white px-2 py-0.5 text-xs font-black font-mono text-black border border-gray-200 rounded shadow-sm">
+            {/* Dimension Labels */}
+            {/* Top */}
+            <div className="absolute -top-10 w-full flex flex-col items-center pointer-events-none">
+               <div className="flex items-center gap-3 w-full">
+                  <div className="h-3 w-px bg-slate-300"></div>
+                  <div className="h-px w-full bg-slate-200 flex items-center justify-center">
+                     <span className="bg-white px-3 py-1 text-[10px] font-black font-mono text-slate-900 border border-gray-200 rounded-full shadow-sm uppercase tracking-widest">
                        {formatDim(result.actualWidth)} {unit}
                      </span>
                   </div>
-                  <div className="h-2 w-px bg-slate-400"></div>
+                  <div className="h-3 w-px bg-slate-300"></div>
                </div>
             </div>
 
-            {/* Left Dimension Line */}
-            <div className="absolute -left-10 h-full flex flex-col justify-center whitespace-nowrap pointer-events-none">
-               <div className="h-full flex flex-col items-center justify-between py-0">
-                  <div className="w-2 h-px bg-slate-400"></div>
-                  <div className="w-px h-full bg-slate-300 flex items-center justify-center relative">
-                     <span className="absolute -rotate-90 bg-white px-2 py-0.5 text-xs font-black font-mono text-black border border-gray-200 rounded shadow-sm">
+            {/* Left */}
+            <div className="absolute -left-12 h-full flex flex-col justify-center pointer-events-none">
+               <div className="h-full flex flex-col items-center justify-between">
+                  <div className="w-3 h-px bg-slate-300"></div>
+                  <div className="w-px h-full bg-slate-200 flex items-center justify-center relative">
+                     <span className="absolute -rotate-90 bg-white px-3 py-1 text-[10px] font-black font-mono text-slate-900 border border-gray-200 rounded-full shadow-sm uppercase tracking-widest whitespace-nowrap">
                        {formatDim(result.actualHeight)} {unit}
                      </span>
                   </div>
-                  <div className="w-2 h-px bg-slate-400"></div>
+                  <div className="w-3 h-px bg-slate-300"></div>
                </div>
             </div>
 
-            
             {/* Screen Content Area */}
-            <div className="relative w-full h-full bg-[#050505] overflow-hidden">
+            <div className="relative w-full h-full bg-slate-900 rounded-lg overflow-hidden shadow-2xl ring-8 ring-slate-900/5">
               {showGrid ? (
                 <div style={gridStyle}>
                   {Array.from({ length: result.totalModules }).map((_, i) => (
@@ -166,22 +170,44 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
                       key={i} 
                       className="border-[0.5px] border-white/5 transition-colors relative"
                     >
-                        {/* Hover effect highlight */}
-                        <div className="absolute inset-0 bg-amber-500/0 hover:bg-amber-500/30 transition-colors"></div>
+                        <div className="absolute inset-0 bg-amber-500/0 hover:bg-amber-500/20 transition-colors"></div>
                     </div>
                   ))}
                 </div>
               ) : (
-                // Dense mode: Apply texture to the whole container
                 <div 
-                    className="w-full h-full flex items-center justify-center border border-white/10"
+                    className="w-full h-full flex items-center justify-center"
                     style={ledPatternStyle}
                 >
-                   <span className="text-white/70 text-sm font-bold bg-black/60 px-3 py-1 rounded backdrop-blur-sm border border-white/10">
-                       Dense Module Grid ({result.totalModules})
-                   </span>
+                   <div className="flex flex-col items-center gap-2 bg-black/40 backdrop-blur-md px-6 py-4 rounded-2xl border border-white/10">
+                       <Grid3X3 className="text-amber-500" size={24} />
+                       <span className="text-white text-xs font-black uppercase tracking-widest">
+                           {result.totalModules} Modules
+                       </span>
+                   </div>
                 </div>
               )}
+            </div>
+
+            {/* Corner Markers */}
+            <div className="absolute -top-1 -left-1 w-2 h-2 border-t-2 border-l-2 border-amber-500"></div>
+            <div className="absolute -top-1 -right-1 w-2 h-2 border-t-2 border-r-2 border-amber-500"></div>
+            <div className="absolute -bottom-1 -left-1 w-2 h-2 border-b-2 border-l-2 border-amber-500"></div>
+            <div className="absolute -bottom-1 -right-1 w-2 h-2 border-b-2 border-r-2 border-amber-500"></div>
+          </div>
+        </div>
+
+        {/* Info Badge */}
+        <div className="absolute bottom-6 right-6 no-print">
+          <div className="bg-white/80 backdrop-blur-md border border-gray-200 px-4 py-2 rounded-xl shadow-sm flex items-center gap-3">
+            <div className="flex flex-col">
+              <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Module Grid</span>
+              <span className="text-xs font-black text-slate-900">{result.cols}W × {result.rows}H</span>
+            </div>
+            <div className="w-px h-6 bg-gray-200"></div>
+            <div className="flex flex-col">
+              <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Total Area</span>
+              <span className="text-xs font-black text-slate-900">{(result.actualWidth * result.actualHeight / 1000000).toFixed(2)} m²</span>
             </div>
           </div>
         </div>
