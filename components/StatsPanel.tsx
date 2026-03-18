@@ -72,19 +72,20 @@ const StatsPanel: React.FC<StatsPanelProps> = ({ result, pitch }) => {
 
       {/* Physical Size */}
       <StatCard 
-        label="Dimensions" 
+        label="Screen Dimensions" 
         value={
             <div className="flex flex-col leading-none gap-1">
                 <span>{formatDim(result.actualWidth)}<span className="text-sm print:text-xs text-slate-400 ml-1 font-sans font-bold uppercase">m</span></span>
                 <span className="text-slate-300 text-2xl print:text-base">× {formatDim(result.actualHeight)}<span className="text-xs print:text-[10px] ml-1 font-sans font-bold uppercase">m</span></span>
             </div>
         }
+        subtext={`${(result.actualWidth * result.actualHeight / 1000000).toFixed(2)} m² Total Area`}
         icon={Ruler}
       />
 
       {/* Modules */}
       <StatCard 
-        label="Configuration" 
+        label="Modules" 
         value={`${result.cols} × ${result.rows}`}
         subtext={`${result.totalModules} Modules Total`}
         icon={Box}

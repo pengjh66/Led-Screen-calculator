@@ -228,15 +228,22 @@ const Calculator: React.FC = () => {
 
           {/* Wall Dimensions */}
           <div className="bg-white shadow-sm rounded-2xl p-6 border border-gray-200">
-            <div className="flex items-center justify-between mb-5">
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-amber-50 rounded-lg text-amber-600">
-                    <Maximize2 size={20} />
-                  </div>
-                  <h2 className="text-lg font-bold text-slate-900 uppercase tracking-tight">Wall Dimensions</h2>
-                </div>
-                <span className="bg-slate-100 text-slate-600 text-[10px] font-black px-2 py-1 rounded uppercase">Meters</span>
+        <div className="flex items-center justify-between mb-5">
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-amber-50 rounded-lg text-amber-600">
+                <Maximize2 size={20} />
+              </div>
+              <div className="flex flex-col">
+                <h2 className="text-lg font-bold text-slate-900 uppercase tracking-tight">Wall Dimensions</h2>
+                {result && (
+                  <span className="text-[10px] font-black text-amber-600 uppercase tracking-widest">
+                    {(config.wallWidth * config.wallHeight / 1000000).toFixed(2)} m² Total Area
+                  </span>
+                )}
+              </div>
             </div>
+            <span className="bg-slate-100 text-slate-600 text-[10px] font-black px-2 py-1 rounded uppercase">Meters</span>
+        </div>
 
             <div className="grid grid-cols-2 gap-4 mb-6">
                 <div className="space-y-2">
@@ -420,7 +427,7 @@ const Calculator: React.FC = () => {
                     <h2 className="text-3xl font-black text-slate-900 uppercase tracking-tight print:text-xl">{screenLabel}</h2>
                     <div className="flex items-center gap-2 mt-1">
                       <div className="h-1 w-12 bg-amber-500 rounded-full"></div>
-                      <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Configuration Summary</span>
+                      <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Module Summary</span>
                     </div>
                   </div>
                   <button onClick={() => window.print()} className="flex items-center gap-2 bg-slate-900 hover:bg-amber-600 text-white px-6 py-3 rounded-2xl font-black uppercase transition-all shadow-xl shadow-slate-900/10 active:scale-95">

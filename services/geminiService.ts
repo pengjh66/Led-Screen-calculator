@@ -21,7 +21,7 @@ export const analyzeConfiguration = async (
       - Actual Dimensions: ${config.actualWidth}mm (W) x ${config.actualHeight}mm (H)
       - Resolution: ${config.resolutionX}px x ${config.resolutionY}px
       - Pixel Pitch: P${pitch}
-      - Module Configuration: ${config.cols}x${config.rows} modules
+      - Module Layout: ${config.cols}x${config.rows} modules
       - Total Pixels: ${config.totalPixels.toLocaleString()}
 
       Please provide a concise technical analysis including:
