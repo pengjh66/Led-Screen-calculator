@@ -133,7 +133,7 @@ const StatsPanel: React.FC<StatsPanelProps> = ({ result, pitch }) => {
           label="Estimated Cost" 
           value={
             <span className="text-3xl xl:text-4xl print:text-xl font-black text-emerald-600">
-              ${result.estimatedCost.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+              {result.estimatedCost.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} <span className="text-sm">AED</span>
             </span>
           }
           subtext="Based on m² price"
