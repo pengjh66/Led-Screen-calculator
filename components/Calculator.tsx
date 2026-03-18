@@ -34,8 +34,8 @@ import StatsPanel from './StatsPanel';
 
 const Calculator: React.FC = () => {
   const [config, setConfig] = useState<ScreenConfig>({
-    targetWidth: 4800, // stored in mm
-    targetHeight: 2700, // stored in mm
+    wallWidth: 4800, // stored in mm
+    wallHeight: 2700, // stored in mm
     pitch: 1.86,
     environment: 'indoor',
     orientation: 'landscape',
@@ -64,17 +64,18 @@ const Calculator: React.FC = () => {
 
   // Sync inputs when config changes externally (presets, aspect ratios)
   useEffect(() => {
-    setWidthInput(getDisplayValue(config.targetWidth).toString());
-    setHeightInput(getDisplayValue(config.targetHeight).toString());
-  }, [config.targetWidth, config.targetHeight, getDisplayValue]);
+    setWidthInput(getDisplayValue(config.wallWidth).toString());
+    setHeightInput(getDisplayValue(config.wallHeight).toString());
+  }, [config.wallWidth, config.wallHeight, getDisplayValue]);
 
   // Core Calculation Logic
   const calculate = useCallback(() => {
     const modW = config.orientation === 'landscape' ? MODULE_WIDTH_MM : MODULE_HEIGHT_MM;
     const modH = config.orientation === 'landscape' ? MODULE_HEIGHT_MM : MODULE_WIDTH_MM;
 
-    const cols = Math.max(1, Math.round(config.targetWidth / modW));
-    const rows = Math.max(1, Math.round(config.targetHeight / modH));
+    // Use Math.floor to ensure the screen is always smaller than or equal to the wall dimension
+    const cols = Math.max(1, Math.floor(config.wallWidth / modW));
+    const rows = Math.max(1, Math.floor(config.wallHeight / modH));
 
     const actualWidth = cols * modW;
     const actualHeight = rows * modH;
@@ -145,7 +146,7 @@ const Calculator: React.FC = () => {
     setWidthInput(rawValue);
     const value = parseFloat(rawValue);
     if (!isNaN(value) && value > 0) {
-      setConfig(prev => ({ ...prev, targetWidth: value * UNIT_FACTOR }));
+      setConfig(prev => ({ ...prev, wallWidth: value * UNIT_FACTOR }));
       setLockedAxis('w');
     }
   };
@@ -155,18 +156,18 @@ const Calculator: React.FC = () => {
     setHeightInput(rawValue);
     const value = parseFloat(rawValue);
     if (!isNaN(value) && value > 0) {
-      setConfig(prev => ({ ...prev, targetHeight: value * UNIT_FACTOR }));
+      setConfig(prev => ({ ...prev, wallHeight: value * UNIT_FACTOR }));
       setLockedAxis('h');
     }
   };
 
   const handleAspectRatio = (ratio: number) => {
     if (lockedAxis === 'w') {
-      const newHeight = config.targetWidth / ratio;
-      setConfig(prev => ({ ...prev, targetHeight: newHeight }));
+      const newHeight = config.wallWidth / ratio;
+      setConfig(prev => ({ ...prev, wallHeight: newHeight }));
     } else {
-      const newWidth = config.targetHeight * ratio;
-      setConfig(prev => ({ ...prev, targetWidth: newWidth }));
+      const newWidth = config.wallHeight * ratio;
+      setConfig(prev => ({ ...prev, wallWidth: newWidth }));
     }
   };
 
@@ -177,7 +178,7 @@ const Calculator: React.FC = () => {
   };
 
   const handleResolutionTarget = (targetWidthPx: number) => {
-    const idealPitch = config.targetWidth / targetWidthPx;
+    const idealPitch = config.wallWidth / targetWidthPx;
     const closestOption = PIXEL_PITCH_OPTIONS.reduce((prev, curr) => {
       return (Math.abs(curr.value - idealPitch) < Math.abs(prev.value - idealPitch) ? curr : prev);
     });
@@ -264,14 +265,14 @@ const Calculator: React.FC = () => {
             </div>
           </div>
 
-          {/* Dimensions */}
+          {/* Wall Dimensions */}
           <div className="bg-white shadow-sm rounded-2xl p-6 border border-gray-200">
             <div className="flex items-center justify-between mb-5">
                 <div className="flex items-center gap-3">
                   <div className="p-2 bg-amber-50 rounded-lg text-amber-600">
                     <Maximize2 size={20} />
                   </div>
-                  <h2 className="text-lg font-bold text-slate-900 uppercase tracking-tight">Dimensions</h2>
+                  <h2 className="text-lg font-bold text-slate-900 uppercase tracking-tight">Wall Dimensions</h2>
                 </div>
                 <span className="bg-slate-100 text-slate-600 text-[10px] font-black px-2 py-1 rounded uppercase">Meters</span>
             </div>
@@ -279,7 +280,7 @@ const Calculator: React.FC = () => {
             <div className="grid grid-cols-2 gap-4 mb-6">
                 <div className="space-y-2">
                     <div className="flex justify-between items-center">
-                        <label className={`text-[10px] font-black uppercase tracking-widest ${lockedAxis === 'w' ? 'text-amber-600' : 'text-slate-400'}`}>Width (m)</label>
+                        <label className={`text-[10px] font-black uppercase tracking-widest ${lockedAxis === 'w' ? 'text-amber-600' : 'text-slate-400'}`}>Wall Width (m)</label>
                         <button onClick={() => setLockedAxis('w')} className={`transition-colors ${lockedAxis === 'w' ? 'text-amber-500' : 'text-slate-300 hover:text-slate-400'}`}>
                             <Scaling size={14} />
                         </button>
@@ -288,7 +289,7 @@ const Calculator: React.FC = () => {
                 </div>
                 <div className="space-y-2">
                     <div className="flex justify-between items-center">
-                        <label className={`text-[10px] font-black uppercase tracking-widest ${lockedAxis === 'h' ? 'text-amber-600' : 'text-slate-400'}`}>Height (m)</label>
+                        <label className={`text-[10px] font-black uppercase tracking-widest ${lockedAxis === 'h' ? 'text-amber-600' : 'text-slate-400'}`}>Wall Height (m)</label>
                         <button onClick={() => setLockedAxis('h')} className={`transition-colors ${lockedAxis === 'h' ? 'text-amber-500' : 'text-slate-300 hover:text-slate-400'}`}>
                             <Scaling size={14} />
                         </button>
@@ -369,7 +370,7 @@ const Calculator: React.FC = () => {
              </div>
              <div className="space-y-2">
                 {PRESET_SIZES.map((preset, idx) => (
-                    <button key={idx} onClick={() => setConfig(prev => ({ ...prev, targetWidth: preset.width, targetHeight: preset.height }))} className="w-full text-xs bg-gray-50 hover:bg-white text-slate-700 px-4 py-3 rounded-xl border border-transparent hover:border-amber-200 transition-all text-left flex items-center justify-between group">
+                    <button key={idx} onClick={() => setConfig(prev => ({ ...prev, wallWidth: preset.width, wallHeight: preset.height }))} className="w-full text-xs bg-gray-50 hover:bg-white text-slate-700 px-4 py-3 rounded-xl border border-transparent hover:border-amber-200 transition-all text-left flex items-center justify-between group">
                     <span className="font-bold">{preset.label}</span>
                     <span className="text-slate-400 font-mono text-[10px] font-bold">{(preset.width/1000).toFixed(1)}m × {(preset.height/1000).toFixed(1)}m</span>
                     </button>
