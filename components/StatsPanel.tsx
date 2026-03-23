@@ -31,16 +31,16 @@ const StatsPanel: React.FC<StatsPanelProps> = ({ result, pitch }) => {
   };
 
   const StatCard = ({ label, value, subtext, icon: Icon, colorClass = "text-amber-600" }: { label: string, value: React.ReactNode, subtext?: string, icon: any, colorClass?: string }) => (
-    <div className="bg-white border border-gray-200 p-6 print:p-3 rounded-2xl flex flex-col justify-between hover:border-amber-400 hover:shadow-xl hover:shadow-amber-500/5 transition-all duration-300 group h-full shadow-sm break-inside-avoid">
+    <div className="bg-white border border-slate-200 p-6 print:p-3 rounded-2xl flex flex-col justify-between hover:border-amber-400 hover:shadow-xl hover:shadow-amber-500/5 transition-all duration-300 group h-full shadow-sm break-inside-avoid">
       <div className="flex justify-between items-start mb-6 print:mb-1">
-        <div className={`text-[10px] font-black ${colorClass} uppercase tracking-widest group-hover:translate-x-1 transition-transform print:text-[7px]`}>{label}</div>
-        <div className="text-slate-300 group-hover:text-amber-500 transition-colors transform group-hover:scale-110 duration-300 print:scale-50 print:origin-top-right">
-          <Icon size={18} />
+        <div className={`text-[11px] font-bold ${colorClass} uppercase tracking-wider group-hover:translate-x-1 transition-transform print:text-[8px]`}>{label}</div>
+        <div className="text-slate-400 group-hover:text-amber-500 transition-colors transform group-hover:scale-110 duration-300 print:scale-50 print:origin-top-right">
+          <Icon size={20} />
         </div>
       </div>
       <div>
         <div className="text-3xl xl:text-4xl print:text-lg font-black text-slate-900 font-mono tracking-tight">{value}</div>
-        {subtext && <div className="text-[10px] text-slate-400 mt-2 print:mt-0.5 font-black uppercase tracking-wider print:text-[7px]">{subtext}</div>}
+        {subtext && <div className="text-[11px] text-slate-500 mt-2 print:mt-0.5 font-medium uppercase tracking-wide print:text-[8px]">{subtext}</div>}
       </div>
     </div>
   );
@@ -49,23 +49,27 @@ const StatsPanel: React.FC<StatsPanelProps> = ({ result, pitch }) => {
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 print:grid-cols-4 gap-6 print:gap-2">
       
       {/* Resolution */}
-      <div className="md:col-span-2 print:col-span-2 bg-slate-900 p-8 print:p-3 rounded-3xl print:rounded-2xl flex flex-col justify-between relative overflow-hidden group shadow-xl shadow-slate-900/10 break-inside-avoid">
-        <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:scale-110 transition-transform">
-          <Monitor size={120} />
+      <div className="md:col-span-2 print:col-span-2 bg-slate-900 p-8 print:p-4 rounded-3xl print:rounded-2xl flex flex-col justify-between relative overflow-hidden group shadow-xl shadow-slate-900/20 break-inside-avoid">
+        <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-110 transition-transform">
+          <Monitor size={140} className="text-white" />
         </div>
-        <div className="flex justify-between items-start mb-6 print:mb-1 relative z-10">
-          <div className="text-[10px] font-black text-amber-500 uppercase tracking-widest print:text-[7px]">Total Resolution</div>
-          <Activity size={18} className="text-amber-500 print:scale-75" />
+        <div className="flex justify-between items-start mb-8 print:mb-2 relative z-10">
+          <div className="flex items-center gap-2">
+            <div className="w-1.5 h-1.5 bg-amber-500 rounded-full animate-pulse"></div>
+            <div className="text-[11px] font-bold text-amber-500 uppercase tracking-widest print:text-[8px]">Total Resolution</div>
+          </div>
+          <Activity size={20} className="text-amber-500 print:scale-75" />
         </div>
         <div className="relative z-10">
-          <div className="text-4xl lg:text-6xl print:text-xl font-black text-white font-mono tracking-tighter flex items-baseline gap-3 mb-3 print:mb-0.5">
-            {result.resolutionX} <span className="text-amber-500 text-3xl print:text-base font-black">×</span> {result.resolutionY}
+          <div className="text-5xl lg:text-7xl print:text-2xl font-black text-white font-mono tracking-tighter flex items-baseline gap-4 mb-4 print:mb-1">
+            {result.resolutionX} <span className="text-amber-500 text-4xl print:text-lg font-black opacity-80">×</span> {result.resolutionY}
           </div>
-          <div className="flex items-center gap-3">
-             <span className="bg-white/10 backdrop-blur-md border border-white/10 text-white px-3 py-1 print:px-1.5 print:py-0 rounded-lg text-[10px] font-black uppercase tracking-wider print:text-[7px]">
+          <div className="flex items-center gap-4">
+             <span className="bg-amber-500 text-slate-900 px-4 py-1.5 print:px-2 print:py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider print:text-[8px] shadow-lg shadow-amber-500/20">
                 {(result.totalPixels / 1000000).toFixed(2)} Megapixels
              </span>
-             <span className="text-slate-400 font-black text-[10px] uppercase tracking-widest print:text-[7px]">Pitch: P{pitch}</span>
+             <div className="h-4 w-px bg-white/20"></div>
+             <span className="text-slate-300 font-bold text-[11px] uppercase tracking-widest print:text-[8px]">Pitch: P{pitch}</span>
           </div>
         </div>
       </div>

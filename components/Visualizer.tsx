@@ -53,50 +53,50 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
   return (
     <div className="w-full flex flex-col bg-white">
       {/* Header Bar */}
-      <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 flex-wrap gap-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2 bg-amber-50 rounded-lg text-amber-600">
-            <Monitor size={18} />
+      <div className="flex items-center justify-between px-6 py-5 border-b border-slate-100 flex-wrap gap-4">
+        <div className="flex items-center gap-4">
+          <div className="p-2.5 bg-amber-500 text-slate-900 rounded-xl shadow-lg shadow-amber-500/20">
+            <Monitor size={20} />
           </div>
           <div className="flex flex-col">
-            <span className="text-[10px] font-black text-amber-600 uppercase tracking-widest">Schematic View</span>
+            <span className="text-[11px] font-bold text-amber-600 uppercase tracking-widest">Schematic View</span>
             <span className="text-xs font-bold text-slate-400">Scale: {Math.round(scale * 100)}%</span>
           </div>
         </div>
 
-        <div className="flex items-center gap-6">
-          <div className="hidden md:flex items-center gap-4">
+        <div className="flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-6">
             <div className="flex flex-col items-end">
-              <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Aspect Ratio</span>
-              <span className="text-sm font-black text-slate-900">{result.aspectRatio.toFixed(2)}:1</span>
+              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-0.5">Aspect Ratio</span>
+              <span className="text-base font-black text-slate-900">{result.aspectRatio.toFixed(2)}:1</span>
             </div>
-            <div className="h-8 w-px bg-gray-100"></div>
+            <div className="h-10 w-px bg-slate-100"></div>
             <div className="flex flex-col items-end">
-              <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Resolution</span>
-              <span className="text-sm font-black text-slate-900">{result.resolutionX} × {result.resolutionY}</span>
+              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-0.5">Resolution</span>
+              <span className="text-base font-black text-slate-900">{result.resolutionX} × {result.resolutionY}</span>
             </div>
           </div>
 
           {/* Zoom Controls */}
-          <div className="flex items-center bg-gray-50 rounded-xl p-1 gap-1 no-print border border-gray-100">
+          <div className="flex items-center bg-slate-50 rounded-xl p-1.5 gap-1 no-print border border-slate-100 shadow-inner">
               <button 
                   onClick={handleZoomOut} 
-                  className="p-2 hover:bg-white hover:shadow-sm rounded-lg text-slate-400 hover:text-amber-600 transition-all" 
+                  className="p-2 hover:bg-white hover:shadow-md rounded-lg text-slate-400 hover:text-amber-600 transition-all active:scale-90" 
                   title="Zoom Out"
               >
-                  <ZoomOut size={16} />
+                  <ZoomOut size={18} />
               </button>
               <button 
                   onClick={handleZoomIn} 
-                  className="p-2 hover:bg-white hover:shadow-sm rounded-lg text-slate-400 hover:text-amber-600 transition-all" 
+                  className="p-2 hover:bg-white hover:shadow-md rounded-lg text-slate-400 hover:text-amber-600 transition-all active:scale-90" 
                   title="Zoom In"
               >
-                  <ZoomIn size={16} />
+                  <ZoomIn size={18} />
               </button>
-              <div className="w-px h-4 bg-gray-200 mx-1"></div>
+              <div className="w-px h-5 bg-slate-200 mx-1"></div>
               <button 
                   onClick={handleFit} 
-                  className="px-3 py-1.5 text-[10px] font-black text-slate-600 hover:bg-white hover:shadow-sm rounded-lg transition-all uppercase tracking-widest"
+                  className="px-4 py-2 text-[11px] font-bold text-slate-600 hover:bg-white hover:shadow-md rounded-lg transition-all uppercase tracking-widest active:scale-95"
                   title="Reset to Fit"
               >
                   Fit
@@ -106,71 +106,73 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
       </div>
 
       {/* Visualization Area */}
-      <div className="w-full min-h-[500px] xl:min-h-[650px] print:min-h-[300px] flex flex-col items-center justify-center bg-gray-50/50 relative overflow-hidden group">
+      <div className="w-full min-h-[500px] xl:min-h-[650px] print:min-h-[350px] flex flex-col items-center justify-center bg-slate-50/30 relative overflow-hidden group">
         
         {/* Background Grid */}
-        <div className="absolute inset-0 opacity-[0.05]" 
+        <div className="absolute inset-0 opacity-[0.03]" 
              style={{ 
                backgroundImage: 'linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px)', 
-               backgroundSize: '40px 40px' 
+               backgroundSize: '50px 50px' 
              }}>
         </div>
 
         {/* Transform Container */}
         <div 
-            className="w-full h-full absolute inset-0 flex items-center justify-center transition-transform duration-300 ease-out"
+            className="w-full h-full absolute inset-0 flex items-center justify-center transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)]"
             style={{ transform: `scale(${scale})` }}
         >
           
           {/* The Screen Schematic Box */}
           <div 
-            className="relative transition-all duration-500 ease-out"
+            className="relative transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)]"
             style={{ 
               aspectRatio: `${result.actualWidth} / ${result.actualHeight}`,
-              width: isUltrawide ? 'calc(100% - 160px)' : 'auto',
-              height: isUltrawide ? 'auto' : 'calc(100% - 100px)',
-              maxWidth: 'calc(100% - 160px)', 
-              maxHeight: 'calc(100% - 100px)', 
+              width: isUltrawide ? 'calc(100% - 200px)' : 'auto',
+              height: isUltrawide ? 'auto' : 'calc(100% - 140px)',
+              maxWidth: 'calc(100% - 200px)', 
+              maxHeight: 'calc(100% - 140px)', 
             }}
           >
             
             {/* Dimension Labels */}
             {/* Top */}
-            <div className="absolute -top-10 w-full flex flex-col items-center pointer-events-none">
-               <div className="flex items-center gap-3 w-full">
-                  <div className="h-3 w-px bg-slate-300"></div>
-                  <div className="h-px w-full bg-slate-200 flex items-center justify-center">
-                     <span className="bg-white px-3 py-1 text-[10px] font-black font-mono text-slate-900 border border-gray-200 rounded-full shadow-sm uppercase tracking-widest">
+            <div className="absolute -top-12 w-full flex flex-col items-center pointer-events-none">
+               <div className="flex items-center gap-4 w-full">
+                  <div className="h-4 w-0.5 bg-slate-400 rounded-full"></div>
+                  <div className="h-px w-full bg-slate-300 flex items-center justify-center relative">
+                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-slate-300 to-transparent opacity-50"></div>
+                     <span className="relative z-10 bg-white px-4 py-1.5 text-[11px] font-bold font-mono text-slate-900 border-2 border-slate-100 rounded-full shadow-sm uppercase tracking-widest">
                        {formatDim(result.actualWidth)} {unit}
                      </span>
                   </div>
-                  <div className="h-3 w-px bg-slate-300"></div>
+                  <div className="h-4 w-0.5 bg-slate-400 rounded-full"></div>
                </div>
             </div>
 
             {/* Left */}
-            <div className="absolute -left-12 h-full flex flex-col justify-center pointer-events-none">
+            <div className="absolute -left-14 h-full flex flex-col justify-center pointer-events-none">
                <div className="h-full flex flex-col items-center justify-between">
-                  <div className="w-3 h-px bg-slate-300"></div>
-                  <div className="w-px h-full bg-slate-200 flex items-center justify-center relative">
-                     <span className="absolute -rotate-90 bg-white px-3 py-1 text-[10px] font-black font-mono text-slate-900 border border-gray-200 rounded-full shadow-sm uppercase tracking-widest whitespace-nowrap">
+                  <div className="w-4 h-0.5 bg-slate-400 rounded-full"></div>
+                  <div className="w-px h-full bg-slate-300 flex items-center justify-center relative">
+                     <div className="absolute inset-0 bg-gradient-to-b from-transparent via-slate-300 to-transparent opacity-50"></div>
+                     <span className="absolute -rotate-90 bg-white px-4 py-1.5 text-[11px] font-bold font-mono text-slate-900 border-2 border-slate-100 rounded-full shadow-sm uppercase tracking-widest whitespace-nowrap">
                        {formatDim(result.actualHeight)} {unit}
                      </span>
                   </div>
-                  <div className="w-3 h-px bg-slate-300"></div>
+                  <div className="w-4 h-0.5 bg-slate-400 rounded-full"></div>
                </div>
             </div>
 
             {/* Screen Content Area */}
-            <div className="relative w-full h-full bg-slate-900 rounded-lg overflow-hidden shadow-2xl ring-8 ring-slate-900/5">
+            <div className="relative w-full h-full bg-slate-950 rounded-xl overflow-hidden shadow-[0_35px_60px_-15px_rgba(0,0,0,0.3)] ring-1 ring-white/10">
               {showGrid ? (
                 <div style={gridStyle}>
                   {Array.from({ length: result.totalModules }).map((_, i) => (
                     <div 
                       key={i} 
-                      className="border-[0.5px] border-white/5 transition-colors relative"
+                      className="border-[0.5px] border-white/10 transition-colors relative"
                     >
-                        <div className="absolute inset-0 bg-amber-500/0 hover:bg-amber-500/20 transition-colors"></div>
+                        <div className="absolute inset-0 bg-amber-500/0 hover:bg-amber-500/30 transition-colors cursor-crosshair"></div>
                     </div>
                   ))}
                 </div>
@@ -179,9 +181,11 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
                     className="w-full h-full flex items-center justify-center"
                     style={ledPatternStyle}
                 >
-                   <div className="flex flex-col items-center gap-2 bg-black/40 backdrop-blur-md px-6 py-4 rounded-2xl border border-white/10">
-                       <Grid3X3 className="text-amber-500" size={24} />
-                       <span className="text-white text-xs font-black uppercase tracking-widest">
+                   <div className="flex flex-col items-center gap-3 bg-black/60 backdrop-blur-xl px-8 py-6 rounded-[2rem] border border-white/20 shadow-2xl">
+                       <div className="p-3 bg-amber-500 rounded-2xl shadow-lg shadow-amber-500/20">
+                          <Grid3X3 className="text-slate-900" size={28} />
+                       </div>
+                       <span className="text-white text-sm font-black uppercase tracking-[0.2em]">
                            {result.totalModules} Modules
                        </span>
                    </div>
@@ -190,24 +194,24 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
             </div>
 
             {/* Corner Markers */}
-            <div className="absolute -top-1 -left-1 w-2 h-2 border-t-2 border-l-2 border-amber-500"></div>
-            <div className="absolute -top-1 -right-1 w-2 h-2 border-t-2 border-r-2 border-amber-500"></div>
-            <div className="absolute -bottom-1 -left-1 w-2 h-2 border-b-2 border-l-2 border-amber-500"></div>
-            <div className="absolute -bottom-1 -right-1 w-2 h-2 border-b-2 border-r-2 border-amber-500"></div>
+            <div className="absolute -top-2 -left-2 w-4 h-4 border-t-2 border-l-2 border-amber-500 rounded-tl-sm"></div>
+            <div className="absolute -top-2 -right-2 w-4 h-4 border-t-2 border-r-2 border-amber-500 rounded-tr-sm"></div>
+            <div className="absolute -bottom-2 -left-2 w-4 h-4 border-b-2 border-l-2 border-amber-500 rounded-bl-sm"></div>
+            <div className="absolute -bottom-2 -right-2 w-4 h-4 border-b-2 border-r-2 border-amber-500 rounded-br-sm"></div>
           </div>
         </div>
 
         {/* Info Badge */}
-        <div className="absolute bottom-6 right-6 no-print">
-          <div className="bg-white/80 backdrop-blur-md border border-gray-200 px-4 py-2 rounded-xl shadow-sm flex items-center gap-3">
+        <div className="absolute bottom-8 right-8 no-print">
+          <div className="bg-white/90 backdrop-blur-xl border border-slate-200 px-6 py-3 rounded-2xl shadow-xl flex items-center gap-6">
             <div className="flex flex-col">
-              <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Module Grid</span>
-              <span className="text-xs font-black text-slate-900">{result.cols}W × {result.rows}H</span>
+              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-0.5">Module Grid</span>
+              <span className="text-sm font-black text-slate-900">{result.cols}W × {result.rows}H</span>
             </div>
-            <div className="w-px h-6 bg-gray-200"></div>
+            <div className="w-px h-8 bg-slate-200"></div>
             <div className="flex flex-col">
-              <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Total Area</span>
-              <span className="text-xs font-black text-slate-900">{(result.actualWidth * result.actualHeight / 1000000).toFixed(2)} m²</span>
+              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-0.5">Total Area</span>
+              <span className="text-sm font-black text-slate-900">{(result.actualWidth * result.actualHeight / 1000000).toFixed(2)} m²</span>
             </div>
           </div>
         </div>
