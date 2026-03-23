@@ -5,3 +5,36 @@
 body {
   background-color: #ffffff;
 }
+
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+
+  body {
+    background: white;
+    font-size: 12pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .print-full-width {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Scale down to fit on one page if content is too long */
+  .xl\:col-span-8 {
+    width: 100% !important;
+    transform: scale(0.95);
+    transform-origin: top center;
+  }
+
+  /* Hide scrollbars and other UI elements */
+  ::-webkit-scrollbar {
+    display: none;
+  }
+}

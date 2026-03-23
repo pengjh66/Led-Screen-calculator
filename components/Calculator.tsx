@@ -63,12 +63,17 @@ const Calculator: React.FC = () => {
   // Local string states for inputs to allow clearing and easy editing
   const [widthInput, setWidthInput] = useState<string>(getDisplayValue(4800).toString());
   const [heightInput, setHeightInput] = useState<string>(getDisplayValue(2700).toString());
+  const [priceInput, setPriceInput] = useState<string>("0");
 
   // Sync inputs when config changes externally (presets, aspect ratios)
   useEffect(() => {
     setWidthInput(getDisplayValue(config.wallWidth).toString());
     setHeightInput(getDisplayValue(config.wallHeight).toString());
   }, [config.wallWidth, config.wallHeight, getDisplayValue]);
+
+  useEffect(() => {
+    setPriceInput((config.pricePerSqm ?? 0).toString());
+  }, [config.pricePerSqm]);
 
   // Core Calculation Logic
   const calculate = useCallback(() => {
@@ -193,14 +198,14 @@ const Calculator: React.FC = () => {
   const selectedPitchOption = PIXEL_PITCH_OPTIONS.find(opt => opt.value === config.pitch && opt.environment === config.environment) || PIXEL_PITCH_OPTIONS[0];
 
   return (
-    <div className="max-w-[1600px] mx-auto px-4 md:px-8">
+    <div className="max-w-[1600px] mx-auto px-4 md:px-8 print:px-0 print:max-w-none">
       {/* Print Header */}
-      <div className="hidden print:flex flex-col items-center justify-center mb-6 border-b-2 border-amber-500 pb-4">
+      <div className="hidden print:flex flex-col items-center justify-center mb-4 border-b-2 border-amber-500 pb-4">
          <h1 className="text-2xl font-black uppercase text-black">WEFONE LED CALCULATION</h1>
          <p className="text-gray-600 font-bold text-xs mt-1">Professional LED Display Specification</p>
       </div>
 
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-10">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-10 print:block">
         {/* Sidebar Controls */}
         <div className="xl:col-span-4 space-y-6 no-print">
           
@@ -386,8 +391,17 @@ const Calculator: React.FC = () => {
                 <label className="block text-[10px] font-black text-amber-600 mb-1.5 uppercase tracking-widest">Price per m² (AED)</label>
                 <input 
                     type="number" 
-                    value={config.pricePerSqm}
-                    onChange={(e) => setConfig(prev => ({ ...prev, pricePerSqm: parseFloat(e.target.value) || 0 }))}
+                    value={priceInput}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setPriceInput(val);
+                      const numericVal = parseFloat(val);
+                      if (!isNaN(numericVal)) {
+                        setConfig(prev => ({ ...prev, pricePerSqm: numericVal }));
+                      } else if (val === "") {
+                        setConfig(prev => ({ ...prev, pricePerSqm: 0 }));
+                      }
+                    }}
                     className="w-full bg-gray-50 border border-gray-200 text-slate-900 px-4 py-3 rounded-xl outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 transition-all font-bold text-base"
                     placeholder="Enter price per square meter"
                 />
@@ -414,13 +428,9 @@ const Calculator: React.FC = () => {
         </div>
 
         {/* Main Content Area */}
-        <div className="xl:col-span-8 space-y-8 print:space-y-4 print-full-width">
+        <div className="xl:col-span-8 space-y-8 print:space-y-2 print-full-width">
           {result && (
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="space-y-8 print:space-y-4"
-            >
+            <div className="space-y-8 print:space-y-2">
                {/* Action Bar */}
                <div className="flex items-center justify-between no-print">
                   <div className="flex flex-col">
@@ -437,12 +447,12 @@ const Calculator: React.FC = () => {
                </div>
 
                {/* Visualizer Section */}
-               <div className="space-y-4 break-inside-avoid">
+               <div className="space-y-4 print:space-y-2 break-inside-avoid">
                   <div className="hidden print:block">
                     <h2 className="text-xl font-black text-slate-900 uppercase tracking-tight">{screenLabel}</h2>
                     <div className="h-1 w-12 bg-amber-500 rounded-full mt-1"></div>
                   </div>
-                  <div className="bg-white rounded-[32px] border border-gray-200 overflow-hidden shadow-sm ring-1 ring-slate-900/5">
+                  <div className="bg-white rounded-[32px] print:rounded-2xl border border-gray-200 overflow-hidden shadow-sm ring-1 ring-slate-900/5">
                      <Visualizer result={result} unit="m" />
                   </div>
                </div>
@@ -477,10 +487,10 @@ const Calculator: React.FC = () => {
                </div>
 
                {/* Print Footer */}
-               <div className="hidden print:block text-center pt-8 mt-8 border-t border-gray-100">
+               <div className="hidden print:block text-center pt-4 mt-4 border-t border-gray-100">
                   <p className="text-slate-400 text-[10px] font-black uppercase tracking-widest">wefoneled.com</p>
                </div>
-            </motion.div>
+            </div>
           )}
         </div>
       </div>
