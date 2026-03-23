@@ -196,7 +196,7 @@ const Calculator: React.FC = () => {
     <div className="max-w-[1600px] mx-auto px-4 md:px-8">
       {/* Print Header */}
       <div className="hidden print:flex flex-col items-center justify-center mb-6 border-b-2 border-amber-500 pb-4">
-         <h1 className="text-2xl font-black uppercase text-black">Wefone LED Configuration Report</h1>
+         <h1 className="text-2xl font-black uppercase text-black">WEFONE LED CALCULATION</h1>
          <p className="text-gray-600 font-bold text-xs mt-1">Professional LED Display Specification</p>
       </div>
 
@@ -437,8 +437,14 @@ const Calculator: React.FC = () => {
                </div>
 
                {/* Visualizer Section */}
-               <div className="bg-white rounded-[32px] border border-gray-200 overflow-hidden shadow-sm ring-1 ring-slate-900/5 break-inside-avoid">
-                  <Visualizer result={result} unit="m" />
+               <div className="space-y-4 break-inside-avoid">
+                  <div className="hidden print:block">
+                    <h2 className="text-xl font-black text-slate-900 uppercase tracking-tight">{screenLabel}</h2>
+                    <div className="h-1 w-12 bg-amber-500 rounded-full mt-1"></div>
+                  </div>
+                  <div className="bg-white rounded-[32px] border border-gray-200 overflow-hidden shadow-sm ring-1 ring-slate-900/5">
+                     <Visualizer result={result} unit="m" />
+                  </div>
                </div>
 
                {/* Stats Section */}
@@ -468,6 +474,11 @@ const Calculator: React.FC = () => {
                     <div className="text-2xl font-black text-slate-900 mb-1">{result.lanPorts} Ports</div>
                     <div className="text-xs text-slate-500 font-bold">Based on 600,000 px/port</div>
                   </div>
+               </div>
+
+               {/* Print Footer */}
+               <div className="hidden print:block text-center pt-8 mt-8 border-t border-gray-100">
+                  <p className="text-slate-400 text-[10px] font-black uppercase tracking-widest">wefoneled.com</p>
                </div>
             </motion.div>
           )}
