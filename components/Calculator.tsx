@@ -202,7 +202,7 @@ const Calculator: React.FC = () => {
       {/* Print Header */}
       <div className="hidden print:flex flex-col items-center justify-center mb-4 border-b-2 border-amber-500 pb-4">
          <h1 className="text-2xl font-black uppercase text-slate-900">WEFONE LED CALCULATION</h1>
-         <p className="text-slate-600 font-bold text-xs mt-1">Professional LED Display Specification</p>
+         <p className="text-slate-900 font-bold text-xs mt-1">Professional LED Display Specification</p>
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-10 print:block">
@@ -217,12 +217,12 @@ const Calculator: React.FC = () => {
                 </div>
                 <div>
                   <h2 className="text-xl font-black text-slate-900 uppercase tracking-tight leading-none">Project Setup</h2>
-                  <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-1">Basic Information</p>
+                  <p className="text-[10px] font-bold text-slate-900 uppercase tracking-widest mt-1">Basic Information</p>
                 </div>
              </div>
              <div className="space-y-4">
                 <div>
-                    <label className="block text-[11px] font-bold text-slate-700 mb-2 uppercase tracking-wider">Screen Label</label>
+                    <label className="block text-[11px] font-bold text-slate-900 mb-2 uppercase tracking-wider">Screen Label</label>
                     <input 
                         type="text" 
                         value={screenLabel}
@@ -250,14 +250,14 @@ const Calculator: React.FC = () => {
                     )}
                   </div>
                 </div>
-                <span className="bg-slate-100 text-slate-700 text-[10px] font-black px-2 py-1 rounded-lg uppercase tracking-wider">Meters</span>
+                <span className="bg-slate-100 text-slate-900 text-[10px] font-black px-2 py-1 rounded-lg uppercase tracking-wider">Meters</span>
             </div>
 
             <div className="grid grid-cols-2 gap-4 mb-6">
                 <div className="space-y-2">
                     <div className="flex justify-between items-center">
-                        <label className={`text-[11px] font-bold uppercase tracking-wider ${lockedAxis === 'w' ? 'text-amber-600' : 'text-slate-700'}`}>Width (m)</label>
-                        <button onClick={() => setLockedAxis('w')} className={`transition-colors ${lockedAxis === 'w' ? 'text-amber-500' : 'text-slate-300 hover:text-slate-400'}`}>
+                        <label className={`text-[11px] font-bold uppercase tracking-wider ${lockedAxis === 'w' ? 'text-amber-600' : 'text-slate-900'}`}>Width (m)</label>
+                        <button onClick={() => setLockedAxis('w')} className={`transition-colors ${lockedAxis === 'w' ? 'text-amber-500' : 'text-slate-900 hover:text-slate-900'}`}>
                             <Scaling size={16} />
                         </button>
                     </div>
@@ -265,8 +265,8 @@ const Calculator: React.FC = () => {
                 </div>
                 <div className="space-y-2">
                     <div className="flex justify-between items-center">
-                        <label className={`text-[11px] font-bold uppercase tracking-wider ${lockedAxis === 'h' ? 'text-amber-600' : 'text-slate-700'}`}>Height (m)</label>
-                        <button onClick={() => setLockedAxis('h')} className={`transition-colors ${lockedAxis === 'h' ? 'text-amber-500' : 'text-slate-300 hover:text-slate-400'}`}>
+                        <label className={`text-[11px] font-bold uppercase tracking-wider ${lockedAxis === 'h' ? 'text-amber-600' : 'text-slate-900'}`}>Height (m)</label>
+                        <button onClick={() => setLockedAxis('h')} className={`transition-colors ${lockedAxis === 'h' ? 'text-amber-500' : 'text-slate-900 hover:text-slate-900'}`}>
                             <Scaling size={16} />
                         </button>
                     </div>
@@ -276,20 +276,20 @@ const Calculator: React.FC = () => {
 
             <div className="space-y-4">
                 <div className="flex items-center gap-2">
-                  <Layout size={14} className="text-slate-500" />
-                  <span className="text-[11px] font-bold text-slate-700 uppercase tracking-wider">Aspect Ratio Presets</span>
+                  <Layout size={14} className="text-slate-900" />
+                  <span className="text-[11px] font-bold text-slate-900 uppercase tracking-wider">Aspect Ratio Presets</span>
                 </div>
                 <div className="grid grid-cols-3 gap-2">
                     {ASPECT_RATIOS.map((ratio) => (
                     <button key={ratio.label} onClick={() => handleAspectRatio(ratio.value)} className="bg-white hover:bg-amber-50 border-2 border-slate-100 hover:border-amber-200 text-slate-900 rounded-xl py-2.5 flex flex-col items-center justify-center transition-all shadow-sm group">
                         <span className="font-black text-xs">{ratio.label}</span>
-                        <span className="text-[9px] text-slate-500 font-bold uppercase mt-0.5 group-hover:text-amber-600">{ratio.desc}</span>
+                        <span className="text-[9px] text-slate-900 font-bold uppercase mt-0.5 group-hover:text-amber-600">{ratio.desc}</span>
                     </button>
                     ))}
                     <div className="bg-slate-50 border-2 border-slate-100 rounded-xl p-1.5 flex flex-col justify-center gap-1.5">
                         <div className="flex items-center gap-1">
                             <input type="number" placeholder="W" value={customRatioW} onChange={(e) => setCustomRatioW(e.target.value)} className="w-full bg-white border border-slate-200 text-center text-slate-900 font-bold text-[10px] rounded py-1 outline-none font-mono" />
-                            <span className="text-slate-400 text-[10px] font-bold">:</span>
+                            <span className="text-slate-900 text-[10px] font-bold">:</span>
                             <input type="number" placeholder="H" value={customRatioH} onChange={(e) => setCustomRatioH(e.target.value)} className="w-full bg-white border border-slate-200 text-center text-slate-900 font-bold text-[10px] rounded py-1 outline-none font-mono" />
                         </div>
                         <button onClick={handleCustomRatioApply} className="w-full bg-amber-500 hover:bg-amber-600 text-white text-[10px] font-black uppercase py-1.5 rounded-lg transition-colors shadow-sm">Apply</button>
@@ -301,34 +301,34 @@ const Calculator: React.FC = () => {
           {/* Orientation & Environment */}
           <div className="grid grid-cols-2 gap-4">
             <div className="bg-white shadow-sm rounded-2xl p-5 border border-slate-100">
-              <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-4">Orientation</label>
+              <label className="block text-[11px] font-bold text-slate-900 uppercase tracking-wider mb-4">Orientation</label>
               <div className="flex gap-2">
                 <button
                   onClick={() => setConfig(prev => ({ ...prev, orientation: 'landscape' }))}
-                  className={`flex-1 py-2.5 rounded-xl text-[10px] font-black transition-all border-2 ${config.orientation === 'landscape' ? 'bg-amber-500 text-white border-amber-500 shadow-md shadow-amber-500/20' : 'bg-white text-slate-500 border-slate-100 hover:border-slate-200'}`}
+                  className={`flex-1 py-2.5 rounded-xl text-[10px] font-black transition-all border-2 ${config.orientation === 'landscape' ? 'bg-amber-500 text-white border-amber-500 shadow-md shadow-amber-500/20' : 'bg-white text-slate-900 border-slate-100 hover:border-slate-200'}`}
                 >
                   LANDSCAPE
                 </button>
                 <button
                   onClick={() => setConfig(prev => ({ ...prev, orientation: 'portrait' }))}
-                  className={`flex-1 py-2.5 rounded-xl text-[10px] font-black transition-all border-2 ${config.orientation === 'portrait' ? 'bg-amber-500 text-white border-amber-500 shadow-md shadow-amber-500/20' : 'bg-white text-slate-500 border-slate-100 hover:border-slate-200'}`}
+                  className={`flex-1 py-2.5 rounded-xl text-[10px] font-black transition-all border-2 ${config.orientation === 'portrait' ? 'bg-amber-500 text-white border-amber-500 shadow-md shadow-amber-500/20' : 'bg-white text-slate-900 border-slate-100 hover:border-slate-200'}`}
                 >
                   PORTRAIT
                 </button>
               </div>
             </div>
             <div className="bg-white shadow-sm rounded-2xl p-5 border border-slate-100">
-              <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-4">Environment</label>
+              <label className="block text-[11px] font-bold text-slate-900 uppercase tracking-wider mb-4">Environment</label>
               <div className="flex gap-2">
                 <button
                   onClick={() => setConfig(prev => ({ ...prev, environment: 'indoor' }))}
-                  className={`flex-1 py-2.5 rounded-xl text-[10px] font-black transition-all border-2 flex items-center justify-center gap-1.5 ${config.environment === 'indoor' ? 'bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-600/20' : 'bg-white text-slate-500 border-slate-100 hover:border-slate-200'}`}
+                  className={`flex-1 py-2.5 rounded-xl text-[10px] font-black transition-all border-2 flex items-center justify-center gap-1.5 ${config.environment === 'indoor' ? 'bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-600/20' : 'bg-white text-slate-900 border-slate-100 hover:border-slate-200'}`}
                 >
                   <CloudSun size={14} /> INDOOR
                 </button>
                 <button
                   onClick={() => setConfig(prev => ({ ...prev, environment: 'outdoor' }))}
-                  className={`flex-1 py-2.5 rounded-xl text-[10px] font-black transition-all border-2 flex items-center justify-center gap-1.5 ${config.environment === 'outdoor' ? 'bg-orange-600 text-white border-orange-600 shadow-md shadow-orange-600/20' : 'bg-white text-slate-500 border-slate-100 hover:border-slate-200'}`}
+                  className={`flex-1 py-2.5 rounded-xl text-[10px] font-black transition-all border-2 flex items-center justify-center gap-1.5 ${config.environment === 'outdoor' ? 'bg-orange-600 text-white border-orange-600 shadow-md shadow-orange-600/20' : 'bg-white text-slate-900 border-slate-100 hover:border-slate-200'}`}
                 >
                   <Sun size={14} /> OUTDOOR
                 </button>
@@ -345,7 +345,7 @@ const Calculator: React.FC = () => {
                 </div>
                 <h2 className="text-xl font-black text-slate-900 uppercase tracking-tight leading-none">Pixel Size</h2>
               </div>
-              <div className={`px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider ${config.environment === 'indoor' ? 'bg-blue-50 text-blue-600 border border-blue-100' : 'bg-orange-50 text-orange-600 border border-orange-100'}`}>
+              <div className={`px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider ${config.environment === 'indoor' ? 'bg-blue-50 text-blue-900 border border-blue-100' : 'bg-orange-50 text-orange-900 border border-orange-100'}`}>
                 {config.environment}
               </div>
             </div>
@@ -371,8 +371,8 @@ const Calculator: React.FC = () => {
                         <Box size={16} />
                       </div>
                       <div className="text-left">
-                        <div className={`text-base font-black ${config.pitch === opt.value ? 'text-slate-900' : 'text-slate-700'}`}>P{opt.value}</div>
-                        <div className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Pixel Pitch</div>
+                        <div className={`text-base font-black ${config.pitch === opt.value ? 'text-slate-900' : 'text-slate-900'}`}>P{opt.value}</div>
+                        <div className="text-[10px] font-bold text-slate-900 uppercase tracking-widest">Pixel Pitch</div>
                       </div>
                     </div>
                     {config.pitch === opt.value && (
@@ -393,9 +393,9 @@ const Calculator: React.FC = () => {
                 <h2 className="text-lg font-bold text-slate-900 uppercase tracking-tight">Pricing</h2>
             </div>
             <div className="space-y-2">
-                <label className="block text-[11px] font-bold text-slate-700 mb-2 uppercase tracking-wider">Price per m² (AED)</label>
+                <label className="block text-[11px] font-bold text-slate-900 mb-2 uppercase tracking-wider">Price per m² (AED)</label>
                 <div className="relative">
-                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-sm">AED</span>
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-900 font-bold text-sm">AED</span>
                   <input 
                       type="number" 
                       value={priceInput}
@@ -419,7 +419,7 @@ const Calculator: React.FC = () => {
           {/* Quick Presets */}
           <div className="bg-white shadow-sm rounded-2xl p-6 border border-slate-100">
              <div className="flex items-center gap-3 mb-4">
-                <div className="p-2 bg-slate-50 text-slate-600 rounded-lg">
+                <div className="p-2 bg-slate-50 text-slate-900 rounded-lg">
                   <Monitor size={20} />
                 </div>
                 <h2 className="text-lg font-bold text-slate-900 uppercase tracking-tight">Presets</h2>
@@ -429,10 +429,10 @@ const Calculator: React.FC = () => {
                     <button 
                       key={idx} 
                       onClick={() => setConfig(prev => ({ ...prev, wallWidth: preset.width, wallHeight: preset.height }))} 
-                      className="w-full text-xs bg-white hover:bg-slate-50 text-slate-700 px-4 py-3 rounded-xl border-2 border-slate-50 hover:border-slate-200 transition-all text-left flex items-center justify-between group shadow-sm"
+                      className="w-full text-xs bg-white hover:bg-slate-50 text-slate-900 px-4 py-3 rounded-xl border-2 border-slate-50 hover:border-slate-200 transition-all text-left flex items-center justify-between group shadow-sm"
                     >
                       <span className="font-bold">{preset.label}</span>
-                      <span className="text-slate-400 font-mono text-[10px] font-bold group-hover:text-slate-600">{(preset.width/1000).toFixed(1)}m × {(preset.height/1000).toFixed(1)}m</span>
+                      <span className="text-slate-900 font-mono text-[10px] font-bold group-hover:text-slate-900">{(preset.width/1000).toFixed(1)}m × {(preset.height/1000).toFixed(1)}m</span>
                     </button>
                 ))}
              </div>
@@ -451,7 +451,7 @@ const Calculator: React.FC = () => {
                     </h1>
                     <div className="flex items-center gap-3 mt-2">
                       <div className="h-1.5 w-16 bg-amber-500 rounded-full"></div>
-                      <span className="text-[11px] font-bold text-slate-400 uppercase tracking-[0.2em]">Technical Specification Tool</span>
+                      <span className="text-[11px] font-bold text-slate-900 uppercase tracking-[0.2em]">Technical Specification Tool</span>
                     </div>
                   </div>
                   <button onClick={() => window.print()} className="flex items-center justify-center gap-3 bg-slate-900 hover:bg-amber-600 text-white px-8 py-4 rounded-2xl font-black uppercase tracking-widest transition-all shadow-2xl shadow-slate-900/20 active:scale-95 group no-print">
@@ -485,18 +485,18 @@ const Calculator: React.FC = () => {
                     <div className="relative z-10">
                       <div className="text-[11px] font-bold text-amber-500 uppercase tracking-[0.2em] mb-6">Power Infrastructure</div>
                       <div className="text-3xl font-black mb-2">{result.psuCount} Units</div>
-                      <div className="text-sm text-slate-400 font-bold uppercase tracking-wider">Total {result.psuWatts}W PSU</div>
+                      <div className="text-sm text-slate-200 font-bold uppercase tracking-wider">Total {result.psuWatts}W PSU</div>
                     </div>
                   </div>
                   <div className="bg-white rounded-[2rem] p-8 border border-slate-200 group shadow-xl shadow-slate-900/5 hover:border-amber-500/50 transition-colors">
                     <div className="text-[11px] font-bold text-amber-600 uppercase tracking-[0.2em] mb-6">Control System</div>
                     <div className="text-3xl font-black text-slate-900 mb-2">{result.receivingCardCount} Cards</div>
-                    <div className="text-sm text-slate-500 font-bold uppercase tracking-wider">Model: {result.receivingCardModel}</div>
+                    <div className="text-sm text-slate-900 font-bold uppercase tracking-wider">Model: {result.receivingCardModel}</div>
                   </div>
                   <div className="bg-white rounded-[2rem] p-8 border border-slate-200 group shadow-xl shadow-slate-900/5 hover:border-amber-500/50 transition-colors">
                     <div className="text-[11px] font-bold text-amber-600 uppercase tracking-[0.2em] mb-6">Data Bandwidth</div>
                     <div className="text-3xl font-black text-slate-900 mb-2">{result.lanPorts} Ports</div>
-                    <div className="text-sm text-slate-500 font-bold uppercase tracking-wider">600k px per port</div>
+                    <div className="text-sm text-slate-900 font-bold uppercase tracking-wider">600k px per port</div>
                   </div>
                </div>
 

@@ -34,13 +34,13 @@ const StatsPanel: React.FC<StatsPanelProps> = ({ result, pitch }) => {
     <div className="bg-white border border-slate-200 p-6 print:p-3 rounded-2xl flex flex-col justify-between hover:border-amber-400 hover:shadow-xl hover:shadow-amber-500/5 transition-all duration-300 group h-full shadow-sm break-inside-avoid">
       <div className="flex justify-between items-start mb-6 print:mb-1">
         <div className={`text-[11px] font-bold ${colorClass} uppercase tracking-wider group-hover:translate-x-1 transition-transform print:text-[8px]`}>{label}</div>
-        <div className="text-slate-400 group-hover:text-amber-500 transition-colors transform group-hover:scale-110 duration-300 print:scale-50 print:origin-top-right">
+        <div className="text-slate-900 group-hover:text-amber-500 transition-colors transform group-hover:scale-110 duration-300 print:scale-50 print:origin-top-right">
           <Icon size={20} />
         </div>
       </div>
       <div>
         <div className="text-3xl xl:text-4xl print:text-lg font-black text-slate-900 font-mono tracking-tight">{value}</div>
-        {subtext && <div className="text-[11px] text-slate-500 mt-2 print:mt-0.5 font-medium uppercase tracking-wide print:text-[8px]">{subtext}</div>}
+        {subtext && <div className="text-[11px] text-slate-900 mt-2 print:mt-0.5 font-medium uppercase tracking-wide print:text-[8px]">{subtext}</div>}
       </div>
     </div>
   );
@@ -69,7 +69,7 @@ const StatsPanel: React.FC<StatsPanelProps> = ({ result, pitch }) => {
                 {(result.totalPixels / 1000000).toFixed(2)} Megapixels
              </span>
              <div className="h-4 w-px bg-white/20"></div>
-             <span className="text-slate-300 font-bold text-[11px] uppercase tracking-widest print:text-[8px]">Pitch: P{pitch}</span>
+             <span className="text-slate-100 font-bold text-[11px] uppercase tracking-widest print:text-[8px]">Pitch: P{pitch}</span>
           </div>
         </div>
       </div>
@@ -79,8 +79,8 @@ const StatsPanel: React.FC<StatsPanelProps> = ({ result, pitch }) => {
         label="Screen Dimensions" 
         value={
             <div className="flex flex-col leading-none gap-1">
-                <span>{formatDim(result.actualWidth)}<span className="text-sm print:text-xs text-slate-400 ml-1 font-sans font-bold uppercase">m</span></span>
-                <span className="text-slate-300 text-2xl print:text-base">× {formatDim(result.actualHeight)}<span className="text-xs print:text-[10px] ml-1 font-sans font-bold uppercase">m</span></span>
+                <span>{formatDim(result.actualWidth)}<span className="text-sm print:text-xs text-slate-900 ml-1 font-sans font-bold uppercase">m</span></span>
+                <span className="text-slate-900 text-2xl print:text-base">× {formatDim(result.actualHeight)}<span className="text-xs print:text-[10px] ml-1 font-sans font-bold uppercase">m</span></span>
             </div>
         }
         subtext={`${(result.actualWidth * result.actualHeight / 1000000).toFixed(2)} m² Total Area`}
@@ -100,8 +100,8 @@ const StatsPanel: React.FC<StatsPanelProps> = ({ result, pitch }) => {
         label="Power Usage" 
         value={
           <div className="flex flex-col leading-none gap-1">
-            <span className="text-2xl print:text-lg">{formatPower(result.avgPower)} <span className="text-[10px] font-sans font-black text-slate-400 uppercase print:text-[8px]">Avg</span></span>
-            <span className="text-lg print:text-sm text-slate-300">{formatPower(result.maxPower)} <span className="text-[10px] font-sans font-black text-slate-300 uppercase print:text-[8px]">Max</span></span>
+            <span className="text-2xl print:text-lg">{formatPower(result.avgPower)} <span className="text-[10px] font-sans font-black text-slate-900 uppercase print:text-[8px]">Avg</span></span>
+            <span className="text-lg print:text-sm text-slate-900">{formatPower(result.maxPower)} <span className="text-[10px] font-sans font-black text-slate-900 uppercase print:text-[8px]">Max</span></span>
           </div>
         }
         subtext="Estimated Draw"
@@ -111,7 +111,7 @@ const StatsPanel: React.FC<StatsPanelProps> = ({ result, pitch }) => {
       {/* Power Supplies */}
       <StatCard 
         label="Power Supplies" 
-        value={<span>{result.psuCount} <span className="text-sm print:text-xs text-slate-400 ml-1 font-sans font-bold uppercase">Units</span></span>}
+        value={<span>{result.psuCount} <span className="text-sm print:text-xs text-slate-900 ml-1 font-sans font-bold uppercase">Units</span></span>}
         subtext={`${result.psuWatts}W units`}
         icon={Cpu}
       />
@@ -119,7 +119,7 @@ const StatsPanel: React.FC<StatsPanelProps> = ({ result, pitch }) => {
        {/* Receiving Cards */}
        <StatCard 
         label="Receiving Cards" 
-        value={<span>{result.receivingCardCount} <span className="text-sm print:text-xs text-slate-400 ml-1 font-sans font-bold uppercase">Cards</span></span>}
+        value={<span>{result.receivingCardCount} <span className="text-sm print:text-xs text-slate-900 ml-1 font-sans font-bold uppercase">Cards</span></span>}
         subtext={`${result.receivingCardModel}`}
         icon={Layers}
       />
@@ -127,7 +127,7 @@ const StatsPanel: React.FC<StatsPanelProps> = ({ result, pitch }) => {
       {/* Controller Ports */}
       <StatCard 
         label="Controller Info" 
-        value={<span className="text-4xl print:text-xl">{result.lanPorts} <span className="text-sm print:text-xs text-slate-400 font-sans font-bold uppercase">Ports</span></span>}
+        value={<span className="text-4xl print:text-xl">{result.lanPorts} <span className="text-sm print:text-xs text-slate-900 font-sans font-bold uppercase">Ports</span></span>}
         subtext="Required 600k ports"
         icon={Network}
       />

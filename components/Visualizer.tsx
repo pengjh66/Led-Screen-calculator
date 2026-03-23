@@ -60,19 +60,19 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
           </div>
           <div className="flex flex-col">
             <span className="text-[11px] font-bold text-amber-600 uppercase tracking-widest">Schematic View</span>
-            <span className="text-xs font-bold text-slate-400">Scale: {Math.round(scale * 100)}%</span>
+            <span className="text-xs font-bold text-slate-900">Scale: {Math.round(scale * 100)}%</span>
           </div>
         </div>
 
         <div className="flex items-center gap-8">
           <div className="hidden md:flex items-center gap-6">
             <div className="flex flex-col items-end">
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-0.5">Aspect Ratio</span>
+              <span className="text-[11px] font-bold text-slate-900 uppercase tracking-widest mb-0.5">Aspect Ratio</span>
               <span className="text-base font-black text-slate-900">{result.aspectRatio.toFixed(2)}:1</span>
             </div>
             <div className="h-10 w-px bg-slate-100"></div>
             <div className="flex flex-col items-end">
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-0.5">Resolution</span>
+              <span className="text-[11px] font-bold text-slate-900 uppercase tracking-widest mb-0.5">Resolution</span>
               <span className="text-base font-black text-slate-900">{result.resolutionX} × {result.resolutionY}</span>
             </div>
           </div>
@@ -81,14 +81,14 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
           <div className="flex items-center bg-slate-50 rounded-xl p-1.5 gap-1 no-print border border-slate-100 shadow-inner">
               <button 
                   onClick={handleZoomOut} 
-                  className="p-2 hover:bg-white hover:shadow-md rounded-lg text-slate-400 hover:text-amber-600 transition-all active:scale-90" 
+                  className="p-2 hover:bg-white hover:shadow-md rounded-lg text-slate-900 hover:text-amber-600 transition-all active:scale-90" 
                   title="Zoom Out"
               >
                   <ZoomOut size={18} />
               </button>
               <button 
                   onClick={handleZoomIn} 
-                  className="p-2 hover:bg-white hover:shadow-md rounded-lg text-slate-400 hover:text-amber-600 transition-all active:scale-90" 
+                  className="p-2 hover:bg-white hover:shadow-md rounded-lg text-slate-900 hover:text-amber-600 transition-all active:scale-90" 
                   title="Zoom In"
               >
                   <ZoomIn size={18} />
@@ -96,7 +96,7 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
               <div className="w-px h-5 bg-slate-200 mx-1"></div>
               <button 
                   onClick={handleFit} 
-                  className="px-4 py-2 text-[11px] font-bold text-slate-600 hover:bg-white hover:shadow-md rounded-lg transition-all uppercase tracking-widest active:scale-95"
+                  className="px-4 py-2 text-[11px] font-bold text-slate-900 hover:bg-white hover:shadow-md rounded-lg transition-all uppercase tracking-widest active:scale-95"
                   title="Reset to Fit"
               >
                   Fit
@@ -205,12 +205,12 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
         <div className="absolute bottom-8 right-8 no-print">
           <div className="bg-white/90 backdrop-blur-xl border border-slate-200 px-6 py-3 rounded-2xl shadow-xl flex items-center gap-6">
             <div className="flex flex-col">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-0.5">Module Grid</span>
+              <span className="text-[10px] font-bold text-slate-900 uppercase tracking-widest mb-0.5">Module Grid</span>
               <span className="text-sm font-black text-slate-900">{result.cols}W × {result.rows}H</span>
             </div>
             <div className="w-px h-8 bg-slate-200"></div>
             <div className="flex flex-col">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-0.5">Total Area</span>
+              <span className="text-[10px] font-bold text-slate-900 uppercase tracking-widest mb-0.5">Total Area</span>
               <span className="text-sm font-black text-slate-900">{(result.actualWidth * result.actualHeight / 1000000).toFixed(2)} m²</span>
             </div>
           </div>
