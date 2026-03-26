@@ -18,7 +18,7 @@ import {
   CloudSun,
   Activity
 } from 'lucide-react';
-import { ScreenConfig, CalculationResult } from '../types';
+import { ScreenConfig, CalculationResult, Language } from '../types';
 import { 
   MODULE_WIDTH_MM, 
   MODULE_HEIGHT_MM, 
@@ -30,10 +30,13 @@ import {
   LAN_PORT_CAPACITY, 
   PSU_SPECS 
 } from '../constants';
+import { translations } from '../translations';
 import Visualizer from './Visualizer';
 import StatsPanel from './StatsPanel';
 
 const Calculator: React.FC = () => {
+  const [lang, setLang] = useState<Language>('en');
+  const t = translations[lang];
   const [config, setConfig] = useState<ScreenConfig>({
     wallWidth: 4800, // stored in mm
     wallHeight: 2700, // stored in mm
@@ -201,8 +204,26 @@ const Calculator: React.FC = () => {
     <div className="max-w-[1600px] mx-auto px-4 md:px-8 print:px-0 print:max-w-none">
       {/* Print Header */}
       <div className="hidden print:flex flex-col items-center justify-center mb-4 border-b-2 border-amber-500 pb-4">
-         <h1 className="text-2xl font-black uppercase text-slate-900">WEFONE LED CALCULATION</h1>
-         <p className="text-slate-900 font-bold text-xs mt-1">Professional LED Display Specification</p>
+         <h1 className="text-2xl font-black uppercase text-slate-900">{t.printHeaderTitle}</h1>
+         <p className="text-slate-900 font-bold text-xs mt-1">{t.printHeaderSubtitle}</p>
+      </div>
+
+      {/* Language Switcher */}
+      <div className="flex justify-end mb-4 no-print">
+        <div className="bg-white p-1 rounded-xl border border-slate-100 shadow-sm flex gap-1">
+          <button
+            onClick={() => setLang('en')}
+            className={`px-4 py-1.5 rounded-lg text-[10px] font-black transition-all ${lang === 'en' ? 'bg-slate-900 text-white shadow-md' : 'text-slate-900 hover:bg-slate-50'}`}
+          >
+            ENGLISH
+          </button>
+          <button
+            onClick={() => setLang('zh')}
+            className={`px-4 py-1.5 rounded-lg text-[10px] font-black transition-all ${lang === 'zh' ? 'bg-slate-900 text-white shadow-md' : 'text-slate-900 hover:bg-slate-50'}`}
+          >
+            中文
+          </button>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-10 print:block">
@@ -216,19 +237,19 @@ const Calculator: React.FC = () => {
                   <Settings2 size={22} />
                 </div>
                 <div>
-                  <h2 className="text-xl font-black text-slate-900 uppercase tracking-tight leading-none">Project Setup</h2>
-                  <p className="text-[10px] font-bold text-slate-900 uppercase tracking-widest mt-1">Basic Information</p>
+                  <h2 className="text-xl font-black text-slate-900 uppercase tracking-tight leading-none">{t.projectSetup}</h2>
+                  <p className="text-[10px] font-bold text-slate-900 uppercase tracking-widest mt-1">{t.basicInfo}</p>
                 </div>
              </div>
              <div className="space-y-4">
                 <div>
-                    <label className="block text-[11px] font-bold text-slate-900 mb-2 uppercase tracking-wider">Screen Label</label>
+                    <label className="block text-[11px] font-bold text-slate-900 mb-2 uppercase tracking-wider">{t.screenLabel}</label>
                     <input 
                         type="text" 
                         value={screenLabel}
                         onChange={(e) => setScreenLabel(e.target.value)}
                         className="w-full bg-white border-2 border-slate-100 text-slate-900 px-4 py-3 rounded-xl outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 transition-all font-bold text-sm shadow-sm"
-                        placeholder="e.g. Lobby Main Wall"
+                        placeholder={t.screenLabelPlaceholder}
                     />
                 </div>
              </div>
@@ -242,21 +263,21 @@ const Calculator: React.FC = () => {
                     <Maximize2 size={22} />
                   </div>
                   <div className="flex flex-col">
-                    <h2 className="text-xl font-black text-slate-900 uppercase tracking-tight leading-none">Wall Dimensions</h2>
+                    <h2 className="text-xl font-black text-slate-900 uppercase tracking-tight leading-none">{t.wallDimensions}</h2>
                     {result && (
                       <span className="text-[10px] font-bold text-amber-600 uppercase tracking-widest mt-1">
-                        {(config.wallWidth * config.wallHeight / 1000000).toFixed(2)} m² Total Area
+                        {(config.wallWidth * config.wallHeight / 1000000).toFixed(2)} {t.meters}² {t.totalArea}
                       </span>
                     )}
                   </div>
                 </div>
-                <span className="bg-slate-100 text-slate-900 text-[10px] font-black px-2 py-1 rounded-lg uppercase tracking-wider">Meters</span>
+                <span className="bg-slate-100 text-slate-900 text-[10px] font-black px-2 py-1 rounded-lg uppercase tracking-wider">{t.meters}</span>
             </div>
 
             <div className="grid grid-cols-2 gap-4 mb-6">
                 <div className="space-y-2">
                     <div className="flex justify-between items-center">
-                        <label className={`text-[11px] font-bold uppercase tracking-wider ${lockedAxis === 'w' ? 'text-amber-600' : 'text-slate-900'}`}>Width (m)</label>
+                        <label className={`text-[11px] font-bold uppercase tracking-wider ${lockedAxis === 'w' ? 'text-amber-600' : 'text-slate-900'}`}>{t.width} ({t.meters})</label>
                         <button onClick={() => setLockedAxis('w')} className={`transition-colors ${lockedAxis === 'w' ? 'text-amber-500' : 'text-slate-900 hover:text-slate-900'}`}>
                             <Scaling size={16} />
                         </button>
@@ -265,7 +286,7 @@ const Calculator: React.FC = () => {
                 </div>
                 <div className="space-y-2">
                     <div className="flex justify-between items-center">
-                        <label className={`text-[11px] font-bold uppercase tracking-wider ${lockedAxis === 'h' ? 'text-amber-600' : 'text-slate-900'}`}>Height (m)</label>
+                        <label className={`text-[11px] font-bold uppercase tracking-wider ${lockedAxis === 'h' ? 'text-amber-600' : 'text-slate-900'}`}>{t.height} ({t.meters})</label>
                         <button onClick={() => setLockedAxis('h')} className={`transition-colors ${lockedAxis === 'h' ? 'text-amber-500' : 'text-slate-900 hover:text-slate-900'}`}>
                             <Scaling size={16} />
                         </button>
@@ -277,13 +298,13 @@ const Calculator: React.FC = () => {
             <div className="space-y-4">
                 <div className="flex items-center gap-2">
                   <Layout size={14} className="text-slate-900" />
-                  <span className="text-[11px] font-bold text-slate-900 uppercase tracking-wider">Aspect Ratio Presets</span>
+                  <span className="text-[11px] font-bold text-slate-900 uppercase tracking-wider">{t.aspectRatioPresets}</span>
                 </div>
                 <div className="grid grid-cols-3 gap-2">
                     {ASPECT_RATIOS.map((ratio) => (
                     <button key={ratio.label} onClick={() => handleAspectRatio(ratio.value)} className="bg-white hover:bg-amber-50 border-2 border-slate-100 hover:border-amber-200 text-slate-900 rounded-xl py-2.5 flex flex-col items-center justify-center transition-all shadow-sm group">
                         <span className="font-black text-xs">{ratio.label}</span>
-                        <span className="text-[9px] text-slate-900 font-bold uppercase mt-0.5 group-hover:text-amber-600">{ratio.desc}</span>
+                        <span className="text-[9px] text-slate-900 font-bold uppercase mt-0.5 group-hover:text-amber-600">{lang === 'zh' ? (ratio.label === '16:9' ? '高清' : ratio.label === '21:9' ? '宽屏' : '自定义') : ratio.desc}</span>
                     </button>
                     ))}
                     <div className="bg-slate-50 border-2 border-slate-100 rounded-xl p-1.5 flex flex-col justify-center gap-1.5">
@@ -292,7 +313,7 @@ const Calculator: React.FC = () => {
                             <span className="text-slate-900 text-[10px] font-bold">:</span>
                             <input type="number" placeholder="H" value={customRatioH} onChange={(e) => setCustomRatioH(e.target.value)} className="w-full bg-white border border-slate-200 text-center text-slate-900 font-bold text-[10px] rounded py-1 outline-none font-mono" />
                         </div>
-                        <button onClick={handleCustomRatioApply} className="w-full bg-amber-500 hover:bg-amber-600 text-white text-[10px] font-black uppercase py-1.5 rounded-lg transition-colors shadow-sm">Apply</button>
+                        <button onClick={handleCustomRatioApply} className="w-full bg-amber-500 hover:bg-amber-600 text-white text-[10px] font-black uppercase py-1.5 rounded-lg transition-colors shadow-sm">{t.apply}</button>
                     </div>
                 </div>
             </div>
@@ -301,36 +322,36 @@ const Calculator: React.FC = () => {
           {/* Orientation & Environment */}
           <div className="grid grid-cols-2 gap-4">
             <div className="bg-white shadow-sm rounded-2xl p-5 border border-slate-100">
-              <label className="block text-[11px] font-bold text-slate-900 uppercase tracking-wider mb-4">Orientation</label>
+              <label className="block text-[11px] font-bold text-slate-900 uppercase tracking-wider mb-4">{t.orientation}</label>
               <div className="flex gap-2">
                 <button
                   onClick={() => setConfig(prev => ({ ...prev, orientation: 'landscape' }))}
                   className={`flex-1 py-2.5 rounded-xl text-[10px] font-black transition-all border-2 ${config.orientation === 'landscape' ? 'bg-amber-500 text-white border-amber-500 shadow-md shadow-amber-500/20' : 'bg-white text-slate-900 border-slate-100 hover:border-slate-200'}`}
                 >
-                  LANDSCAPE
+                  {t.landscape}
                 </button>
                 <button
                   onClick={() => setConfig(prev => ({ ...prev, orientation: 'portrait' }))}
                   className={`flex-1 py-2.5 rounded-xl text-[10px] font-black transition-all border-2 ${config.orientation === 'portrait' ? 'bg-amber-500 text-white border-amber-500 shadow-md shadow-amber-500/20' : 'bg-white text-slate-900 border-slate-100 hover:border-slate-200'}`}
                 >
-                  PORTRAIT
+                  {t.portrait}
                 </button>
               </div>
             </div>
             <div className="bg-white shadow-sm rounded-2xl p-5 border border-slate-100">
-              <label className="block text-[11px] font-bold text-slate-900 uppercase tracking-wider mb-4">Environment</label>
+              <label className="block text-[11px] font-bold text-slate-900 uppercase tracking-wider mb-4">{t.environment}</label>
               <div className="flex gap-2">
                 <button
                   onClick={() => setConfig(prev => ({ ...prev, environment: 'indoor' }))}
                   className={`flex-1 py-2.5 rounded-xl text-[10px] font-black transition-all border-2 flex items-center justify-center gap-1.5 ${config.environment === 'indoor' ? 'bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-600/20' : 'bg-white text-slate-900 border-slate-100 hover:border-slate-200'}`}
                 >
-                  <CloudSun size={14} /> INDOOR
+                  <CloudSun size={14} /> {t.indoor}
                 </button>
                 <button
                   onClick={() => setConfig(prev => ({ ...prev, environment: 'outdoor' }))}
                   className={`flex-1 py-2.5 rounded-xl text-[10px] font-black transition-all border-2 flex items-center justify-center gap-1.5 ${config.environment === 'outdoor' ? 'bg-orange-600 text-white border-orange-600 shadow-md shadow-orange-600/20' : 'bg-white text-slate-900 border-slate-100 hover:border-slate-200'}`}
                 >
-                  <Sun size={14} /> OUTDOOR
+                  <Sun size={14} /> {t.outdoor}
                 </button>
               </div>
             </div>
@@ -343,10 +364,10 @@ const Calculator: React.FC = () => {
                 <div className="p-2.5 bg-amber-500 text-white rounded-xl shadow-lg shadow-amber-500/20">
                   <Cpu size={22} />
                 </div>
-                <h2 className="text-xl font-black text-slate-900 uppercase tracking-tight leading-none">Pixel Size</h2>
+                <h2 className="text-xl font-black text-slate-900 uppercase tracking-tight leading-none">{t.pixelSize}</h2>
               </div>
               <div className={`px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider ${config.environment === 'indoor' ? 'bg-blue-50 text-blue-900 border border-blue-100' : 'bg-orange-50 text-orange-900 border border-orange-100'}`}>
-                {config.environment}
+                {lang === 'zh' ? (config.environment === 'indoor' ? '室内' : '室外') : config.environment}
               </div>
             </div>
 
@@ -366,13 +387,13 @@ const Calculator: React.FC = () => {
                       <div className={`p-2 rounded-lg transition-colors ${
                         config.pitch === opt.value
                           ? 'bg-amber-500 text-white'
-                          : 'bg-slate-100 text-slate-400 group-hover:bg-slate-200'
+                          : 'bg-slate-100 text-slate-900 group-hover:bg-slate-200'
                       }`}>
                         <Box size={16} />
                       </div>
                       <div className="text-left">
                         <div className={`text-base font-black ${config.pitch === opt.value ? 'text-slate-900' : 'text-slate-900'}`}>P{opt.value}</div>
-                        <div className="text-[10px] font-bold text-slate-900 uppercase tracking-widest">Pixel Pitch</div>
+                        <div className="text-[10px] font-bold text-slate-900 uppercase tracking-widest">{t.pixelPitch}</div>
                       </div>
                     </div>
                     {config.pitch === opt.value && (
@@ -390,10 +411,10 @@ const Calculator: React.FC = () => {
                 <div className="p-2 bg-emerald-50 text-emerald-600 rounded-lg">
                   <Activity size={20} />
                 </div>
-                <h2 className="text-lg font-bold text-slate-900 uppercase tracking-tight">Pricing</h2>
+                <h2 className="text-lg font-bold text-slate-900 uppercase tracking-tight">{t.pricing}</h2>
             </div>
             <div className="space-y-2">
-                <label className="block text-[11px] font-bold text-slate-900 mb-2 uppercase tracking-wider">Price per m² (AED)</label>
+                <label className="block text-[11px] font-bold text-slate-900 mb-2 uppercase tracking-wider">{t.pricePerSqm} (AED)</label>
                 <div className="relative">
                   <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-900 font-bold text-sm">AED</span>
                   <input 
@@ -422,7 +443,7 @@ const Calculator: React.FC = () => {
                 <div className="p-2 bg-slate-50 text-slate-900 rounded-lg">
                   <Monitor size={20} />
                 </div>
-                <h2 className="text-lg font-bold text-slate-900 uppercase tracking-tight">Presets</h2>
+                <h2 className="text-lg font-bold text-slate-900 uppercase tracking-tight">{t.presets}</h2>
              </div>
              <div className="space-y-2">
                 {PRESET_SIZES.map((preset, idx) => (
@@ -431,7 +452,7 @@ const Calculator: React.FC = () => {
                       onClick={() => setConfig(prev => ({ ...prev, wallWidth: preset.width, wallHeight: preset.height }))} 
                       className="w-full text-xs bg-white hover:bg-slate-50 text-slate-900 px-4 py-3 rounded-xl border-2 border-slate-50 hover:border-slate-200 transition-all text-left flex items-center justify-between group shadow-sm"
                     >
-                      <span className="font-bold">{preset.label}</span>
+                      <span className="font-bold">{lang === 'zh' ? (preset.label === 'Small Wall' ? '小型屏幕' : preset.label === 'Medium Wall' ? '中型屏幕' : preset.label === 'Large Wall' ? '大型屏幕' : '超大型屏幕') : preset.label}</span>
                       <span className="text-slate-900 font-mono text-[10px] font-bold group-hover:text-slate-900">{(preset.width/1000).toFixed(1)}m × {(preset.height/1000).toFixed(1)}m</span>
                     </button>
                 ))}
@@ -447,33 +468,41 @@ const Calculator: React.FC = () => {
                <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 print:mb-4">
                   <div>
                     <h1 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight uppercase">
-                      LED Wall <span className="text-amber-500">Calculator</span>
+                      {t.titleMain} <span className="text-amber-500">{t.titleSub}</span>
                     </h1>
                     <div className="flex items-center gap-3 mt-2">
                       <div className="h-1.5 w-16 bg-amber-500 rounded-full"></div>
-                      <span className="text-[11px] font-bold text-slate-900 uppercase tracking-[0.2em]">Technical Specification Tool</span>
+                      <span className="text-[11px] font-bold text-slate-900 uppercase tracking-[0.2em]">{t.subtitle}</span>
                     </div>
                   </div>
                   <button onClick={() => window.print()} className="flex items-center justify-center gap-3 bg-slate-900 hover:bg-amber-600 text-white px-8 py-4 rounded-2xl font-black uppercase tracking-widest transition-all shadow-2xl shadow-slate-900/20 active:scale-95 group no-print">
                     <Printer size={20} className="group-hover:rotate-12 transition-transform" />
-                    Export Project PDF
+                    {t.exportPdf}
                   </button>
                </div>
 
                {/* Visualizer Section */}
                <div className="space-y-6 print:space-y-2 break-inside-avoid">
-                  <div className="hidden print:block">
-                    <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tight">{screenLabel}</h2>
-                    <div className="h-1.5 w-16 bg-amber-500 rounded-full mt-2"></div>
+                  <div className="hidden print:flex justify-between items-end border-b-2 border-slate-100 pb-4 mb-6">
+                    <div>
+                      <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tight">{screenLabel}</h2>
+                      <div className="h-1.5 w-16 bg-amber-500 rounded-full mt-2"></div>
+                    </div>
+                    {config.pricePerSqm !== undefined && config.pricePerSqm > 0 && (
+                      <div className="text-right">
+                        <div className="text-[10px] font-bold text-amber-600 uppercase tracking-widest">{t.unitPrice}</div>
+                        <div className="text-xl font-black text-slate-900">{config.pricePerSqm.toLocaleString()} <span className="text-xs">AED/m²</span></div>
+                      </div>
+                    )}
                   </div>
                   <div className="bg-white rounded-[40px] print:rounded-2xl border border-slate-200 overflow-hidden shadow-2xl shadow-slate-900/5 ring-1 ring-slate-900/5">
-                     <Visualizer result={result} unit="m" />
+                     <Visualizer result={result} unit="m" lang={lang} />
                   </div>
                </div>
 
                {/* Stats Section */}
                <div className="break-inside-avoid mt-8">
-                 <StatsPanel result={result} pitch={config.pitch} unit="m" />
+                 <StatsPanel result={result} pitch={config.pitch} unit="m" pricePerSqm={config.pricePerSqm} lang={lang} />
                </div>
 
                {/* Additional Technical Info */}
@@ -483,26 +512,26 @@ const Calculator: React.FC = () => {
                       <Zap size={100} className="text-amber-500" />
                     </div>
                     <div className="relative z-10">
-                      <div className="text-[11px] font-bold text-amber-500 uppercase tracking-[0.2em] mb-6">Power Infrastructure</div>
-                      <div className="text-3xl font-black mb-2">{result.psuCount} Units</div>
-                      <div className="text-sm text-slate-200 font-bold uppercase tracking-wider">Total {result.psuWatts}W PSU</div>
+                      <div className="text-[11px] font-bold text-amber-500 uppercase tracking-[0.2em] mb-6">{t.powerInfrastructure}</div>
+                      <div className="text-3xl font-black mb-2">{result.psuCount} {t.units}</div>
+                      <div className="text-sm text-slate-200 font-bold uppercase tracking-wider">{t.total} {result.psuWatts}W PSU</div>
                     </div>
                   </div>
                   <div className="bg-white rounded-[2rem] p-8 border border-slate-200 group shadow-xl shadow-slate-900/5 hover:border-amber-500/50 transition-colors">
-                    <div className="text-[11px] font-bold text-amber-600 uppercase tracking-[0.2em] mb-6">Control System</div>
-                    <div className="text-3xl font-black text-slate-900 mb-2">{result.receivingCardCount} Cards</div>
-                    <div className="text-sm text-slate-900 font-bold uppercase tracking-wider">Model: {result.receivingCardModel}</div>
+                    <div className="text-[11px] font-bold text-amber-600 uppercase tracking-[0.2em] mb-6">{t.controlSystem}</div>
+                    <div className="text-3xl font-black text-slate-900 mb-2">{result.receivingCardCount} {t.cards}</div>
+                    <div className="text-sm text-slate-900 font-bold uppercase tracking-wider">{t.model}: {result.receivingCardModel}</div>
                   </div>
                   <div className="bg-white rounded-[2rem] p-8 border border-slate-200 group shadow-xl shadow-slate-900/5 hover:border-amber-500/50 transition-colors">
-                    <div className="text-[11px] font-bold text-amber-600 uppercase tracking-[0.2em] mb-6">Data Bandwidth</div>
-                    <div className="text-3xl font-black text-slate-900 mb-2">{result.lanPorts} Ports</div>
-                    <div className="text-sm text-slate-900 font-bold uppercase tracking-wider">600k px per port</div>
+                    <div className="text-[11px] font-bold text-amber-600 uppercase tracking-[0.2em] mb-6">{t.dataBandwidth}</div>
+                    <div className="text-3xl font-black text-slate-900 mb-2">{result.lanPorts} {t.ports}</div>
+                    <div className="text-sm text-slate-900 font-bold uppercase tracking-wider">{t.pxPerPort}</div>
                   </div>
                </div>
 
                {/* Print Footer */}
                <div className="hidden print:block text-center pt-4 mt-4 border-t border-gray-100">
-                  <p className="text-slate-400 text-[10px] font-black uppercase tracking-widest">wefoneled.com</p>
+                  <p className="text-slate-900 text-[10px] font-black uppercase tracking-widest">wefoneled.com</p>
                </div>
             </div>
           )}

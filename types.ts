@@ -14,6 +14,8 @@ export type ModuleOrientation = 'landscape' | 'portrait';
 
 export type Environment = 'indoor' | 'outdoor';
 
+export type Language = 'en' | 'zh';
+
 export interface ScreenConfig {
   wallWidth: number; // always stored in mm
   wallHeight: number; // always stored in mm

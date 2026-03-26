@@ -7,14 +7,17 @@ import {
   Grid3X3,
   Square
 } from 'lucide-react';
-import { CalculationResult, DimensionUnit } from '../types';
+import { CalculationResult, DimensionUnit, Language } from '../types';
+import { translations } from '../translations';
 
 interface VisualizerProps {
   result: CalculationResult;
   unit: DimensionUnit;
+  lang: Language;
 }
 
-const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
+const Visualizer: React.FC<VisualizerProps> = ({ result, unit, lang }) => {
+  const t = translations[lang];
   const [scale, setScale] = useState(1);
 
   // LED Dot Pattern Style
@@ -59,20 +62,20 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
             <Monitor size={20} />
           </div>
           <div className="flex flex-col">
-            <span className="text-[11px] font-bold text-amber-600 uppercase tracking-widest">Schematic View</span>
-            <span className="text-xs font-bold text-slate-900">Scale: {Math.round(scale * 100)}%</span>
+            <span className="text-[11px] font-bold text-amber-600 uppercase tracking-widest">{t.info}</span>
+            <span className="text-xs font-bold text-slate-900">{t.scale}: {Math.round(scale * 100)}%</span>
           </div>
         </div>
 
         <div className="flex items-center gap-8">
           <div className="hidden md:flex items-center gap-6">
             <div className="flex flex-col items-end">
-              <span className="text-[11px] font-bold text-slate-900 uppercase tracking-widest mb-0.5">Aspect Ratio</span>
+              <span className="text-[11px] font-bold text-slate-900 uppercase tracking-widest mb-0.5">{t.aspectRatio}</span>
               <span className="text-base font-black text-slate-900">{result.aspectRatio.toFixed(2)}:1</span>
             </div>
             <div className="h-10 w-px bg-slate-100"></div>
             <div className="flex flex-col items-end">
-              <span className="text-[11px] font-bold text-slate-900 uppercase tracking-widest mb-0.5">Resolution</span>
+              <span className="text-[11px] font-bold text-slate-900 uppercase tracking-widest mb-0.5">{t.resolution}</span>
               <span className="text-base font-black text-slate-900">{result.resolutionX} × {result.resolutionY}</span>
             </div>
           </div>
@@ -97,9 +100,9 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
               <button 
                   onClick={handleFit} 
                   className="px-4 py-2 text-[11px] font-bold text-slate-900 hover:bg-white hover:shadow-md rounded-lg transition-all uppercase tracking-widest active:scale-95"
-                  title="Reset to Fit"
+                  title={t.reset}
               >
-                  Fit
+                  {t.reset}
               </button>
           </div>
         </div>
@@ -138,28 +141,28 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
             {/* Top */}
             <div className="absolute -top-12 w-full flex flex-col items-center pointer-events-none">
                <div className="flex items-center gap-4 w-full">
-                  <div className="h-4 w-0.5 bg-slate-400 rounded-full"></div>
-                  <div className="h-px w-full bg-slate-300 flex items-center justify-center relative">
-                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-slate-300 to-transparent opacity-50"></div>
+                  <div className="h-4 w-0.5 bg-slate-900 rounded-full"></div>
+                  <div className="h-px w-full bg-slate-900 flex items-center justify-center relative">
+                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-slate-900 to-transparent opacity-50"></div>
                      <span className="relative z-10 bg-white px-4 py-1.5 text-[11px] font-bold font-mono text-slate-900 border-2 border-slate-100 rounded-full shadow-sm uppercase tracking-widest">
-                       {formatDim(result.actualWidth)} {unit}
+                       {formatDim(result.actualWidth)} {t.meters}
                      </span>
                   </div>
-                  <div className="h-4 w-0.5 bg-slate-400 rounded-full"></div>
+                  <div className="h-4 w-0.5 bg-slate-900 rounded-full"></div>
                </div>
             </div>
 
             {/* Left */}
             <div className="absolute -left-14 h-full flex flex-col justify-center pointer-events-none">
                <div className="h-full flex flex-col items-center justify-between">
-                  <div className="w-4 h-0.5 bg-slate-400 rounded-full"></div>
-                  <div className="w-px h-full bg-slate-300 flex items-center justify-center relative">
-                     <div className="absolute inset-0 bg-gradient-to-b from-transparent via-slate-300 to-transparent opacity-50"></div>
+                  <div className="w-4 h-0.5 bg-slate-900 rounded-full"></div>
+                  <div className="w-px h-full bg-slate-900 flex items-center justify-center relative">
+                     <div className="absolute inset-0 bg-gradient-to-b from-transparent via-slate-900 to-transparent opacity-50"></div>
                      <span className="absolute -rotate-90 bg-white px-4 py-1.5 text-[11px] font-bold font-mono text-slate-900 border-2 border-slate-100 rounded-full shadow-sm uppercase tracking-widest whitespace-nowrap">
-                       {formatDim(result.actualHeight)} {unit}
+                       {formatDim(result.actualHeight)} {t.meters}
                      </span>
                   </div>
-                  <div className="w-4 h-0.5 bg-slate-400 rounded-full"></div>
+                  <div className="w-4 h-0.5 bg-slate-900 rounded-full"></div>
                </div>
             </div>
 
@@ -186,7 +189,7 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
                           <Grid3X3 className="text-slate-900" size={28} />
                        </div>
                        <span className="text-white text-sm font-black uppercase tracking-[0.2em]">
-                           {result.totalModules} Modules
+                           {result.totalModules} {t.modules}
                        </span>
                    </div>
                 </div>
@@ -205,13 +208,13 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit }) => {
         <div className="absolute bottom-8 right-8 no-print">
           <div className="bg-white/90 backdrop-blur-xl border border-slate-200 px-6 py-3 rounded-2xl shadow-xl flex items-center gap-6">
             <div className="flex flex-col">
-              <span className="text-[10px] font-bold text-slate-900 uppercase tracking-widest mb-0.5">Module Grid</span>
+              <span className="text-[10px] font-bold text-slate-900 uppercase tracking-widest mb-0.5">{t.moduleGridShort}</span>
               <span className="text-sm font-black text-slate-900">{result.cols}W × {result.rows}H</span>
             </div>
             <div className="w-px h-8 bg-slate-200"></div>
             <div className="flex flex-col">
-              <span className="text-[10px] font-bold text-slate-900 uppercase tracking-widest mb-0.5">Total Area</span>
-              <span className="text-sm font-black text-slate-900">{(result.actualWidth * result.actualHeight / 1000000).toFixed(2)} m²</span>
+              <span className="text-[10px] font-bold text-slate-900 uppercase tracking-widest mb-0.5">{t.totalAreaShort}</span>
+              <span className="text-sm font-black text-slate-900">{(result.actualWidth * result.actualHeight / 1000000).toFixed(2)} {t.meters}²</span>
             </div>
           </div>
         </div>

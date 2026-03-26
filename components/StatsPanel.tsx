@@ -11,15 +11,19 @@ import {
   Activity,
   Layers
 } from 'lucide-react';
-import { CalculationResult, DimensionUnit } from '../types';
+import { CalculationResult, DimensionUnit, Language } from '../types';
+import { translations } from '../translations';
 
 interface StatsPanelProps {
   result: CalculationResult;
   pitch: number;
   unit: DimensionUnit;
+  pricePerSqm?: number;
+  lang: Language;
 }
 
-const StatsPanel: React.FC<StatsPanelProps> = ({ result, pitch }) => {
+const StatsPanel: React.FC<StatsPanelProps> = ({ result, pitch, pricePerSqm, lang }) => {
+  const t = translations[lang];
   
   const formatDim = (mm: number) => {
     return parseFloat((mm / 1000).toFixed(3));
@@ -56,7 +60,7 @@ const StatsPanel: React.FC<StatsPanelProps> = ({ result, pitch }) => {
         <div className="flex justify-between items-start mb-8 print:mb-2 relative z-10">
           <div className="flex items-center gap-2">
             <div className="w-1.5 h-1.5 bg-amber-500 rounded-full animate-pulse"></div>
-            <div className="text-[11px] font-bold text-amber-500 uppercase tracking-widest print:text-[8px]">Total Resolution</div>
+            <div className="text-[11px] font-bold text-amber-500 uppercase tracking-widest print:text-[8px]">{t.totalResolution}</div>
           </div>
           <Activity size={20} className="text-amber-500 print:scale-75" />
         </div>
@@ -66,82 +70,96 @@ const StatsPanel: React.FC<StatsPanelProps> = ({ result, pitch }) => {
           </div>
           <div className="flex items-center gap-4">
              <span className="bg-amber-500 text-slate-900 px-4 py-1.5 print:px-2 print:py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider print:text-[8px] shadow-lg shadow-amber-500/20">
-                {(result.totalPixels / 1000000).toFixed(2)} Megapixels
+                {(result.totalPixels / 1000000).toFixed(2)} {t.megapixelsShort}
              </span>
              <div className="h-4 w-px bg-white/20"></div>
-             <span className="text-slate-100 font-bold text-[11px] uppercase tracking-widest print:text-[8px]">Pitch: P{pitch}</span>
+             <span className="text-slate-100 font-bold text-[11px] uppercase tracking-widest print:text-[8px]">{t.pitch}: P{pitch}</span>
           </div>
         </div>
       </div>
 
       {/* Physical Size */}
       <StatCard 
-        label="Screen Dimensions" 
+        label={t.screenDimensions} 
         value={
             <div className="flex flex-col leading-none gap-1">
-                <span>{formatDim(result.actualWidth)}<span className="text-sm print:text-xs text-slate-900 ml-1 font-sans font-bold uppercase">m</span></span>
-                <span className="text-slate-900 text-2xl print:text-base">× {formatDim(result.actualHeight)}<span className="text-xs print:text-[10px] ml-1 font-sans font-bold uppercase">m</span></span>
+                <span>{formatDim(result.actualWidth)}<span className="text-sm print:text-xs text-slate-900 ml-1 font-sans font-bold uppercase">{t.meters}</span></span>
+                <span className="text-slate-900 text-2xl print:text-base">× {formatDim(result.actualHeight)}<span className="text-xs print:text-[10px] ml-1 font-sans font-bold uppercase">{t.meters}</span></span>
             </div>
         }
-        subtext={`${(result.actualWidth * result.actualHeight / 1000000).toFixed(2)} m² Total Area`}
+        subtext={`${(result.actualWidth * result.actualHeight / 1000000).toFixed(2)} ${t.meters}² ${t.totalArea}`}
         icon={Ruler}
       />
 
       {/* Modules */}
       <StatCard 
-        label="Modules" 
+        label={t.modules} 
         value={`${result.cols} × ${result.rows}`}
-        subtext={`${result.totalModules} Modules Total`}
+        subtext={`${result.totalModules} ${t.totalModules}`}
         icon={Box}
       />
 
       {/* Power Consumption */}
       <StatCard 
-        label="Power Usage" 
+        label={t.powerUsage} 
         value={
           <div className="flex flex-col leading-none gap-1">
-            <span className="text-2xl print:text-lg">{formatPower(result.avgPower)} <span className="text-[10px] font-sans font-black text-slate-900 uppercase print:text-[8px]">Avg</span></span>
-            <span className="text-lg print:text-sm text-slate-900">{formatPower(result.maxPower)} <span className="text-[10px] font-sans font-black text-slate-900 uppercase print:text-[8px]">Max</span></span>
+            <span className="text-2xl print:text-lg">{formatPower(result.avgPower)} <span className="text-[10px] font-sans font-black text-slate-900 uppercase print:text-[8px]">{t.avg}</span></span>
+            <span className="text-lg print:text-sm text-slate-900">{formatPower(result.maxPower)} <span className="text-[10px] font-sans font-black text-slate-900 uppercase print:text-[8px]">{t.max}</span></span>
           </div>
         }
-        subtext="Estimated Draw"
+        subtext={t.estimatedDraw}
         icon={Zap}
       />
 
       {/* Power Supplies */}
       <StatCard 
-        label="Power Supplies" 
-        value={<span>{result.psuCount} <span className="text-sm print:text-xs text-slate-900 ml-1 font-sans font-bold uppercase">Units</span></span>}
-        subtext={`${result.psuWatts}W units`}
+        label={t.powerSupplies} 
+        value={<span>{result.psuCount} <span className="text-sm print:text-xs text-slate-900 ml-1 font-sans font-bold uppercase">{t.units}</span></span>}
+        subtext={`${result.psuWatts}${t.psuWatts}`}
         icon={Cpu}
       />
 
        {/* Receiving Cards */}
        <StatCard 
-        label="Receiving Cards" 
-        value={<span>{result.receivingCardCount} <span className="text-sm print:text-xs text-slate-900 ml-1 font-sans font-bold uppercase">Cards</span></span>}
+        label={t.receivingCards} 
+        value={<span>{result.receivingCardCount} <span className="text-sm print:text-xs text-slate-900 ml-1 font-sans font-bold uppercase">{t.cards}</span></span>}
         subtext={`${result.receivingCardModel}`}
         icon={Layers}
       />
 
       {/* Controller Ports */}
       <StatCard 
-        label="Controller Info" 
-        value={<span className="text-4xl print:text-xl">{result.lanPorts} <span className="text-sm print:text-xs text-slate-900 font-sans font-bold uppercase">Ports</span></span>}
-        subtext="Required 600k ports"
+        label={t.controllerInfo} 
+        value={<span className="text-4xl print:text-xl">{result.lanPorts} <span className="text-sm print:text-xs text-slate-900 font-sans font-bold uppercase">{t.ports}</span></span>}
+        subtext={t.requiredPorts}
         icon={Network}
       />
 
-      {/* Estimated Cost */}
-      {result.estimatedCost !== undefined && result.estimatedCost > 0 && (
+      {/* Unit Price */}
+      {pricePerSqm !== undefined && pricePerSqm > 0 && (
         <StatCard 
-          label="Estimated Cost" 
+          label={t.unitPrice} 
           value={
-            <span className="text-3xl xl:text-4xl print:text-xl font-black text-emerald-600">
-              {result.estimatedCost.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} <span className="text-sm">AED</span>
+            <span className="text-3xl xl:text-4xl print:text-xl font-black text-slate-900">
+              {pricePerSqm.toLocaleString()} <span className="text-sm">AED/{t.meters}²</span>
             </span>
           }
-          subtext="Based on m² price"
+          subtext={t.basedOnPrice}
+          icon={Activity}
+        />
+      )}
+
+      {/* Estimated Cost */}
+      {pricePerSqm !== undefined && pricePerSqm > 0 && (
+        <StatCard 
+          label={t.estimatedCost} 
+          value={
+            <span className="text-3xl xl:text-4xl print:text-xl font-black text-emerald-600">
+              {(result.estimatedCost || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} <span className="text-sm">AED</span>
+            </span>
+          }
+          subtext={t.totalProjectEstimate}
           icon={Activity}
           colorClass="text-emerald-600"
         />
