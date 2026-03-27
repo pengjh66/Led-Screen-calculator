@@ -62,21 +62,21 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit, lang }) => {
             <Monitor size={20} />
           </div>
           <div className="flex flex-col">
-            <span className="text-[11px] font-bold text-amber-600 uppercase tracking-widest">{t.info}</span>
-            <span className="text-xs font-bold text-slate-900">{t.scale}: {Math.round(scale * 100)}%</span>
+            <span className="text-[11px] font-bold text-amber-600 uppercase tracking-widest print:text-xs">{t.info}</span>
+            <span className="text-xs font-bold text-slate-900 print:text-sm">{t.scale}: {Math.round(scale * 100)}%</span>
           </div>
         </div>
 
         <div className="flex items-center gap-8">
           <div className="hidden md:flex items-center gap-6">
             <div className="flex flex-col items-end">
-              <span className="text-[11px] font-bold text-slate-900 uppercase tracking-widest mb-0.5">{t.aspectRatio}</span>
-              <span className="text-base font-black text-slate-900">{result.aspectRatio.toFixed(2)}:1</span>
+              <span className="text-[11px] font-bold text-slate-900 uppercase tracking-widest mb-0.5 print:text-xs">{t.aspectRatio}</span>
+              <span className="text-base font-black text-slate-900 print:text-lg">{result.aspectRatio.toFixed(2)}:1</span>
             </div>
             <div className="h-10 w-px bg-slate-100"></div>
             <div className="flex flex-col items-end">
-              <span className="text-[11px] font-bold text-slate-900 uppercase tracking-widest mb-0.5">{t.resolution}</span>
-              <span className="text-base font-black text-slate-900">{result.resolutionX} × {result.resolutionY}</span>
+              <span className="text-[11px] font-bold text-slate-900 uppercase tracking-widest mb-0.5 print:text-xs">{t.resolution}</span>
+              <span className="text-base font-black text-slate-900 print:text-lg">{result.resolutionX} × {result.resolutionY}</span>
             </div>
           </div>
 
@@ -144,7 +144,7 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit, lang }) => {
                   <div className="h-4 w-0.5 bg-slate-900 rounded-full"></div>
                   <div className="h-px w-full bg-slate-900 flex items-center justify-center relative">
                      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-slate-900 to-transparent opacity-50"></div>
-                     <span className="relative z-10 bg-white px-4 py-1.5 text-[11px] font-bold font-mono text-slate-900 border-2 border-slate-100 rounded-full shadow-sm uppercase tracking-widest">
+                     <span className="relative z-10 bg-white px-4 py-1.5 text-[11px] font-bold font-mono text-slate-900 border-2 border-slate-100 rounded-full shadow-sm uppercase tracking-widest print:text-xs print:px-3 print:py-1">
                        {formatDim(result.actualWidth)} {t.meters}
                      </span>
                   </div>
@@ -158,7 +158,7 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit, lang }) => {
                   <div className="w-4 h-0.5 bg-slate-900 rounded-full"></div>
                   <div className="w-px h-full bg-slate-900 flex items-center justify-center relative">
                      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-slate-900 to-transparent opacity-50"></div>
-                     <span className="absolute -rotate-90 bg-white px-4 py-1.5 text-[11px] font-bold font-mono text-slate-900 border-2 border-slate-100 rounded-full shadow-sm uppercase tracking-widest whitespace-nowrap">
+                     <span className="absolute -rotate-90 bg-white px-4 py-1.5 text-[11px] font-bold font-mono text-slate-900 border-2 border-slate-100 rounded-full shadow-sm uppercase tracking-widest whitespace-nowrap print:text-xs print:px-3 print:py-1">
                        {formatDim(result.actualHeight)} {t.meters}
                      </span>
                   </div>

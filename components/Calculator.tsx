@@ -203,9 +203,9 @@ const Calculator: React.FC = () => {
   return (
     <div className="max-w-[1600px] mx-auto px-4 md:px-8 print:px-0 print:max-w-none">
       {/* Print Header */}
-      <div className="hidden print:flex flex-col items-center justify-center mb-4 border-b-2 border-amber-500 pb-4">
-         <h1 className="text-2xl font-black uppercase text-slate-900">{t.printHeaderTitle}</h1>
-         <p className="text-slate-900 font-bold text-xs mt-1">{t.printHeaderSubtitle}</p>
+      <div className="hidden print:flex flex-col items-center justify-center mb-8 border-b-4 border-amber-500 pb-6">
+         <h1 className="text-4xl font-black uppercase text-slate-900 tracking-tighter">{t.printHeaderTitle}</h1>
+         <p className="text-slate-900 font-bold text-sm mt-2 uppercase tracking-[0.3em]">{t.printHeaderSubtitle}</p>
       </div>
 
       {/* Language Switcher */}
@@ -490,8 +490,8 @@ const Calculator: React.FC = () => {
                     </div>
                     {config.pricePerSqm !== undefined && config.pricePerSqm > 0 && (
                       <div className="text-right">
-                        <div className="text-[10px] font-bold text-amber-600 uppercase tracking-widest">{t.unitPrice}</div>
-                        <div className="text-xl font-black text-slate-900">{config.pricePerSqm.toLocaleString()} <span className="text-xs">AED/m²</span></div>
+                        <div className="text-[11px] font-bold text-amber-600 uppercase tracking-widest">{t.unitPrice}</div>
+                        <div className="text-2xl font-black text-slate-900">{config.pricePerSqm.toLocaleString()} <span className="text-sm">AED/m²</span></div>
                       </div>
                     )}
                   </div>
@@ -530,8 +530,17 @@ const Calculator: React.FC = () => {
                </div>
 
                {/* Print Footer */}
-               <div className="hidden print:block text-center pt-4 mt-4 border-t border-gray-100">
-                  <p className="text-slate-900 text-[10px] font-black uppercase tracking-widest">wefoneled.com</p>
+               <div className="hidden print:block text-center pt-8 mt-8 border-t-2 border-slate-100">
+                  <div className="flex justify-between items-center">
+                    <div className="flex flex-col items-start">
+                      <p className="text-slate-900 text-xs font-black uppercase tracking-widest mb-1">wefoneled.com</p>
+                      <p className="text-slate-900 text-[10px] font-bold uppercase tracking-widest opacity-60">{t.subtitle}</p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-[10px] font-bold text-slate-900 uppercase tracking-widest opacity-60">{t.generatedOn}</p>
+                      <p className="text-xs font-black text-slate-900">{new Date().toLocaleDateString()}</p>
+                    </div>
+                  </div>
                </div>
             </div>
           )}

@@ -34,14 +34,11 @@ body {
     max-width: none !important;
     margin: 0 !important;
     padding: 0 !important;
-    position: absolute;
-    top: 0;
-    left: 0;
   }
 
-  /* Scale down to fit on one page if content is too long */
+  /* Scale down slightly to fit on one page if content is too long */
   .print-full-width {
-    transform: scale(0.92);
+    transform: scale(0.98);
     transform-origin: top center;
   }
 
