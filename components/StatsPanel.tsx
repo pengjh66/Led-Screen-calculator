@@ -53,11 +53,11 @@ const StatsPanel: React.FC<StatsPanelProps> = ({ result, pitch, pricePerSqm, lan
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 print:grid-cols-4 gap-6 print:gap-2">
       
       {/* Resolution */}
-      <div className="md:col-span-2 print:col-span-2 bg-slate-900 p-8 print:p-4 rounded-3xl print:rounded-2xl flex flex-col justify-between relative overflow-hidden group shadow-xl shadow-slate-900/20 break-inside-avoid">
+      <div className="md:col-span-2 print:col-span-2 bg-slate-900 p-8 print:p-3 rounded-3xl print:rounded-2xl flex flex-col justify-between relative overflow-hidden group shadow-xl shadow-slate-900/20 break-inside-avoid">
         <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-110 transition-transform">
           <Monitor size={140} className="text-white" />
         </div>
-        <div className="flex justify-between items-start mb-8 print:mb-4 relative z-10">
+        <div className="flex justify-between items-start mb-8 print:mb-2 relative z-10">
           <div className="flex items-center gap-2">
             <div className="w-1.5 h-1.5 bg-amber-500 rounded-full animate-pulse"></div>
             <div className="text-[11px] font-bold text-amber-500 uppercase tracking-widest print:text-[10px]">{t.totalResolution}</div>

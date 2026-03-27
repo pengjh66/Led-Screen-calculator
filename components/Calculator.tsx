@@ -203,9 +203,9 @@ const Calculator: React.FC = () => {
   return (
     <div className="max-w-[1600px] mx-auto px-4 md:px-8 print:px-0 print:max-w-none">
       {/* Print Header */}
-      <div className="hidden print:flex flex-col items-center justify-center mb-8 border-b-4 border-amber-500 pb-6">
-         <h1 className="text-4xl font-black uppercase text-slate-900 tracking-tighter">{t.printHeaderTitle}</h1>
-         <p className="text-slate-900 font-bold text-sm mt-2 uppercase tracking-[0.3em]">{t.printHeaderSubtitle}</p>
+      <div className="hidden print:flex flex-col items-center justify-center mb-4 border-b-2 border-amber-500 pb-3">
+         <h1 className="text-3xl font-black uppercase text-slate-900 tracking-tighter">{t.printHeaderTitle}</h1>
+         <p className="text-slate-900 font-bold text-xs mt-1 uppercase tracking-[0.3em]">{t.printHeaderSubtitle}</p>
       </div>
 
       {/* Language Switcher */}

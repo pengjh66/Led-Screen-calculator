@@ -56,7 +56,7 @@ const Visualizer: React.FC<VisualizerProps> = ({ result, unit, lang }) => {
   return (
     <div className="w-full flex flex-col bg-white">
       {/* Header Bar */}
-      <div className="flex items-center justify-between px-6 py-5 border-b border-slate-100 flex-wrap gap-4">
+      <div className="flex items-center justify-between px-6 py-5 border-b border-slate-100 flex-wrap gap-4 print:py-3 print:px-4">
         <div className="flex items-center gap-4">
           <div className="p-2.5 bg-amber-500 text-slate-900 rounded-xl shadow-lg shadow-amber-500/20">
             <Monitor size={20} />
