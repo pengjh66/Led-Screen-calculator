@@ -461,9 +461,9 @@ const Calculator: React.FC = () => {
         </div>
 
         {/* Main Content Area */}
-        <div className="xl:col-span-8 space-y-8 print:space-y-2 print-full-width">
+        <div className="xl:col-span-8 space-y-8 print:space-y-0 print-full-width">
           {result && (
-            <div className="space-y-8 print:space-y-2">
+            <div className="space-y-8 print:space-y-0">
                {/* Action Bar */}
                <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 print:hidden">
                   <div>
@@ -482,8 +482,8 @@ const Calculator: React.FC = () => {
                </div>
 
                {/* Visualizer Section */}
-               <div className="space-y-6 print:space-y-2 break-inside-avoid">
-                  <div className="hidden print:flex justify-between items-end border-b-2 border-slate-100 pb-4 mb-6">
+               <div className="space-y-6 print:space-y-1 break-inside-avoid">
+                  <div className="hidden print:flex justify-between items-end border-b-2 border-slate-100 pb-2 mb-2">
                     <div>
                       <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tight">{screenLabel}</h2>
                       <div className="h-1.5 w-16 bg-amber-500 rounded-full mt-2"></div>
@@ -501,7 +501,7 @@ const Calculator: React.FC = () => {
                </div>
 
                {/* Stats Section */}
-               <div className="break-inside-avoid mt-8">
+               <div className="break-inside-avoid mt-8 print:mt-2">
                  <StatsPanel result={result} pitch={config.pitch} unit="m" pricePerSqm={config.pricePerSqm} lang={lang} />
                </div>
 
@@ -530,7 +530,7 @@ const Calculator: React.FC = () => {
                </div>
 
                {/* Print Footer */}
-               <div className="hidden print:block text-center pt-4 mt-4 border-t-2 border-slate-100">
+               <div className="hidden print:block text-center pt-2 mt-2 border-t-2 border-slate-100">
                   <div className="flex justify-between items-center">
                     <div className="flex flex-col items-start">
                       <p className="text-slate-900 text-xs font-black uppercase tracking-widest mb-1">wefoneled.com</p>

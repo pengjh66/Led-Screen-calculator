@@ -15,7 +15,7 @@ body {
 @media print {
   @page {
     size: A4;
-    margin: 2mm;
+    margin: 1mm;
   }
 
   body {
@@ -38,7 +38,7 @@ body {
 
   /* Scale down slightly to fit on one page if content is too long */
   .print-full-width {
-    transform: scale(0.92);
+    transform: scale(0.88);
     transform-origin: top center;
   }
 

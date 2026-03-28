@@ -35,7 +35,7 @@ const StatsPanel: React.FC<StatsPanelProps> = ({ result, pitch, pricePerSqm, lan
   };
 
   const StatCard = ({ label, value, subtext, icon: Icon, colorClass = "text-amber-600" }: { label: string, value: React.ReactNode, subtext?: string, icon: any, colorClass?: string }) => (
-    <div className="bg-white border border-slate-200 p-6 print:p-3 rounded-2xl flex flex-col justify-between hover:border-amber-400 hover:shadow-xl hover:shadow-amber-500/5 transition-all duration-300 group h-full shadow-sm break-inside-avoid">
+    <div className="bg-white border border-slate-200 p-6 print:p-2 rounded-2xl flex flex-col justify-between hover:border-amber-400 hover:shadow-xl hover:shadow-amber-500/5 transition-all duration-300 group h-full shadow-sm break-inside-avoid">
       <div className="flex justify-between items-start mb-6 print:mb-1">
         <div className={`text-[11px] font-bold ${colorClass} uppercase tracking-wider group-hover:translate-x-1 transition-transform print:text-[10px]`}>{label}</div>
         <div className="text-slate-900 group-hover:text-amber-500 transition-colors transform group-hover:scale-110 duration-300 print:scale-75 print:origin-top-right">
@@ -50,14 +50,14 @@ const StatsPanel: React.FC<StatsPanelProps> = ({ result, pitch, pricePerSqm, lan
   );
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 print:grid-cols-4 gap-6 print:gap-2">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 print:grid-cols-4 gap-6 print:gap-1">
       
       {/* Resolution */}
-      <div className="md:col-span-2 print:col-span-2 bg-slate-900 p-8 print:p-3 rounded-3xl print:rounded-2xl flex flex-col justify-between relative overflow-hidden group shadow-xl shadow-slate-900/20 break-inside-avoid">
+      <div className="md:col-span-2 print:col-span-2 bg-slate-900 p-8 print:p-2 rounded-3xl print:rounded-2xl flex flex-col justify-between relative overflow-hidden group shadow-xl shadow-slate-900/20 break-inside-avoid">
         <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-110 transition-transform">
           <Monitor size={140} className="text-white" />
         </div>
-        <div className="flex justify-between items-start mb-8 print:mb-2 relative z-10">
+        <div className="flex justify-between items-start mb-8 print:mb-1 relative z-10">
           <div className="flex items-center gap-2">
             <div className="w-1.5 h-1.5 bg-amber-500 rounded-full animate-pulse"></div>
             <div className="text-[11px] font-bold text-amber-500 uppercase tracking-widest print:text-[10px]">{t.totalResolution}</div>
