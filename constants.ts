@@ -41,7 +41,10 @@ export const RESOLUTION_TARGETS = [
 ];
 
 export const PRESET_SIZES = [
-  { label: 'Conference Room', width: 3840, height: 2160 }, 
-  { label: 'Lobby Wall', width: 4800, height: 2700 },
-  { label: 'Auditorium', width: 8000, height: 4500 },
+  { id: 'preset110', label: '110" LED Wall (FHD)', width: 2400, height: 1350 },
+  { id: 'preset138', label: '138" LED Wall (FHD)', width: 3000, height: 1680 },
+  { id: 'preset165', label: '165" LED Wall (FHD)', width: 3600, height: 2025 },
+  { id: 'preset220', label: '220" LED Wall (4K)', width: 4800, height: 2700 },
+  { id: 'ballroomDisplay', label: 'Grand Ballroom Display', width: 6400, height: 3600 },
+  { id: 'commandCenter', label: 'Command Center Wall', width: 9600, height: 3200 },
 ];

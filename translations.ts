@@ -4,6 +4,8 @@ import { Language } from './types';
 export const translations: Record<Language, any> = {
   en: {
     title: "LED Wall Calculator",
+    titleMain: "LED Wall",
+    titleSub: "Calculator",
     subtitle: "Technical Specification Tool",
     exportPdf: "Export Project PDF",
     projectSetup: "Project Setup",
@@ -68,9 +70,18 @@ export const translations: Record<Language, any> = {
     resolution: "Resolution",
     totalAreaShort: "Total Area",
     moduleGridShort: "Module Grid",
+    generatedOn: "Generated On",
+    preset110: "110\" Home Cinema / Meeting",
+    preset138: "138\" Home Cinema / Conference",
+    preset165: "165\" Home Cinema / Auditorium",
+    preset220: "220\" Corporate Lobby / 4K",
+    ballroomDisplay: "Grand Ballroom Wall",
+    commandCenter: "Command Center Wall",
   },
   zh: {
     title: "LED 大屏计算器",
+    titleMain: "LED 大屏",
+    titleSub: "计算器",
     subtitle: "技术规格工具",
     exportPdf: "导出项目 PDF",
     projectSetup: "项目设置",
@@ -135,5 +146,12 @@ export const translations: Record<Language, any> = {
     resolution: "分辨率",
     totalAreaShort: "总面积",
     moduleGridShort: "模组网格",
+    generatedOn: "生成日期",
+    preset110: "110\" 家庭影院 / 会议室",
+    preset138: "138\" 家庭影院 / 会议厅",
+    preset165: "165\" 家庭影院 / 礼堂",
+    preset220: "220\" 企业大堂 / 4K",
+    ballroomDisplay: "大宴会厅背景墙",
+    commandCenter: "指挥中心背景墙",
   }
 };

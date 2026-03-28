@@ -204,8 +204,8 @@ const Calculator: React.FC = () => {
     <div className="max-w-[1600px] mx-auto px-4 md:px-8 print:px-0 print:max-w-none">
       {/* Print Header */}
       <div className="hidden print:flex flex-col items-center justify-center mb-4 border-b-2 border-amber-500 pb-3">
-         <h1 className="text-3xl font-black uppercase text-slate-900 tracking-tighter">{t.printHeaderTitle}</h1>
-         <p className="text-slate-900 font-bold text-xs mt-1 uppercase tracking-[0.3em]">{t.printHeaderSubtitle}</p>
+         <h1 className="text-3xl font-black uppercase text-slate-900 tracking-tighter">{t.printTitle}</h1>
+         <p className="text-slate-900 font-bold text-xs mt-1 uppercase tracking-[0.3em]">{t.printSubtitle}</p>
       </div>
 
       {/* Language Switcher */}
@@ -452,7 +452,7 @@ const Calculator: React.FC = () => {
                       onClick={() => setConfig(prev => ({ ...prev, wallWidth: preset.width, wallHeight: preset.height }))} 
                       className="w-full text-xs bg-white hover:bg-slate-50 text-slate-900 px-4 py-3 rounded-xl border-2 border-slate-50 hover:border-slate-200 transition-all text-left flex items-center justify-between group shadow-sm"
                     >
-                      <span className="font-bold">{lang === 'zh' ? (preset.label === 'Small Wall' ? '小型屏幕' : preset.label === 'Medium Wall' ? '中型屏幕' : preset.label === 'Large Wall' ? '大型屏幕' : '超大型屏幕') : preset.label}</span>
+                      <span className="font-bold">{t[preset.id] || preset.label}</span>
                       <span className="text-slate-900 font-mono text-[10px] font-bold group-hover:text-slate-900">{(preset.width/1000).toFixed(1)}m × {(preset.height/1000).toFixed(1)}m</span>
                     </button>
                 ))}
@@ -465,7 +465,7 @@ const Calculator: React.FC = () => {
           {result && (
             <div className="space-y-8 print:space-y-2">
                {/* Action Bar */}
-               <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 print:mb-4">
+               <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 print:hidden">
                   <div>
                     <h1 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight uppercase">
                       {t.titleMain} <span className="text-amber-500">{t.titleSub}</span>
@@ -530,7 +530,7 @@ const Calculator: React.FC = () => {
                </div>
 
                {/* Print Footer */}
-               <div className="hidden print:block text-center pt-8 mt-8 border-t-2 border-slate-100">
+               <div className="hidden print:block text-center pt-4 mt-4 border-t-2 border-slate-100">
                   <div className="flex justify-between items-center">
                     <div className="flex flex-col items-start">
                       <p className="text-slate-900 text-xs font-black uppercase tracking-widest mb-1">wefoneled.com</p>
