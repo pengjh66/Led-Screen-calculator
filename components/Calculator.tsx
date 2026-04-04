@@ -505,30 +505,6 @@ const Calculator: React.FC = () => {
                  <StatsPanel result={result} pitch={config.pitch} unit="m" pricePerSqm={config.pricePerSqm} lang={lang} />
                </div>
 
-               {/* Additional Technical Info */}
-               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8 no-print">
-                  <div className="bg-slate-900 rounded-[2rem] p-8 text-white relative overflow-hidden group shadow-2xl shadow-slate-900/20">
-                    <div className="absolute top-0 right-0 p-6 opacity-10 group-hover:scale-110 transition-transform duration-500">
-                      <Zap size={100} className="text-amber-500" />
-                    </div>
-                    <div className="relative z-10">
-                      <div className="text-[11px] font-bold text-amber-500 uppercase tracking-[0.2em] mb-6">{t.powerInfrastructure}</div>
-                      <div className="text-3xl font-black mb-2">{result.psuCount} {t.units}</div>
-                      <div className="text-sm text-slate-200 font-bold uppercase tracking-wider">{t.total} {result.psuWatts}W PSU</div>
-                    </div>
-                  </div>
-                  <div className="bg-white rounded-[2rem] p-8 border border-slate-200 group shadow-xl shadow-slate-900/5 hover:border-amber-500/50 transition-colors">
-                    <div className="text-[11px] font-bold text-amber-600 uppercase tracking-[0.2em] mb-6">{t.controlSystem}</div>
-                    <div className="text-3xl font-black text-slate-900 mb-2">{result.receivingCardCount} {t.cards}</div>
-                    <div className="text-sm text-slate-900 font-bold uppercase tracking-wider">{t.model}: {result.receivingCardModel}</div>
-                  </div>
-                  <div className="bg-white rounded-[2rem] p-8 border border-slate-200 group shadow-xl shadow-slate-900/5 hover:border-amber-500/50 transition-colors">
-                    <div className="text-[11px] font-bold text-amber-600 uppercase tracking-[0.2em] mb-6">{t.dataBandwidth}</div>
-                    <div className="text-3xl font-black text-slate-900 mb-2">{result.lanPorts} {t.ports}</div>
-                    <div className="text-sm text-slate-900 font-bold uppercase tracking-wider">{t.pxPerPort}</div>
-                  </div>
-               </div>
-
                {/* Print Footer */}
                <div className="hidden print:block text-center pt-2 mt-2 border-t-2 border-slate-100">
                   <div className="flex justify-between items-center">
