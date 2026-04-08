@@ -126,6 +126,7 @@ const Calculator: React.FC = () => {
     }
     const receivingCardCount = Math.ceil(totalModules / rcCapacity);
     const lanPorts = Math.ceil(totalPixels / LAN_PORT_CAPACITY);
+    const powerCables = Math.ceil(maxPower / 3500);
 
     const estimatedCost = (actualWidth / 1000) * (actualHeight / 1000) * (config.pricePerSqm || 0);
 
@@ -146,6 +147,7 @@ const Calculator: React.FC = () => {
       psuWatts,
       receivingCardCount,
       receivingCardModel: rcModel,
+      powerCables,
       estimatedCost,
     });
   }, [config]);

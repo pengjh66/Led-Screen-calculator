@@ -43,6 +43,7 @@ export interface CalculationResult {
   psuWatts: number;
   receivingCardCount: number;
   receivingCardModel: string;
+  powerCables: number;
   estimatedCost?: number;
 }
 

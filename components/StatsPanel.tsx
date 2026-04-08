@@ -9,7 +9,8 @@ import {
   Monitor, 
   Ruler,
   Activity,
-  Layers
+  Layers,
+  Cable
 } from 'lucide-react';
 import { CalculationResult, DimensionUnit, Language } from '../types';
 import { translations } from '../translations';
@@ -126,6 +127,14 @@ const StatsPanel: React.FC<StatsPanelProps> = ({ result, pitch, pricePerSqm, lan
         value={<span>{result.receivingCardCount} <span className="text-sm print:text-xs text-slate-900 ml-1 font-sans font-bold uppercase">{t.cards}</span></span>}
         subtext={`${result.receivingCardModel}`}
         icon={Layers}
+      />
+
+      {/* Power Cables */}
+      <StatCard 
+        label={t.powerCables} 
+        value={<span>{result.powerCables} <span className="text-sm print:text-xs text-slate-900 ml-1 font-sans font-bold uppercase">{t.sets}</span></span>}
+        subtext={`${t.cableType} (${t.cableLoad})`}
+        icon={Cable}
       />
 
       {/* Controller Ports */}
