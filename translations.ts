@@ -81,6 +81,18 @@ export const translations: Record<Language, any> = {
     preset220: "220\" Corporate Lobby / 4K",
     ballroomDisplay: "Grand Ballroom Wall",
     commandCenter: "Command Center Wall",
+    // Connection Diagram
+    connectionDiagram: "Connection Diagram",
+    powerAndSignal: "Power & Signal Architecture",
+    layoutView: "Layout",
+    connectionsView: "Connections",
+    powerChain: "Power Chain — Modules → PSU → Mains",
+    signalChain: "Signal Chain — Modules → Receiver Cards → Controller",
+    mainPowerGrid: "Main Power Grid (380V / 220V)",
+    flatCable: "Flat Cable",
+    receiverCard: "RC",
+    ledController: "LED Controller",
+    lanPorts: "LAN Ports",
   },
   zh: {
     title: "LED 大屏计算器",
@@ -161,5 +173,17 @@ export const translations: Record<Language, any> = {
     preset220: "220\" 企业大堂 / 4K",
     ballroomDisplay: "大宴会厅背景墙",
     commandCenter: "指挥中心背景墙",
+    // Connection Diagram
+    connectionDiagram: "连接示意图",
+    powerAndSignal: "电源与信号架构",
+    layoutView: "布局",
+    connectionsView: "连接",
+    powerChain: "电源链路 — 模组 → 电源 → 电网",
+    signalChain: "信号链路 — 模组 → 接收卡 → 控制器",
+    mainPowerGrid: "主电源 (380V / 220V)",
+    flatCable: "排线",
+    receiverCard: "接收卡",
+    ledController: "LED 控制器",
+    lanPorts: "LAN 端口",
   }
 };

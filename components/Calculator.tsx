@@ -18,7 +18,7 @@ import {
   CloudSun,
   Activity
 } from 'lucide-react';
-import { ScreenConfig, CalculationResult, Language } from '../types';
+import { ScreenConfig, CalculationResult, Language, ViewMode } from '../types';
 import { 
   MODULE_WIDTH_MM, 
   MODULE_HEIGHT_MM, 
@@ -32,6 +32,7 @@ import {
 } from '../constants';
 import { translations } from '../translations';
 import Visualizer from './Visualizer';
+import ConnectionDiagram from './ConnectionDiagram';
 import StatsPanel from './StatsPanel';
 
 const Calculator: React.FC = () => {
@@ -48,6 +49,7 @@ const Calculator: React.FC = () => {
 
   const [screenLabel, setScreenLabel] = useState<string>('Main Display Wall');
   const [result, setResult] = useState<CalculationResult | null>(null);
+  const [viewMode, setViewMode] = useState<ViewMode>('layout');
   
   // Locking State: 'w' means Width is fixed, 'h' means Height is fixed
   const [lockedAxis, setLockedAxis] = useState<'w' | 'h'>('w');
@@ -483,7 +485,7 @@ const Calculator: React.FC = () => {
                   </button>
                </div>
 
-               {/* Visualizer Section */}
+               {/* Visualizer / Connection Diagram Section */}
                <div className="space-y-6 print:space-y-1 break-inside-avoid">
                   <div className="hidden print:flex justify-between items-end border-b-2 border-slate-100 pb-2 mb-2">
                     <div>
@@ -497,9 +499,44 @@ const Calculator: React.FC = () => {
                       </div>
                     )}
                   </div>
-                  <div className="bg-white rounded-[40px] print:rounded-2xl border border-slate-200 overflow-hidden shadow-2xl shadow-slate-900/5 ring-1 ring-slate-900/5">
-                     <Visualizer result={result} unit="m" lang={lang} />
+
+                  {/* View Toggle */}
+                  <div className="flex items-center justify-between no-print">
+                    <div></div>
+                    <div className="flex items-center bg-slate-50 rounded-xl p-1.5 gap-1 border border-slate-100 shadow-inner">
+                      <button
+                        onClick={() => setViewMode('layout')}
+                        className={`px-4 py-2 text-[11px] font-bold rounded-lg transition-all uppercase tracking-widest ${
+                          viewMode === 'layout'
+                            ? 'bg-white text-slate-900 shadow-md'
+                            : 'text-slate-500 hover:text-slate-900'
+                        }`}
+                      >
+                        {t.layoutView}
+                      </button>
+                      <button
+                        onClick={() => setViewMode('connections')}
+                        className={`px-4 py-2 text-[11px] font-bold rounded-lg transition-all uppercase tracking-widest ${
+                          viewMode === 'connections'
+                            ? 'bg-white text-slate-900 shadow-md'
+                            : 'text-slate-500 hover:text-slate-900'
+                        }`}
+                      >
+                        {t.connectionsView}
+                      </button>
+                    </div>
                   </div>
+
+                  {viewMode === 'layout' ? (
+                    <div className="bg-white rounded-[40px] print:rounded-2xl border border-slate-200 overflow-hidden shadow-2xl shadow-slate-900/5 ring-1 ring-slate-900/5">
+                       <Visualizer result={result} unit="m" lang={lang} />
+                    </div>
+                  ) : (
+                    <ConnectionDiagram
+                      result={result}
+                      lang={lang}
+                    />
+                  )}
                </div>
 
                {/* Stats Section */}

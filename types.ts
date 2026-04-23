@@ -52,3 +52,39 @@ export interface AIAnalysisState {
   response: string | null;
   error: string | null;
 }
+
+// --- Connection Diagram Types ---
+
+export interface ConnectionGroup {
+  startCol: number;
+  endCol: number;
+  startRow: number;
+  endRow: number;
+  moduleCount: number;
+}
+
+export interface PSUConnection {
+  id: number;
+  group: ConnectionGroup;
+  watts: number;
+}
+
+export interface ReceiverCardConnection {
+  id: number;
+  group: ConnectionGroup;
+  model: string;
+}
+
+export interface ControllerConnection {
+  id: number;
+  lanPort: number;
+  rcIds: number[];
+}
+
+export interface ConnectionLayout {
+  psuList: PSUConnection[];
+  receiverCardList: ReceiverCardConnection[];
+  controllerConnections: ControllerConnection[];
+}
+
+export type ViewMode = 'layout' | 'connections';
